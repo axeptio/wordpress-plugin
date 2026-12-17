@@ -66,6 +66,21 @@ class Axeptio_Sdk extends Module {
 
 		// Negative priority so the Consent Mode default fires before any other wp_head tag.
 		add_action( 'wp_head', array( $this, 'render_google_consent_mode' ), -1 );
+
+		if ( Sdk::is_configured() ) {
+			add_filter( 'wp_get_consent_type', array( $this, 'get_wp_consent_type' ) );
+		}
+	}
+
+	/**
+	 * Declare the consent type server side too, so that wp_has_consent() denies
+	 * every category until the visitor accepts it, in PHP and wherever the
+	 * frontend script does not load.
+	 *
+	 * @return string
+	 */
+	public function get_wp_consent_type(): string {
+		return WP_Consent_API_Settings::CONSENT_TYPE;
 	}
 
 	/**

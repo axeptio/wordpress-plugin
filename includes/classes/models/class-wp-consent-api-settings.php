@@ -16,6 +16,11 @@ namespace Axeptio\Plugin\Models;
  */
 class WP_Consent_API_Settings {
 	/**
+	 * Consent type declared to WP Consent API, the same one the frontend script sets in the browser.
+	 */
+	const CONSENT_TYPE = 'optin';
+
+	/**
 	 * Check if a plugin is compatible with WP Consent API.
 	 *
 	 * @since 1.0.0
