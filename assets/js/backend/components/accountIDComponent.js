@@ -19,6 +19,7 @@ const instance = function( args ) {
 		historizedVersions: args.historizedVersions,
 		sendDatas: args.sendDatas,
 		proxySdk: args.proxySdk,
+		excludeSiteEditors: args.excludeSiteEditors,
 		currentTab: Alpine.$persist( 'main-settings' ),
 		isDirty: false,
 		selectedOption: args.selectedOption,

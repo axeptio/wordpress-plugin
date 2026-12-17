@@ -28,6 +28,8 @@ class Axeptio_Sdk extends Module {
 
 	const OPTION_JSON_COOKIE_NAME = 'axeptio_cookies';
 
+	const GOOGLE_CONSENT_DENIED = 'denied';
+
 	/**
 	 * Memoized SDK settings for the current request (null until resolved).
 	 *
@@ -64,6 +66,21 @@ class Axeptio_Sdk extends Module {
 
 		// Negative priority so the Consent Mode default fires before any other wp_head tag.
 		add_action( 'wp_head', array( $this, 'render_google_consent_mode' ), -1 );
+
+		if ( Sdk::is_configured() ) {
+			add_filter( 'wp_get_consent_type', array( $this, 'get_wp_consent_type' ) );
+		}
+	}
+
+	/**
+	 * Declare the consent type server side too, so that wp_has_consent() denies
+	 * every category until the visitor accepts it, in PHP and wherever the
+	 * frontend script does not load.
+	 *
+	 * @return string
+	 */
+	public function get_wp_consent_type(): string {
+		return WP_Consent_API_Settings::CONSENT_TYPE;
 	}
 
 	/**
@@ -82,8 +99,53 @@ class Axeptio_Sdk extends Module {
 			'frontend/google-consent-mode',
 			array(
 				'active_google_consent_mode' => (bool) $settings['enableGoogleConsentMode'],
-				'google_consent_mode_params' => $settings['googleConsentMode']['default'],
+				'google_consent_mode_params' => $this->get_google_consent_defaults( $settings['googleConsentMode']['default'] ?? array() ),
 			)
+		);
+	}
+
+	/**
+	 * Without the SDK nobody can update the Consent Mode signals later, so the
+	 * merchant defaults only apply when the SDK loads.
+	 *
+	 * @param array<string, string> $merchant_defaults Consent Mode defaults set in the settings.
+	 * @return array<string, string>
+	 */
+	private function get_google_consent_defaults( array $merchant_defaults ): array {
+		if ( self::is_sdk_loading_skipped() ) {
+			return array_fill_keys( array_keys( $merchant_defaults ), self::GOOGLE_CONSENT_DENIED );
+		}
+
+		return $merchant_defaults;
+	}
+
+	/**
+	 * Whether the SDK must not load on the current request.
+	 *
+	 * @return bool
+	 */
+	public static function is_sdk_loading_skipped(): bool {
+		/**
+		 * Filters whether to skip loading the Axeptio SDK on the current request.
+		 *
+		 * @since 2.7.0
+		 *
+		 * @param bool $skip_sdk_loading Whether to skip loading the SDK. Default false.
+		 */
+		return (bool) apply_filters( 'axeptio/skip_sdk_loading', false );
+	}
+
+	/**
+	 * Enqueue the style of the placeholders that replace blocked plugin content.
+	 *
+	 * @return void
+	 */
+	private function enqueue_placeholder_style(): void {
+		wp_enqueue_style(
+			'axeptio/main',
+			style_url( 'frontend/main', 'frontend' ),
+			array(),
+			XPWP_VERSION,
 		);
 	}
 
@@ -99,12 +161,11 @@ class Axeptio_Sdk extends Module {
 			return;
 		}
 
-		wp_enqueue_style(
-			'axeptio/main',
-			style_url( 'frontend/main', 'frontend' ),
-			array(),
-			XPWP_VERSION,
-		);
+		$this->enqueue_placeholder_style();
+
+		if ( self::is_sdk_loading_skipped() ) {
+			return;
+		}
 
 		$cookies_version = Settings::get_option( 'version', false );
 		$cookies_version = '' === $cookies_version ? 'all' : $cookies_version;
@@ -143,7 +204,7 @@ class Axeptio_Sdk extends Module {
 		if ( WP_Consent_API_Settings::is_active() ) {
 			$wp_consent_categories = WP_Consent_API_Settings::get_category_vendors();
 			$wordpress_vendors     = array_merge( $wp_consent_categories, $wordpress_vendors );
-			$script_dependencies[] = 'wp-consent-api';
+			$script_dependencies[] = WP_Consent_API_Settings::SCRIPT_HANDLE;
 		}
 
 		wp_enqueue_script(

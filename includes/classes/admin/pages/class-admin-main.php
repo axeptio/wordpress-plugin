@@ -217,6 +217,11 @@ class Admin_Main extends Module {
 				),
 			),
 			array(
+				'id'    => 'xpwp_admin_site_editors',
+				'title' => false,
+				'page'  => 'axeptio-wordpress-plugin',
+			),
+			array(
 				'id'    => 'xpwp_admin_consent_mode',
 				'title' => false,
 				'page'  => 'axeptio-wordpress-plugin',
@@ -304,6 +309,17 @@ class Admin_Main extends Module {
 				'section'  => 'xpwp_admin_version',
 				'args'     => array(
 					'label_for' => 'xpwp_version',
+					'class'     => 'inline-table-row',
+				),
+			),
+			array(
+				'id'       => 'xpwp_exclude_site_editors',
+				'title'    => __( 'Site editors', 'axeptio-sdk-integration' ),
+				'callback' => array( $this->callbacks, 'exclude_site_editors_set' ),
+				'page'     => 'axeptio-wordpress-plugin',
+				'section'  => 'xpwp_admin_site_editors',
+				'args'     => array(
+					'label_for' => 'xpwp_exclude_site_editors',
 					'class'     => 'inline-table-row',
 				),
 			),
