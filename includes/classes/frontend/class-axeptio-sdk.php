@@ -112,7 +112,7 @@ class Axeptio_Sdk extends Module {
 	 * @return array<string, string>
 	 */
 	private function get_google_consent_defaults( array $merchant_defaults ): array {
-		if ( $this->is_sdk_loading_skipped() ) {
+		if ( self::is_sdk_loading_skipped() ) {
 			return array_fill_keys( array_keys( $merchant_defaults ), self::GOOGLE_CONSENT_DENIED );
 		}
 
@@ -124,7 +124,7 @@ class Axeptio_Sdk extends Module {
 	 *
 	 * @return bool
 	 */
-	private function is_sdk_loading_skipped(): bool {
+	public static function is_sdk_loading_skipped(): bool {
 		/**
 		 * Filters whether to skip loading the Axeptio SDK on the current request.
 		 *
@@ -136,27 +136,36 @@ class Axeptio_Sdk extends Module {
 	}
 
 	/**
-	 * Enqueue the SDK scripts.
+	 * Enqueue the style of the placeholders that replace blocked plugin content.
 	 *
 	 * @return void
 	 */
-	public function enqueue_scripts() {
-		if ( $this->is_sdk_loading_skipped() ) {
-			return;
-		}
-
-		$settings = $this->get_sdk_settings();
-
-		if ( ! $settings ) {
-			return;
-		}
-
+	private function enqueue_placeholder_style(): void {
 		wp_enqueue_style(
 			'axeptio/main',
 			style_url( 'frontend/main', 'frontend' ),
 			array(),
 			XPWP_VERSION,
 		);
+	}
+
+	/**
+	 * Enqueue the SDK scripts.
+	 *
+	 * @return void
+	 */
+	public function enqueue_scripts() {
+		$settings = $this->get_sdk_settings();
+
+		if ( ! $settings ) {
+			return;
+		}
+
+		$this->enqueue_placeholder_style();
+
+		if ( self::is_sdk_loading_skipped() ) {
+			return;
+		}
 
 		$cookies_version = Settings::get_option( 'version', false );
 		$cookies_version = '' === $cookies_version ? 'all' : $cookies_version;
