@@ -22,12 +22,12 @@ class Site_Editor_Exclusion extends Module {
 	const SITE_EDITOR_CAPABILITY = 'edit_posts';
 
 	/**
-	 * Module can run when the SDK is active and the merchant enabled the exclusion.
+	 * Module can run when the SDK collects consent and the merchant enabled the exclusion.
 	 *
 	 * @return bool
 	 */
 	public function can_register(): bool {
-		return Sdk::is_active() && Sdk::is_site_editor_exclusion_enabled();
+		return Sdk::is_configured() && Sdk::is_site_editor_exclusion_enabled();
 	}
 
 	/**
