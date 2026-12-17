@@ -775,7 +775,7 @@ msgstr ""
 
 #. translators: %s: Name of the plugin
 #. translators: $s: Name of the plugin
-#: templates/admin/plugins/fields/edit.php:332 templates/frontend/shortcode-placeholder.php:23
+#: templates/admin/plugins/fields/edit.php:332 templates/frontend/shortcode-placeholder.php:28
 #, php-format
 msgid ""
 "This content is blocked because we take the protection of your data very seriously. If you wish to unblock it, "
@@ -793,7 +793,7 @@ msgstr ""
 msgid "Shortcode placeholder button text"
 msgstr ""
 
-#: templates/admin/plugins/fields/edit.php:361 templates/frontend/shortcode-placeholder.php:33
+#: templates/admin/plugins/fields/edit.php:361 templates/frontend/shortcode-placeholder.php:38
 msgid "I accept this service"
 msgstr ""
 
@@ -937,4 +937,8 @@ msgstr ""
 msgid ""
 "To stay compliant, make sure no other script tracks these users, for example "
 "one added in your theme or Google Tag Manager."
+msgstr ""
+
+#: templates/frontend/shortcode-placeholder.php:17
+msgid "Hidden content: Axeptio does not load on this page."
 msgstr ""

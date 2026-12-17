@@ -937,7 +937,7 @@ msgstr "Description du shortcode"
 #. translators: %s: Name of the plugin
 #. translators: $s: Name of the plugin
 #: templates/admin/plugins/fields/edit.php:332
-#: templates/frontend/shortcode-placeholder.php:23
+#: templates/frontend/shortcode-placeholder.php:28
 #, php-format
 msgid ""
 "This content is blocked because we take the protection of your data very "
@@ -965,7 +965,7 @@ msgid "Shortcode placeholder button text"
 msgstr "Texte du bouton de remplacement pour le shortcode"
 
 #: templates/admin/plugins/fields/edit.php:361
-#: templates/frontend/shortcode-placeholder.php:33
+#: templates/frontend/shortcode-placeholder.php:38
 msgid "I accept this service"
 msgstr "J'accepte ce service"
 
@@ -1135,6 +1135,10 @@ msgstr ""
 "Pour rester en conformité, vérifiez qu'aucun autre script ne trace ces "
 "utilisateurs, par exemple un script ajouté dans votre thème ou dans Google "
 "Tag Manager."
+
+#: templates/frontend/shortcode-placeholder.php:17
+msgid "Hidden content: Axeptio does not load on this page."
+msgstr "Contenu masqué : Axeptio n'est pas chargé sur cette page."
 
 #~ msgid "True"
 #~ msgstr "Vrai"
