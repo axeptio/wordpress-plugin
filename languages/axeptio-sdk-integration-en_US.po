@@ -1055,6 +1055,26 @@ msgstr ""
 msgid "Your changes have been saved."
 msgstr ""
 
+#: includes/classes/admin/pages/class-admin-main.php:317
+msgid "Site editors"
+msgstr ""
+
+#: templates/admin/main/fields/site-editors.php:11
+msgid "Do not load Axeptio for site editors"
+msgstr ""
+
+#: templates/admin/main/fields/site-editors.php:12
+msgid ""
+"Logged-in contributors, authors, editors and administrators. Their consent is "
+"treated as refused."
+msgstr ""
+
+#: templates/admin/main/fields/site-editors.php:19
+msgid ""
+"To stay compliant, make sure no other script tracks these users, for example "
+"one added in your theme or Google Tag Manager."
+msgstr ""
+
 #~ msgid "True"
 #~ msgstr "True"
 
