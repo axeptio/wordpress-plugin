@@ -16,6 +16,7 @@ use Axeptio\Plugin\Frontend\Sdk_Proxy;
 use Axeptio\Plugin\Init\Activate;
 use Axeptio\Plugin\Init\Activation_Hook;
 use Axeptio\Plugin\Models\Models;
+use Axeptio\Plugin\Third_Party\Elementor;
 use Axeptio\Plugin\Third_Party\Wp_Rocket;
 use ReflectionClass;
 
@@ -74,6 +75,7 @@ class Module_Initialization {
 			Hook_Modifier::class,
 			Plugins::class,
 			Wp_Rocket::class,
+			Elementor::class,
 			Settings::class,
 			Sdk_Proxy::class,
 		);

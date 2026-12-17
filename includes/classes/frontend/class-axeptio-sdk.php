@@ -28,6 +28,8 @@ class Axeptio_Sdk extends Module {
 
 	const OPTION_JSON_COOKIE_NAME = 'axeptio_cookies';
 
+	const GOOGLE_CONSENT_DENIED = 'denied';
+
 	/**
 	 * Memoized SDK settings for the current request (null until resolved).
 	 *
@@ -82,9 +84,40 @@ class Axeptio_Sdk extends Module {
 			'frontend/google-consent-mode',
 			array(
 				'active_google_consent_mode' => (bool) $settings['enableGoogleConsentMode'],
-				'google_consent_mode_params' => $settings['googleConsentMode']['default'],
+				'google_consent_mode_params' => $this->get_google_consent_defaults( $settings['googleConsentMode']['default'] ),
 			)
 		);
+	}
+
+	/**
+	 * Without the SDK nobody can update the Consent Mode signals later, so the
+	 * merchant defaults only apply when the SDK loads.
+	 *
+	 * @param array<string, string> $merchant_defaults Consent Mode defaults set in the settings.
+	 * @return array<string, string>
+	 */
+	private function get_google_consent_defaults( array $merchant_defaults ): array {
+		if ( $this->is_sdk_loading_skipped() ) {
+			return array_fill_keys( array_keys( $merchant_defaults ), self::GOOGLE_CONSENT_DENIED );
+		}
+
+		return $merchant_defaults;
+	}
+
+	/**
+	 * Whether the SDK must not load on the current request.
+	 *
+	 * @return bool
+	 */
+	private function is_sdk_loading_skipped(): bool {
+		/**
+		 * Filters whether to skip loading the Axeptio SDK on the current request.
+		 *
+		 * @since 2.7.0
+		 *
+		 * @param bool $skip_sdk_loading Whether to skip loading the SDK. Default false.
+		 */
+		return (bool) apply_filters( 'axeptio/skip_sdk_loading', false );
 	}
 
 	/**
@@ -93,6 +126,10 @@ class Axeptio_Sdk extends Module {
 	 * @return void
 	 */
 	public function enqueue_scripts() {
+		if ( $this->is_sdk_loading_skipped() ) {
+			return;
+		}
+
 		$settings = $this->get_sdk_settings();
 
 		if ( ! $settings ) {
