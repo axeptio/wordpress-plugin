@@ -8,6 +8,9 @@
 namespace Axeptio\Plugin\Models;
 
 class Sdk {
+
+	const SITE_EDITORS_OPTION = 'exclude_site_editors';
+
 	/**
 	 * Check if SDK is active.
 	 *
@@ -25,5 +28,14 @@ class Sdk {
 	 */
 	public static function is_configured(): bool {
 		return self::is_active() && '' !== (string) Settings::get_option( 'client_id', '' );
+	}
+
+	/**
+	 * Whether the merchant chose not to load the SDK for site editors.
+	 *
+	 * @return bool
+	 */
+	public static function is_site_editor_exclusion_enabled(): bool {
+		return (bool) Settings::get_option( self::SITE_EDITORS_OPTION, false );
 	}
 }

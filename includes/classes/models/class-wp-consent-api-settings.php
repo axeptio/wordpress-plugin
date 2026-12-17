@@ -20,6 +20,8 @@ class WP_Consent_API_Settings {
 	 */
 	const CONSENT_TYPE = 'optin';
 
+	const SCRIPT_HANDLE = 'wp-consent-api';
+
 	/**
 	 * Check if a plugin is compatible with WP Consent API.
 	 *

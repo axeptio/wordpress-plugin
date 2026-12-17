@@ -195,7 +195,7 @@ class Axeptio_Sdk extends Module {
 		if ( WP_Consent_API_Settings::is_active() ) {
 			$wp_consent_categories = WP_Consent_API_Settings::get_category_vendors();
 			$wordpress_vendors     = array_merge( $wp_consent_categories, $wordpress_vendors );
-			$script_dependencies[] = 'wp-consent-api';
+			$script_dependencies[] = WP_Consent_API_Settings::SCRIPT_HANDLE;
 		}
 
 		wp_enqueue_script(

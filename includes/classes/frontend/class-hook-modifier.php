@@ -37,6 +37,13 @@ class Hook_Modifier extends Module {
 	 */
 	private $plugins_errors = array();
 
+	/**
+	 * Whether every plugin consent is refused on the current request, whatever the consent cookie says.
+	 *
+	 * @var bool
+	 */
+	private $all_consents_refused = false;
+
 	const WHITELISTED_HOOK = array(
 		'map_meta_cap',
 		'user_has_cap',
@@ -122,6 +129,16 @@ class Hook_Modifier extends Module {
 			return;
 		}
 
+		/**
+		 * Filters whether every plugin consent is refused on the current request,
+		 * whatever the consent cookie says.
+		 *
+		 * @since 2.7.0
+		 *
+		 * @param bool $all_consents_refused Whether to refuse every consent. Default false.
+		 */
+		$this->all_consents_refused = (bool) apply_filters( 'axeptio/refuse_all_consents', false );
+
 		$this->process_shortcode_tags();
 		$this->process_wp_filter();
 	}
@@ -202,7 +219,7 @@ class Hook_Modifier extends Module {
 
 			// consent has been given for this plugin,
 			// no need to add it to the interception.
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_plugin_authorized( $configuration['plugin'] ) ) {
 				continue;
 			}
 
@@ -416,6 +433,16 @@ class Hook_Modifier extends Module {
 	}
 
 	/**
+	 * Whether the plugin may run on the current request.
+	 *
+	 * @param string $plugin Name of the plugin.
+	 * @return bool
+	 */
+	private function is_plugin_authorized( string $plugin ): bool {
+		return ! $this->all_consents_refused && $this->is_cookie_authorized( $plugin );
+	}
+
+	/**
 	 * Check if the plugin has been consented or not.
 	 *
 	 * @param string $plugin Name of the plugin.
@@ -507,7 +534,7 @@ class Hook_Modifier extends Module {
 			// consent has been given for this plugin,
 			// no need to add it to the interception.
 
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_plugin_authorized( $configuration['plugin'] ) ) {
 				continue;
 			}
 
