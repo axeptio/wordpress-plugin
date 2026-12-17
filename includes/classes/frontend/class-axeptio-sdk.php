@@ -99,7 +99,7 @@ class Axeptio_Sdk extends Module {
 			'frontend/google-consent-mode',
 			array(
 				'active_google_consent_mode' => (bool) $settings['enableGoogleConsentMode'],
-				'google_consent_mode_params' => $this->get_google_consent_defaults( $settings['googleConsentMode']['default'] ),
+				'google_consent_mode_params' => $this->get_google_consent_defaults( $settings['googleConsentMode']['default'] ?? array() ),
 			)
 		);
 	}
