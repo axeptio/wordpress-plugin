@@ -18,9 +18,10 @@ defined( 'ABSPATH' ) || exit;
 class Bootstrap_Composer {
 
 	/**
-	 * Transient that spaces out the refreshes a visitor's request can start.
+	 * Transient set for a minute when the origin does not answer, so that only one
+	 * page in that minute waits for it.
 	 */
-	const REFRESH_TRANSIENT = 'axeptio_sdk_refresh';
+	const OUTAGE_TRANSIENT = 'axeptio_sdk_outage';
 
 	/**
 	 * Optional fields of the delivery context that describe the visitor.
@@ -63,6 +64,20 @@ class Bootstrap_Composer {
 	private $failures = array();
 
 	/**
+	 * Whether the last script serves the signed fallback, not the origin's choice.
+	 *
+	 * @var bool
+	 */
+	private $is_fallback = false;
+
+	/**
+	 * Whether the last call missed a package or a file.
+	 *
+	 * @var bool
+	 */
+	private $needs_refresh = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param string         $client_id Axeptio project ID.
@@ -76,27 +91,32 @@ class Bootstrap_Composer {
 	}
 
 	/**
-	 * Build the script of one visitor.
+	 * Build the script of one visitor, from the packages already mirrored.
 	 *
 	 * @param string                $proxy_base_url First-party base URL of the SDK, without a trailing slash.
 	 * @param array<string, string> $headers        Request headers describing the visitor, sent to the origin.
+	 * @param array<string, string> $query          Language and configuration version, sent to the origin.
 	 * @return string|null JavaScript, or null when there is no verified bootstrap to serve.
 	 */
-	public function compose( string $proxy_base_url, array $headers ): ?string {
-		$this->failures = array();
+	public function compose( string $proxy_base_url, array $headers, array $query = array() ): ?string {
+		$this->failures      = array();
+		$this->is_fallback   = false;
+		$this->needs_refresh = false;
 		if ( 0 !== strpos( $proxy_base_url, 'https://' ) || ! Origin::is_base_url( $proxy_base_url . '/' ) ) {
 			$this->failures[] = ( new Refusal( 'malformed', 'The proxy base URL is not a canonical https URL.' ) )->to_array();
 			return null;
 		}
 
-		$visitor    = $this->ask_origin( $headers );
+		$visitor    = $this->ask_origin( $headers, $query );
 		$descriptor = $visitor ? $this->select( $visitor ) : null;
 		if ( ! $visitor || ! $descriptor ) {
+			$this->is_fallback = true;
+
 			$routing = $this->packages->get_routing();
 			if ( ! $routing ) {
 				return null;
 			}
-			$descriptor = $this->packages->select( $routing->get_fallback_entry() );
+			$descriptor = $this->packages->select( $routing->get_fallback_entry( $query['axlang'] ?? '' ) );
 			$visitor    = (object) array( 'fallback' => true );
 			$allowed    = $routing->is_banner_allowed_without_country();
 			if ( null !== $allowed ) {
@@ -110,6 +130,7 @@ class Bootstrap_Composer {
 		$folder    = "{$this->client_id}/{$descriptor->language}/{$descriptor->jurisdiction}/";
 		$bootstrap = $this->packages->get_asset( $folder . $descriptor->bootstrap->path );
 		if ( null === $bootstrap ) {
+			$this->needs_refresh = true;
 			return null;
 		}
 
@@ -151,6 +172,25 @@ class Bootstrap_Composer {
 	}
 
 	/**
+	 * Whether the last script serves the signed fallback, not the origin's choice.
+	 *
+	 * @return bool
+	 */
+	public function is_fallback(): bool {
+		return $this->is_fallback;
+	}
+
+	/**
+	 * Whether the last call of compose() missed a package or a file that a refresh
+	 * can bring.
+	 *
+	 * @return bool
+	 */
+	public function needs_refresh(): bool {
+		return $this->needs_refresh;
+	}
+
+	/**
 	 * Select the verified package the origin chose for a visitor.
 	 *
 	 * @param \stdClass $visitor Validated delivery context.
@@ -161,10 +201,7 @@ class Bootstrap_Composer {
 		$entry   = "{$visitor->language}/{$visitor->jurisdiction}";
 		$version = $visitor->artifactVersion;
 
-		if ( ! $this->packages->has( $entry, $version ) && false === get_transient( self::REFRESH_TRANSIENT ) ) {
-			set_transient( self::REFRESH_TRANSIENT, 1, MINUTE_IN_SECONDS );
-			$this->packages->refresh( $entry, $version );
-		}
+		$this->needs_refresh = ! $this->packages->has( $entry, $version );
 
 		$descriptor = $this->packages->select( $entry, $version );
 		if ( $descriptor && $descriptor->artifactVersion === $version && $descriptor->configurationId !== $visitor->configurationId ) {
@@ -178,17 +215,25 @@ class Bootstrap_Composer {
 	 * Ask the origin which package a visitor gets.
 	 *
 	 * @param array<string, string> $headers Request headers describing the visitor.
+	 * @param array<string, string> $query   Language and configuration version.
 	 * @return \stdClass|null Validated delivery context, null without a valid answer.
 	 * @throws Refusal Caught here, to report the answer like any other failure.
 	 */
-	private function ask_origin( array $headers ): ?\stdClass {
+	private function ask_origin( array $headers, array $query ): ?\stdClass {
+		if ( false !== get_transient( self::OUTAGE_TRANSIENT ) ) {
+			return null;
+		}
 		try {
-			$context = self::read_context( $this->origin->ask_bootstrap( $this->client_id, $headers ) );
+			$context = self::read_context( $this->origin->ask_bootstrap( $this->client_id, $headers, $query ) );
 			if ( ! $context || ! $this->is_valid_context( $context ) ) {
 				throw new Refusal( 'malformed', 'The answer has no valid delivery context.', '', "{$this->client_id}/bootstrap.js" );
 			}
 		} catch ( Refusal $refusal ) {
-			$this->failures[] = $refusal->to_array();
+			$failure = $refusal->to_array();
+			if ( 'unavailable' === $failure['reason'] ) {
+				set_transient( self::OUTAGE_TRANSIENT, 1, MINUTE_IN_SECONDS );
+			}
+			$this->failures[] = $failure;
 			return null;
 		}
 

@@ -1133,6 +1133,42 @@ msgstr ""
 msgid "SDK delivery"
 msgstr ""
 
+#: includes/classes/distribution/class-delivery.php:183
+msgid "Your website still uses the current version of the SDK."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:175
+msgid "This delivery option does not serve SDK v2 yet."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:176
+msgid "The OpenSSL extension of PHP is missing, so the signature of the SDK files cannot be verified."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:177
+msgid "The address of your website does not start with https://."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:178
+msgid "Pretty permalinks are off. Choose any structure other than \"Plain\" in Settings > Permalinks."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:179
+msgid "WordPress cannot write files in the website folder nor in the uploads folder."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:180
+msgid "Axeptio has no SDK v2 package for this project, or could not be reached."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:181
+msgid "The SDK files cannot be reached at the base path of your website. A security plugin, a password or a server rule may block them."
+msgstr ""
+
+#: includes/classes/distribution/class-delivery.php:184
+msgid "SDK v2 is being prepared."
+msgstr ""
+
 #~ msgid "True"
 #~ msgstr "True"
 

@@ -124,9 +124,10 @@ class Routing_Manifest {
 	/**
 	 * Get the configuration to serve when the visitor's location is unknown.
 	 *
+	 * @param string $language Language of the page, empty when it is unknown.
 	 * @return string `{locale}/{framework}`, empty when no configuration is live.
 	 */
-	public function get_fallback_entry(): string {
+	public function get_fallback_entry( string $language = '' ): string {
 		$geolocation = $this->manifest->geolocation ?? null;
 		if ( $geolocation && $geolocation->enabled && isset( $geolocation->fallbackEntry ) ) {
 			$key = (string) self::normalize_key( $geolocation->fallbackEntry );
@@ -147,6 +148,15 @@ class Routing_Manifest {
 		}
 		if ( ! $same_framework ) {
 			return '';
+		}
+		$wanted = self::normalize_locale( $language );
+		if ( in_array( "{$wanted}/{$framework}", $same_framework, true ) ) {
+			return "{$wanted}/{$framework}";
+		}
+		foreach ( $same_framework as $key ) {
+			if ( self::get_primary_language( explode( '/', $key )[0] ) === self::get_primary_language( $wanted ) ) {
+				return $key;
+			}
 		}
 		return in_array( "{$locale}/{$framework}", $same_framework, true ) ? "{$locale}/{$framework}" : reset( $same_framework );
 	}
@@ -290,6 +300,17 @@ class Routing_Manifest {
 	private static function normalize_framework( string $framework ): string {
 		$framework = strtolower( trim( $framework ) );
 		return 'gpdr' === $framework ? 'gdpr' : $framework;
+	}
+
+	/**
+	 * Get the language of a locale, without its region. `nb` and `no` are both Norwegian.
+	 *
+	 * @param string $locale Locale.
+	 * @return string
+	 */
+	private static function get_primary_language( string $locale ): string {
+		$language = strtolower( explode( '-', $locale )[0] );
+		return 'nb' === $language ? 'no' : $language;
 	}
 
 	/**

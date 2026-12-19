@@ -27,7 +27,13 @@ function xpwp_test_anchor(): array {
  * An origin that answers from a list of files instead of the network.
  */
 function xpwp_test_origin() {
-	return new class( 'https://files.example.com/', 'https://sdk.example.com/', xpwp_test_anchor() ) extends Origin {
+	$hosts = array(
+		'files'     => 'https://files.example.com/',
+		'bootstrap' => 'https://sdk.example.com/',
+		'consent'   => 'https://consent.example.com/',
+		'api'       => 'https://api.example.com/',
+	);
+	return new class( $hosts + array( 'anchors' => xpwp_test_anchor() ) ) extends Origin {
 		public $store    = array();
 		public $answer   = null;
 		public $requests = array();
@@ -41,7 +47,7 @@ function xpwp_test_origin() {
 			return null === $bytes ? $content : substr( $content, 0, $bytes + 1 );
 		}
 
-		public function ask_bootstrap( string $client_id, array $headers ): string {
+		public function ask_bootstrap( string $client_id, array $headers, array $query ): string {
 			if ( null === $this->answer ) {
 				throw new Refusal( 'unavailable', 'down' );
 			}
@@ -199,7 +205,7 @@ it(
 	'pins keys that match their ids, and no test key',
 	function () {
 		foreach ( array( Origin::PRODUCTION, Origin::STAGING ) as $origin ) {
-			new Origin( $origin['files'], $origin['bootstrap'], $origin['anchors'] );
+			new Origin( $origin );
 			expect( $origin['anchors'] )->not->toHaveKey( Origin::TEST_ONLY_KID );
 		}
 		expect( array_key_first( xpwp_test_anchor() ) )->toBe( Origin::TEST_ONLY_KID );
@@ -291,18 +297,22 @@ it(
 );
 
 it(
-	'reads a version it does not have yet when the Worker names it',
+	'serves the last good package, and asks for a refresh, when the Worker names a newer version',
 	function () {
 		$reader = ( $this->activate )( 0 );
 		$this->origin->load_step( $this->scenario['steps'][8] );
-		$this->origin->answer = str_replace( 'v1-3f9a0c2e', 'v1-7c1d2e3f', file_get_contents( XPWP_DISTRIBUTION . 'worker-answer.js' ) );
+		$this->origin->requests = array();
+		$this->origin->answer   = str_replace( 'v1-3f9a0c2e', 'v1-7c1d2e3f', file_get_contents( XPWP_DISTRIBUTION . 'worker-answer.js' ) );
 
 		expect( xpwp_envelope( ( $this->compose )( $reader ) )['context'] )->toMatchArray(
 			array(
-				'artifactVersion' => 'v1-7c1d2e3f',
+				'artifactVersion' => 'v1-3f9a0c2e',
 				'country'         => 'FR',
 			)
 		);
+		expect( $this->composer->needs_refresh() )->toBeTrue();
+		expect( $this->composer->is_fallback() )->toBeFalse();
+		expect( $this->origin->requests )->toBe( array() );
 	}
 );
 
@@ -335,9 +345,9 @@ it(
 	function () {
 		$reader = ( $this->activate )( 0 );
 		file_put_contents( "{$this->folder}/sdk/{$this->scenario['clientId']}/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js", 'altered' );
-		$this->origin->store = array();
 
 		expect( ( $this->compose )( $reader ) )->toBeNull();
+		expect( $this->composer->needs_refresh() )->toBeTrue();
 	}
 );
 

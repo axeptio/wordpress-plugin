@@ -129,6 +129,7 @@ function activate() {
  * @return void
  */
 function deactivate() {
+	Distribution\Delivery::deactivate();
 }
 
 

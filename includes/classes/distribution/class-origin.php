@@ -18,6 +18,8 @@ class Origin {
 	const PRODUCTION = array(
 		'files'     => 'https://files.sdk.axeptio.tech/',
 		'bootstrap' => 'https://sdk.axeptio.tech/',
+		'consent'   => 'https://consent.axeptio.tech/',
+		'api'       => 'https://api.axept.io/',
 		'anchors'   => array(
 			'OWMfK272NFES6S5LfXSkM1IFENPwmWsccr4Ec3s7N5U' => array(
 				'x' => 'rmc8Y7Vjw6hjcy9S7tvkEt-UpOyKJR8ovBWNHp73Kzk',
@@ -29,6 +31,8 @@ class Origin {
 	const STAGING = array(
 		'files'     => 'https://files.staging-sdk.axeptio.tech/',
 		'bootstrap' => 'https://staging-sdk.axeptio.tech/',
+		'consent'   => 'https://staging-consent.axeptio.tech/',
+		'api'       => 'https://api.axept.io/',
 		'anchors'   => array(
 			'lsnz0X3AuTnOehgZwIGpFszoYVrE2kjmru4KrnvvLpQ' => array(
 				'x' => 'TQPHJRUAyS0oFSOvmLuAUQiczMjylpw9SFlwiwdxuD0',
@@ -42,8 +46,18 @@ class Origin {
 	 */
 	const TEST_ONLY_KID = 'fnNGCjrn0cHWzTOz9yssKxuSjXdgHQHAH-YP-IL7HQQ';
 
+	/**
+	 * The list of TCF vendors. It changes over time, so no descriptor names it.
+	 */
+	const VENDOR_LIST = 'gvl/minimal-gvl.csv';
+
 	const MAX_DOCUMENT_BYTES = 1048576;
 	const TIMEOUT            = 5;
+
+	/**
+	 * Time given to the bootstrap endpoint, in seconds. The page waits for its answer.
+	 */
+	const BOOTSTRAP_TIMEOUT = 2;
 
 	/**
 	 * Length of the bootstrap answer to keep. Only its first line is read.
@@ -51,18 +65,12 @@ class Origin {
 	const ANSWER_BYTES = 16384;
 
 	/**
-	 * Base URL of the immutable files.
+	 * Base URLs: `files` for the immutable files, `bootstrap` for the bootstrap
+	 * endpoint and the routing pointers, `consent` and `api` for what the SDK sends.
 	 *
-	 * @var string
+	 * @var array<string, string>
 	 */
-	private $files;
-
-	/**
-	 * Base URL of the bootstrap endpoint and of the routing pointers.
-	 *
-	 * @var string
-	 */
-	private $bootstrap;
+	private $hosts;
 
 	/**
 	 * Verifier holding the pinned keys.
@@ -74,18 +82,19 @@ class Origin {
 	/**
 	 * Constructor.
 	 *
-	 * @param string                                     $files     Base URL of the immutable files.
-	 * @param string                                     $bootstrap Base URL of the bootstrap endpoint.
-	 * @param array<string, array{x: string, y: string}> $anchors   Publisher public keys by key id.
+	 * @param array<string, mixed> $origin Base URLs and keys, shaped like the PRODUCTION constant.
+	 * @phpstan-param array{files?: string, bootstrap?: string, consent?: string, api?: string, anchors?: array<string, array{x: string, y: string}>} $origin
 	 * @throws \InvalidArgumentException When a URL or a key is not valid.
 	 */
-	public function __construct( string $files, string $bootstrap, array $anchors ) {
-		if ( ! self::is_base_url( $files ) || ! self::is_base_url( $bootstrap ) ) {
-			throw new \InvalidArgumentException( 'An SDK origin is not an https URL ending with a slash.' );
+	public function __construct( array $origin ) {
+		foreach ( array( 'files', 'bootstrap', 'consent', 'api' ) as $host ) {
+			$url = $origin[ $host ] ?? '';
+			if ( ! self::is_base_url( $url ) ) {
+				throw new \InvalidArgumentException( 'An SDK origin is not an https URL ending with a slash.' );
+			}
+			$this->hosts[ $host ] = $url;
 		}
-		$this->files     = $files;
-		$this->bootstrap = $bootstrap;
-		$this->verifier  = new Verifier( $anchors );
+		$this->verifier = new Verifier( $origin['anchors'] ?? array() );
 	}
 
 	/**
@@ -101,12 +110,12 @@ class Origin {
 
 		if ( defined( 'XPWP_SDK_ORIGIN' ) && in_array( wp_get_environment_type(), array( 'local', 'development' ), true ) ) {
 			$origin = 'staging' === XPWP_SDK_ORIGIN ? self::STAGING : XPWP_SDK_ORIGIN;
-			if ( ! is_array( $origin ) || ! isset( $origin['files'], $origin['bootstrap'], $origin['anchors'] ) || isset( $origin['anchors'][ self::TEST_ONLY_KID ] ) ) {
+			if ( ! is_array( $origin ) || isset( $origin['anchors'][ self::TEST_ONLY_KID ] ) ) {
 				throw new \InvalidArgumentException( 'XPWP_SDK_ORIGIN is not a valid SDK origin.' );
 			}
 		}
 
-		return new self( $origin['files'], $origin['bootstrap'], $origin['anchors'] );
+		return new self( $origin );
 	}
 
 	/**
@@ -127,7 +136,18 @@ class Origin {
 	 * @return string
 	 */
 	public function get_files_url(): string {
-		return $this->files;
+		return $this->hosts['files'];
+	}
+
+	/**
+	 * Get the URL of the bootstrap endpoint.
+	 *
+	 * @param string                $client_id Axeptio project ID.
+	 * @param array<string, string> $query     Query parameters.
+	 * @return string
+	 */
+	public function get_bootstrap_url( string $client_id, array $query ): string {
+		return "{$this->hosts['bootstrap']}{$client_id}/bootstrap.js" . ( $query ? '?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) : '' );
 	}
 
 	/**
@@ -157,7 +177,7 @@ class Origin {
 		// The routing pointers are in a store of their own, which the files host does not serve.
 		$is_pointer = 2 === count( $segments ) && 'routing.json' === $segments[1];
 
-		return $this->request( $is_pointer ? $this->bootstrap : $this->files, $key, $bytes ?? self::MAX_DOCUMENT_BYTES, array(), null === $bytes );
+		return $this->request( $this->hosts[ $is_pointer ? 'bootstrap' : 'files' ] . $key, $key, $bytes ?? self::MAX_DOCUMENT_BYTES, null === $bytes );
 	}
 
 	/**
@@ -165,29 +185,56 @@ class Origin {
 	 *
 	 * @param string                $client_id Axeptio project ID.
 	 * @param array<string, string> $headers   Request headers describing the visitor.
+	 * @param array<string, string> $query     Language and configuration version the page asks for.
 	 * @return string Start of the answer, not verified.
 	 * @throws Refusal When the endpoint does not answer.
 	 */
-	public function ask_bootstrap( string $client_id, array $headers ): string {
-		return $this->request( $this->bootstrap, "{$client_id}/bootstrap.js", self::ANSWER_BYTES, $headers, false );
+	public function ask_bootstrap( string $client_id, array $headers, array $query ): string {
+		return $this->request( $this->get_bootstrap_url( $client_id, $query ), "{$client_id}/bootstrap.js", self::ANSWER_BYTES, false, $headers, self::BOOTSTRAP_TIMEOUT );
 	}
 
 	/**
-	 * Send a GET request to a pinned base URL.
+	 * Pass a request of the SDK on.
 	 *
-	 * @param string                $base      Base URL.
-	 * @param string                $key       Path below it.
+	 * @param string                $host    Pinned host: `consent` or `api`.
+	 * @param string                $path    Path and query below it.
+	 * @param string                $method  GET or POST.
+	 * @param string                $body    Request body.
+	 * @param array<string, string> $headers Request headers.
+	 * @return array<string, mixed>|\WP_Error Response of the WordPress HTTP API.
+	 */
+	public function forward( string $host, string $path, string $method, string $body, array $headers ) {
+		return wp_remote_request(
+			$this->hosts[ $host ] . $path,
+			array(
+				'method'              => $method,
+				'body'                => $body,
+				'headers'             => $headers,
+				'timeout'             => self::TIMEOUT,
+				'redirection'         => 0,
+				'sslverify'           => true,
+				'limit_response_size' => self::MAX_DOCUMENT_BYTES,
+			)
+		);
+	}
+
+	/**
+	 * Send a GET request to a pinned host.
+	 *
+	 * @param string                $url       URL.
+	 * @param string                $key       Store key, to report a failure.
 	 * @param int                   $max_bytes Number of bytes to accept.
-	 * @param array<string, string> $headers   Request headers.
 	 * @param bool                  $is_whole  Whether a longer body is an error.
+	 * @param array<string, string> $headers   Request headers.
+	 * @param int                   $timeout   Time given to the server, in seconds.
 	 * @return string
 	 * @throws Refusal When the server does not answer with the object.
 	 */
-	private function request( string $base, string $key, int $max_bytes, array $headers = array(), bool $is_whole = true ): string {
+	private function request( string $url, string $key, int $max_bytes, bool $is_whole, array $headers = array(), int $timeout = self::TIMEOUT ): string {
 		$response = wp_remote_get(
-			$base . $key,
+			$url,
 			array(
-				'timeout'             => self::TIMEOUT,
+				'timeout'             => $timeout,
 				'redirection'         => 0,
 				'sslverify'           => true,
 				// One more byte, to notice a longer body.

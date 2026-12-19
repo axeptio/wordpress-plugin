@@ -237,13 +237,21 @@ HTACCESS;
 	}
 
 	/**
-	 * Put the Apache rules in the folder.
+	 * Put the Apache rules in the folder, and an empty page instead of a file list.
 	 *
 	 * @return bool
 	 */
 	private function protect(): bool {
-		$path = $this->root . '/.htaccess';
-		return ( is_file( $path ) && file_get_contents( $path ) === self::HTACCESS ) || $this->put( '.htaccess', self::HTACCESS );
+		foreach ( array(
+			'.htaccess'  => self::HTACCESS,
+			'index.html' => '',
+		) as $name => $content ) {
+			$path = $this->root . '/' . $name;
+			if ( ( ! is_file( $path ) || file_get_contents( $path ) !== $content ) && ! $this->put( $name, $content ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

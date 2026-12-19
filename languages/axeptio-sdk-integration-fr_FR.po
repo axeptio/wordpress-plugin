@@ -1201,6 +1201,42 @@ msgstr ""
 msgid "SDK delivery"
 msgstr "Diffusion du SDK"
 
+#: includes/classes/distribution/class-delivery.php:183
+msgid "Your website still uses the current version of the SDK."
+msgstr "Votre site utilise toujours la version actuelle du SDK."
+
+#: includes/classes/distribution/class-delivery.php:175
+msgid "This delivery option does not serve SDK v2 yet."
+msgstr "Cette option de diffusion ne fournit pas encore le SDK v2."
+
+#: includes/classes/distribution/class-delivery.php:176
+msgid "The OpenSSL extension of PHP is missing, so the signature of the SDK files cannot be verified."
+msgstr "L'extension OpenSSL de PHP est absente : la signature des fichiers du SDK ne peut pas être vérifiée."
+
+#: includes/classes/distribution/class-delivery.php:177
+msgid "The address of your website does not start with https://."
+msgstr "L'adresse de votre site ne commence pas par https://."
+
+#: includes/classes/distribution/class-delivery.php:178
+msgid "Pretty permalinks are off. Choose any structure other than \"Plain\" in Settings > Permalinks."
+msgstr "Les permaliens personnalisés sont désactivés. Choisissez une autre structure que « Simple » dans Réglages > Permaliens."
+
+#: includes/classes/distribution/class-delivery.php:179
+msgid "WordPress cannot write files in the website folder nor in the uploads folder."
+msgstr "WordPress ne peut pas écrire de fichiers dans le dossier du site ni dans le dossier des médias téléversés."
+
+#: includes/classes/distribution/class-delivery.php:180
+msgid "Axeptio has no SDK v2 package for this project, or could not be reached."
+msgstr "Axeptio n'a pas de SDK v2 pour ce projet, ou n'a pas pu être joint."
+
+#: includes/classes/distribution/class-delivery.php:181
+msgid "The SDK files cannot be reached at the base path of your website. A security plugin, a password or a server rule may block them."
+msgstr "Les fichiers du SDK ne sont pas accessibles au chemin de base de votre site. Une extension de sécurité, un mot de passe ou une règle du serveur les bloque peut-être."
+
+#: includes/classes/distribution/class-delivery.php:184
+msgid "SDK v2 is being prepared."
+msgstr "Le SDK v2 est en cours de préparation."
+
 #~ msgid "True"
 #~ msgstr "Vrai"
 

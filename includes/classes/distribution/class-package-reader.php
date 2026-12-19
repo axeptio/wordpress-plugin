@@ -123,11 +123,9 @@ class Package_Reader {
 	 * What fails verification is left out and reported; the last good routing and
 	 * packages stay.
 	 *
-	 * @param string $entry   Limit the packages to this `{locale}/{framework}` and `$version`.
-	 * @param string $version Version. Empty to mirror every package and to clean the folder.
 	 * @return array<int, array<string, string>> Failures of this run.
 	 */
-	public function refresh( string $entry = '', string $version = '' ): array {
+	public function refresh(): array {
 		$this->state['failures']   = array();
 		$this->state['checked_at'] = time();
 
@@ -140,19 +138,15 @@ class Package_Reader {
 		$routing = $this->get_routing();
 		if ( $routing ) {
 			foreach ( $routing->get_served_versions() as $key => $versions ) {
-				foreach ( $versions as $served ) {
-					if ( '' === $version || ( $entry === $key && $version === $served ) ) {
-						$this->mirror_package( $key, $served );
-					}
+				foreach ( $versions as $version ) {
+					$this->mirror_package( $key, $version );
 				}
 				$live = $routing->get_live_version( $key );
 				if ( in_array( $live, $this->state['ready'][ $key ] ?? array(), true ) ) {
 					$this->state['last_good'][ $key ] = $live;
 				}
 			}
-			if ( '' === $version ) {
-				$this->clean( $routing );
-			}
+			$this->clean( $routing );
 		}
 
 		$this->save();
@@ -227,23 +221,36 @@ class Package_Reader {
 	}
 
 	/**
-	 * Get the verified bytes of a file of a kept package, from the mirror or else
-	 * from the origin.
+	 * Get the verified bytes of every bootstrap a visitor can get.
+	 *
+	 * @return string[]
+	 */
+	public function get_bootstraps(): array {
+		$routing    = $this->get_routing();
+		$bootstraps = array();
+		foreach ( $routing ? $routing->get_served_versions() : array() as $entry => $versions ) {
+			foreach ( $versions as $version ) {
+				$descriptor   = $this->select( $entry, $version );
+				$bootstraps[] = isset( $descriptor->bootstrap ) ? (string) $this->get_asset( "{$this->client_id}/{$entry}/{$descriptor->bootstrap->path}" ) : '';
+			}
+		}
+		return array_values( array_unique( array_diff( $bootstraps, array( '' ) ) ) );
+	}
+
+	/**
+	 * Get the verified bytes of a mirrored file of a kept package.
 	 *
 	 * @param string $key Store key: `{client}/{locale}/{framework}/{path}`.
 	 * @return string|null Null when no verified descriptor names the file, or when
-	 *                     its bytes are not the ones it names.
+	 *                     the mirror does not hold the bytes it names.
 	 */
 	public function get_asset( string $key ): ?string {
 		foreach ( array_keys( $this->state['sets'] ) as $version ) {
 			$set   = $this->get_set( (string) $version );
 			$asset = $set ? $this->list_assets( $set )[ $key ] ?? null : null;
-			if ( $set && $asset ) {
-				try {
-					return $this->mirror_asset( $key, $asset, $set->kid );
-				} catch ( Refusal $refusal ) {
-					return null;
-				}
+			if ( $asset ) {
+				$bytes = $this->files->read( $key );
+				return null !== $bytes && Verifier::matches( $bytes, $asset ) ? $bytes : null;
 			}
 		}
 		return null;
@@ -367,18 +374,17 @@ class Package_Reader {
 	}
 
 	/**
-	 * Get the verified bytes of an asset, and mirror them when they are not yet.
+	 * Mirror an asset, when the mirror does not hold the bytes its reference names.
 	 *
 	 * @param string    $key   Store key.
 	 * @param \stdClass $asset Verified asset reference.
 	 * @param string    $kid   Id of the key that signed the reference.
-	 * @return string
 	 * @throws Refusal When the bytes are not the ones the reference names.
 	 */
-	private function mirror_asset( string $key, \stdClass $asset, string $kid ): string {
+	private function mirror_asset( string $key, \stdClass $asset, string $kid ): void {
 		$bytes = $this->files->read( $key );
 		if ( null !== $bytes && Verifier::matches( $bytes, $asset ) ) {
-			return $bytes;
+			return;
 		}
 
 		if ( $asset->bytes > self::MAX_ASSET_BYTES ) {
@@ -389,7 +395,6 @@ class Package_Reader {
 			throw new Refusal( 'digest-mismatch', "Expected {$asset->bytes} bytes with {$asset->integrity}.", $kid, $key, $bytes );
 		}
 		$this->files->write( $key, $bytes );
-		return $bytes;
 	}
 
 	/**

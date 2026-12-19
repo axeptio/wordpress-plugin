@@ -1195,6 +1195,42 @@ msgstr "Una página o entrada publicada usa la ruta base %s. Introduce otra."
 msgid "SDK delivery"
 msgstr "Entrega del SDK"
 
+#: includes/classes/distribution/class-delivery.php:183
+msgid "Your website still uses the current version of the SDK."
+msgstr "Tu sitio web sigue usando la versión actual del SDK."
+
+#: includes/classes/distribution/class-delivery.php:175
+msgid "This delivery option does not serve SDK v2 yet."
+msgstr "Esta opción de entrega todavía no ofrece el SDK v2."
+
+#: includes/classes/distribution/class-delivery.php:176
+msgid "The OpenSSL extension of PHP is missing, so the signature of the SDK files cannot be verified."
+msgstr "Falta la extensión OpenSSL de PHP, por lo que no se puede verificar la firma de los archivos del SDK."
+
+#: includes/classes/distribution/class-delivery.php:177
+msgid "The address of your website does not start with https://."
+msgstr "La dirección de tu sitio web no empieza por https://."
+
+#: includes/classes/distribution/class-delivery.php:178
+msgid "Pretty permalinks are off. Choose any structure other than \"Plain\" in Settings > Permalinks."
+msgstr "Los enlaces permanentes legibles están desactivados. Elige una estructura distinta de «Simple» en Ajustes > Enlaces permanentes."
+
+#: includes/classes/distribution/class-delivery.php:179
+msgid "WordPress cannot write files in the website folder nor in the uploads folder."
+msgstr "WordPress no puede escribir archivos en la carpeta del sitio web ni en la carpeta de subidas."
+
+#: includes/classes/distribution/class-delivery.php:180
+msgid "Axeptio has no SDK v2 package for this project, or could not be reached."
+msgstr "Axeptio no tiene un paquete del SDK v2 para este proyecto, o no se ha podido contactar con Axeptio."
+
+#: includes/classes/distribution/class-delivery.php:181
+msgid "The SDK files cannot be reached at the base path of your website. A security plugin, a password or a server rule may block them."
+msgstr "No se puede acceder a los archivos del SDK en la ruta base de tu sitio web. Es posible que los bloquee un plugin de seguridad, una contraseña o una regla del servidor."
+
+#: includes/classes/distribution/class-delivery.php:184
+msgid "SDK v2 is being prepared."
+msgstr "El SDK v2 se está preparando."
+
 #~ msgid "True"
 #~ msgstr "Cierto"
 

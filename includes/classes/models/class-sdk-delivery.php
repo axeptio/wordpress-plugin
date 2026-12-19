@@ -64,10 +64,13 @@ class Sdk_Delivery {
 	 *
 	 * Built on the `home` option: translation plugins add a language to `home_url()`.
 	 *
-	 * @return string URL without a trailing slash.
+	 * @return string URL without a trailing slash, its host in lower case as browsers write it.
 	 */
 	public static function get_base_url(): string {
-		return untrailingslashit( (string) get_option( 'home' ) ) . self::get_base_path();
+		$home = untrailingslashit( (string) get_option( 'home' ) );
+		$host = strcspn( $home, '/', strlen( 'https://' ) ) + strlen( 'https://' );
+
+		return strtolower( substr( $home, 0, $host ) ) . substr( $home, $host ) . self::get_base_path();
 	}
 
 	/**

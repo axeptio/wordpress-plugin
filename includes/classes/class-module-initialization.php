@@ -11,8 +11,11 @@ use Axeptio\Plugin\Admin\Rest\Plugins;
 use Axeptio\Plugin\Backend\Settings;
 use Axeptio\Plugin\Frontend\Axeptio_Sdk;
 use Axeptio\Plugin\Compat\AlpineJS_Wpkses;
+use Axeptio\Plugin\Distribution\Delivery;
+use Axeptio\Plugin\Distribution\Endpoint;
 use Axeptio\Plugin\Frontend\Hook_Modifier;
 use Axeptio\Plugin\Frontend\Sdk_Proxy;
+use Axeptio\Plugin\Frontend\Sdk_V2;
 use Axeptio\Plugin\Init\Activate;
 use Axeptio\Plugin\Init\Activation_Hook;
 use Axeptio\Plugin\Models\Models;
@@ -76,6 +79,9 @@ class Module_Initialization {
 			Wp_Rocket::class,
 			Settings::class,
 			Sdk_Proxy::class,
+			Delivery::class,
+			Endpoint::class,
+			Sdk_V2::class,
 		);
 	}
 

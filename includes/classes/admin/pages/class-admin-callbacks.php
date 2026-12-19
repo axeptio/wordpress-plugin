@@ -369,6 +369,7 @@ class Admin_Callbacks {
 					'alpine_state' => 'sdkV2',
 					'checked'      => Sdk_Delivery::is_v2_enabled(),
 				),
+				'notice' => \Axeptio\Plugin\Distribution\Delivery::get_problem_message(),
 				'mode'   => Sdk_Delivery::get_mode(),
 				'modes'  => array(
 					Sdk_Delivery::MODE_PROXY         => array(
