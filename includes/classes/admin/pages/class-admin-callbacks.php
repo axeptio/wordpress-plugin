@@ -13,6 +13,7 @@ use Axeptio\Plugin\Models\Hook_Modes;
 use Axeptio\Plugin\Models\Settings_Reference;
 use Axeptio\Plugin\Models\Plugins;
 use Axeptio\Plugin\Models\Project_Versions;
+use Axeptio\Plugin\Models\Sdk_Delivery;
 use Axeptio\Plugin\Models\Settings;
 use Axeptio\Plugin\Models\Shortcode_Tags_Modes;
 
@@ -347,6 +348,57 @@ class Admin_Callbacks {
 				'id'          => 'xpwp_sdk_proxy',
 				'value'       => Settings::get_option( 'sdk_proxy', '0' ),
 				'instruction' => __( 'Load the Axeptio SDK from your website domain.', 'axeptio-sdk-integration' ),
+			)
+		);
+	}
+
+	/**
+	 * SDK v2 opt-in and delivery mode.
+	 *
+	 * @return void
+	 */
+	public function sdk_v2() {
+		\Axeptio\Plugin\get_template_part(
+			'admin/main/fields/sdk-v2',
+			array(
+				'toggle' => array(
+					'label'        => __( 'Try SDK v2', 'axeptio-sdk-integration' ),
+					'description'  => __( 'Load the new version of the Axeptio SDK on your website.', 'axeptio-sdk-integration' ),
+					'name'         => 'axeptio_settings[sdk_v2]',
+					'id'           => 'xpwp_sdk_v2',
+					'alpine_state' => 'sdkV2',
+					'checked'      => Sdk_Delivery::is_v2_enabled(),
+				),
+				'mode'   => Sdk_Delivery::get_mode(),
+				'modes'  => array(
+					Sdk_Delivery::MODE_PROXY         => array(
+						'label' => __( 'Proxy the SDK from this domain', 'axeptio-sdk-integration' ),
+						'input' => array(
+							'label'       => __( 'Base path', 'axeptio-sdk-integration' ),
+							'group'       => 'axeptio_settings',
+							'name'        => 'sdk_proxy_path',
+							'id'          => 'xpwp_sdk_proxy_path',
+							'value'       => Sdk_Delivery::get_base_path(),
+							'placeholder' => Sdk_Delivery::DEFAULT_BASE_PATH,
+							'instruction' => __( 'Path of your website that serves the SDK files. No page or post can use it.', 'axeptio-sdk-integration' ),
+						),
+					),
+					Sdk_Delivery::MODE_CDN           => array(
+						'label' => __( 'Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)', 'axeptio-sdk-integration' ),
+					),
+					Sdk_Delivery::MODE_AXEPTIO_PROXY => array(
+						'label' => __( 'Use Axeptio Proxy', 'axeptio-sdk-integration' ),
+						'input' => array(
+							'label'       => __( 'Domain or subdomain', 'axeptio-sdk-integration' ),
+							'group'       => 'axeptio_settings',
+							'name'        => 'sdk_proxy_domain',
+							'id'          => 'xpwp_sdk_proxy_domain',
+							'value'       => Sdk_Delivery::get_proxy_domain(),
+							'placeholder' => 'consent.example.com',
+							'instruction' => __( 'Domain name that Axeptio serves the SDK from for you.', 'axeptio-sdk-integration' ),
+						),
+					),
+				),
 			)
 		);
 	}

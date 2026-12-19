@@ -1055,6 +1055,84 @@ msgstr ""
 msgid "Your changes have been saved."
 msgstr ""
 
+#: includes/classes/admin/pages/class-admin-callbacks.php:365
+msgid "Try SDK v2"
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:366
+msgid "Load the new version of the Axeptio SDK on your website."
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:375
+msgid "Proxy the SDK from this domain"
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:377
+msgid "Base path"
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:383
+msgid ""
+"Path of your website that serves the SDK files. No page or post can use it."
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:387
+msgid "Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)"
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:390
+msgid "Use Axeptio Proxy"
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:392
+msgid "Domain or subdomain"
+msgstr ""
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:398
+msgid "Domain name that Axeptio serves the SDK from for you."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:142
+msgid "Choose one of the listed SDK delivery options."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:150
+msgid ""
+"Enter a domain name only, for example consent.example.com: no path, port, "
+"user name, IP address or localhost."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:162
+#, php-format
+msgid ""
+"%s does not serve SDK v2 for this project. Check the domain, or choose "
+"another SDK delivery option."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:172
+msgid "Settings saved, except the SDK v2 settings."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:204
+msgid ""
+"Enter a base path made of letters, digits, hyphens and underscores, for "
+"example /manage-consent."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:209
+#, php-format
+msgid "WordPress uses the base path %s. Enter another one."
+msgstr ""
+
+#: includes/classes/backend/class-settings.php:223
+#, php-format
+msgid "A published page or post uses the base path %s. Enter another one."
+msgstr ""
+
+#: templates/admin/main/fields/sdk-v2.php:5
+msgid "SDK delivery"
+msgstr ""
+
 #~ msgid "True"
 #~ msgstr "True"
 

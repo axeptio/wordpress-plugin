@@ -1116,6 +1116,96 @@ msgstr ""
 msgid "Your changes have been saved."
 msgstr "Ihre Änderungen wurden gespeichert."
 
+#: includes/classes/admin/pages/class-admin-callbacks.php:365
+msgid "Try SDK v2"
+msgstr "SDK v2 testen"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:366
+msgid "Load the new version of the Axeptio SDK on your website."
+msgstr "Laden Sie die neue Version des Axeptio SDK auf Ihrer Website."
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:375
+msgid "Proxy the SDK from this domain"
+msgstr "Das SDK über diese Domain ausliefern (Proxy)"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:377
+msgid "Base path"
+msgstr "Basispfad"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:383
+msgid ""
+"Path of your website that serves the SDK files. No page or post can use it."
+msgstr ""
+"Pfad Ihrer Website, der die SDK-Dateien ausliefert. Keine Seite und kein "
+"Beitrag darf ihn verwenden."
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:387
+msgid "Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)"
+msgstr ""
+"Axeptio-CDN verwenden (kann von Werbeblockern und Tracking-Schutz blockiert "
+"werden)"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:390
+msgid "Use Axeptio Proxy"
+msgstr "Axeptio-Proxy verwenden"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:392
+msgid "Domain or subdomain"
+msgstr "Domain oder Subdomain"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:398
+msgid "Domain name that Axeptio serves the SDK from for you."
+msgstr "Domainname, über den Axeptio das SDK für Sie ausliefert."
+
+#: includes/classes/backend/class-settings.php:142
+msgid "Choose one of the listed SDK delivery options."
+msgstr "Wählen Sie eine der aufgeführten Optionen für die SDK-Bereitstellung."
+
+#: includes/classes/backend/class-settings.php:150
+msgid ""
+"Enter a domain name only, for example consent.example.com: no path, port, "
+"user name, IP address or localhost."
+msgstr ""
+"Geben Sie nur einen Domainnamen ein, zum Beispiel consent.example.com: ohne "
+"Pfad, Port, Benutzernamen, IP-Adresse oder localhost."
+
+#: includes/classes/backend/class-settings.php:162
+#, php-format
+msgid ""
+"%s does not serve SDK v2 for this project. Check the domain, or choose "
+"another SDK delivery option."
+msgstr ""
+"%s stellt das SDK v2 für dieses Projekt nicht bereit. Prüfen Sie die Domain "
+"oder wählen Sie eine andere Option für die SDK-Bereitstellung."
+
+#: includes/classes/backend/class-settings.php:172
+msgid "Settings saved, except the SDK v2 settings."
+msgstr "Einstellungen gespeichert, außer denen des SDK v2."
+
+#: includes/classes/backend/class-settings.php:204
+msgid ""
+"Enter a base path made of letters, digits, hyphens and underscores, for "
+"example /manage-consent."
+msgstr ""
+"Geben Sie einen Basispfad aus Buchstaben, Ziffern, Binde- und Unterstrichen "
+"ein, zum Beispiel /manage-consent."
+
+#: includes/classes/backend/class-settings.php:209
+#, php-format
+msgid "WordPress uses the base path %s. Enter another one."
+msgstr "WordPress verwendet den Basispfad %s. Geben Sie einen anderen ein."
+
+#: includes/classes/backend/class-settings.php:223
+#, php-format
+msgid "A published page or post uses the base path %s. Enter another one."
+msgstr ""
+"Eine veröffentlichte Seite oder ein veröffentlichter Beitrag verwendet den "
+"Basispfad %s. Geben Sie einen anderen ein."
+
+#: templates/admin/main/fields/sdk-v2.php:5
+msgid "SDK delivery"
+msgstr "SDK-Bereitstellung"
+
 #~ msgid "True"
 #~ msgstr "Richtig"
 
