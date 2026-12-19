@@ -1,0 +1,37 @@
+{
+  "description": "Asset bytes for descriptor-set.valid.json (UTF-8 text). Check each against the descriptor reference with the same path: length, then sha384. `tampered` entries must fail with digest-mismatch.",
+  "assets": [
+    {
+      "path": "v1-3f9a0c2e.js",
+      "text": "/* sdk */window.__sdk=1;\n",
+      "outcome": "ok"
+    },
+    {
+      "path": "v1-3f9a0c2e.bootstrap.js",
+      "text": "/* bootstrap */window.__bootstrap=1;\n",
+      "outcome": "ok"
+    },
+    {
+      "path": "v1-3f9a0c2e.bootstrap-report.json",
+      "text": "{\"fragments\":[]}\n",
+      "outcome": "ok"
+    },
+    {
+      "path": "chunks/view.lazy-0a1b2c3d.js",
+      "text": "/* chunk */export default 1;\n",
+      "outcome": "ok"
+    }
+  ],
+  "tampered": [
+    {
+      "path": "v1-3f9a0c2e.js",
+      "text": "/* sdk */window.__sdk=2;\n",
+      "outcome": "digest-mismatch"
+    },
+    {
+      "path": "v1-3f9a0c2e.bootstrap.js",
+      "text": "/* bootstrap */window.__bootstrap=1;",
+      "outcome": "digest-mismatch"
+    }
+  ]
+}

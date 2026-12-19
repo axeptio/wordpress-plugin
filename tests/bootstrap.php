@@ -102,3 +102,84 @@ if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
 		return 0;
 	}
 }
+
+/*
+ * Time constants, options and file helpers used by the SDK distribution classes.
+ */
+defined( 'MINUTE_IN_SECONDS' ) || define( 'MINUTE_IN_SECONDS', 60 );
+defined( 'HOUR_IN_SECONDS' ) || define( 'HOUR_IN_SECONDS', 3600 );
+defined( 'WEEK_IN_SECONDS' ) || define( 'WEEK_IN_SECONDS', 604800 );
+
+if ( ! function_exists( 'get_option' ) ) {
+	/**
+	 * Stand-in reading the options kept in memory.
+	 *
+	 * @param string $name          Option name.
+	 * @param mixed  $default_value Value of a missing option.
+	 * @return mixed
+	 */
+	function get_option( $name, $default_value = false ) {
+		return $GLOBALS['xpwp_test_options'][ $name ] ?? $default_value;
+	}
+}
+
+if ( ! function_exists( 'update_option' ) ) {
+	/**
+	 * Stand-in keeping the options in memory.
+	 *
+	 * @param string $name  Option name.
+	 * @param mixed  $value Value.
+	 * @return true
+	 */
+	function update_option( $name, $value ) {
+		$GLOBALS['xpwp_test_options'][ $name ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_cache_delete' ) ) {
+	/**
+	 * Stand-in for the object cache, which the tests do not have.
+	 *
+	 * @return true
+	 */
+	function wp_cache_delete() {
+		return true;
+	}
+}
+
+if ( ! function_exists( 'set_transient' ) ) {
+	/**
+	 * Stand-in keeping nothing, as get_transient() never returns a value.
+	 *
+	 * @return true
+	 */
+	function set_transient() {
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_json_encode' ) ) {
+	/**
+	 * Minimal stand-in for the WordPress JSON encoder.
+	 *
+	 * @param mixed $value Value.
+	 * @param int   $flags Options.
+	 * @return string|false
+	 */
+	function wp_json_encode( $value, $flags = 0 ) {
+		return json_encode( $value, $flags ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
+	}
+}
+
+if ( ! function_exists( 'wp_mkdir_p' ) ) {
+	/**
+	 * Minimal stand-in for the WordPress recursive mkdir.
+	 *
+	 * @param string $target Path.
+	 * @return bool
+	 */
+	function wp_mkdir_p( $target ) {
+		return is_dir( $target ) || mkdir( $target, 0755, true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir
+	}
+}

@@ -1,0 +1,106 @@
+{
+  "description": "Each case: verify `file` as `kind` against test-publisher.trust-anchor.json with `expect`; the outcome is `ok` or the VerificationFailure reason. Then, for `ok` descriptor sets, check every asset in `assets.json`.",
+  "trustAnchor": "test-publisher.trust-anchor.json",
+  "cases": [
+    {
+      "file": "descriptor-set.valid.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "ok"
+    },
+    {
+      "file": "descriptor-set.unsigned.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "malformed"
+    },
+    {
+      "file": "descriptor-set.unsigned-envelope.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "malformed"
+    },
+    {
+      "file": "descriptor-set.resigned.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "bad-signature"
+    },
+    {
+      "file": "descriptor-set.foreign-key.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "unknown-key"
+    },
+    {
+      "file": "descriptor-set.payload-altered.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "bad-signature"
+    },
+    {
+      "file": "descriptor-set.digest-swapped.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "bad-signature"
+    },
+    {
+      "file": "descriptor-set.other-client.json",
+      "kind": "descriptor-set",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d"
+      },
+      "outcome": "identity-mismatch"
+    },
+    {
+      "file": "routing-snapshot.valid.json",
+      "kind": "routing-snapshot",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+        "lastGoodRevision": 2
+      },
+      "outcome": "ok"
+    },
+    {
+      "file": "routing-snapshot.stale.json",
+      "kind": "routing-snapshot",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+        "lastGoodRevision": 2
+      },
+      "outcome": "stale-revision"
+    },
+    {
+      "file": "routing-snapshot.payload-altered.json",
+      "kind": "routing-snapshot",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+        "lastGoodRevision": 2
+      },
+      "outcome": "bad-signature"
+    },
+    {
+      "file": "routing-snapshot.path-traversal.json",
+      "kind": "routing-snapshot",
+      "expect": {
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+        "lastGoodRevision": 2
+      },
+      "outcome": "malformed"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kid": "fnNGCjrn0cHWzTOz9yssKxuSjXdgHQHAH-YP-IL7HQQ",
+  "jwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "x7dvzk7DuVEUEqwrayw5BFSXz4VI6QKa8B2g-VXfUa4",
+    "y": "yRMKdufT_MAb2b1LIqY8Hj7rrb_zsdnejCwgjIEucXI"
+  }
+}

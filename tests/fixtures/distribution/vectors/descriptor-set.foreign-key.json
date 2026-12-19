@@ -1,0 +1,45 @@
+{
+  "payload": {
+    "kind": "descriptor-set",
+    "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+    "deploymentId": "v1-3f9a0c2e",
+    "descriptors": [
+      {
+        "schemaVersion": 1,
+        "protocolVersion": 1,
+        "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+        "configurationId": "5f0c1a2b3c4d5e6f7a8b9c0e",
+        "artifactVersion": "v1-3f9a0c2e",
+        "language": "fr-FR",
+        "jurisdiction": "gdpr",
+        "sdkVersion": "2.0.0",
+        "requiredCapabilities": [],
+        "bootstrap": {
+          "path": "v1-3f9a0c2e.bootstrap.js",
+          "bytes": 37,
+          "integrity": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+        },
+        "sdk": {
+          "path": "v1-3f9a0c2e.js",
+          "bytes": 25,
+          "integrity": "sha384-MDoLKmBSuvojs1tXc3ktXHajjb2ZZLtfGCz1JcwFHMUpHxi6BlSJY8SodkSthW+x"
+        },
+        "lazyAssets": [
+          {
+            "path": "chunks/view.lazy-0a1b2c3d.js",
+            "bytes": 29,
+            "integrity": "sha384-B1Q/pDG1F2ILkMp1IBZt3KGERGdh4zwaEQEpAD1W29H4zpJ0Ec+MYPrFA/cvV7oe"
+          }
+        ],
+        "report": {
+          "path": "v1-3f9a0c2e.bootstrap-report.json",
+          "bytes": 17,
+          "integrity": "sha384-Uk54cGyXnFjjUPLNkVe453v7Ffgo68+ttUwgBpdpdTYj24heBoGMCVXMbuXubkkS"
+        }
+      }
+    ]
+  },
+  "kid": "-zXBv7O9NGkp347wmq8i0akFbKbBS7r4Mvt8I09o4ps",
+  "alg": "ES256",
+  "sig": "cu9SNiZhGQZWlpBYe1pjAxjodT35_yPT--R0ET46igMXaNSBSz_vJE37MkXZSS3ohK-rBxIGxSESTR-xJ_4FJA"
+}
