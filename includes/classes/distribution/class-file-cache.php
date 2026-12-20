@@ -33,6 +33,18 @@ class File_Cache {
 	const FOLDER = '/sdk/';
 
 	/**
+	 * Folder of the icons and images. Nothing signs them, so PHP serves them, with
+	 * the type they were checked for.
+	 */
+	const MEDIA_FOLDER = '/media/';
+
+	/**
+	 * Number of icons and images to keep, and for how long.
+	 */
+	const MAX_MEDIA      = 300;
+	const MEDIA_LIFETIME = WEEK_IN_SECONDS;
+
+	/**
 	 * Age after which a temporary file was left by an interrupted write.
 	 */
 	const TEMPORARY_LIFETIME = HOUR_IN_SECONDS;
@@ -45,9 +57,9 @@ class File_Cache {
 	SetHandler default-handler
 </FilesMatch>
 <IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
 	<FilesMatch "\.(js|json)$">
 		Header set Cache-Control "public, max-age=31536000, immutable"
-		Header set X-Content-Type-Options "nosniff"
 	</FilesMatch>
 </IfModule>
 
@@ -184,6 +196,54 @@ HTACCESS;
 	}
 
 	/**
+	 * Read an icon or an image.
+	 *
+	 * @param string $name Text that identifies it.
+	 * @return string[]|null Content type and bytes, null when the folder does not have it.
+	 */
+	public function read_media( string $name ): ?array {
+		$path    = $this->get_media_path( $name );
+		$content = is_file( $path ) && ! is_link( $path ) ? explode( "\n", (string) file_get_contents( $path ), 2 ) : array();
+		return 2 === count( $content ) ? $content : null;
+	}
+
+	/**
+	 * Keep an icon or an image, unless the folder is full.
+	 *
+	 * @param string $name  Text that identifies it.
+	 * @param string $type  Content type.
+	 * @param string $bytes File content.
+	 */
+	public function write_media( string $name, string $type, string $bytes ): void {
+		$folder = $this->root . self::MEDIA_FOLDER;
+		if ( wp_mkdir_p( $folder ) && iterator_count( self::walk( $folder ) ) < self::MAX_MEDIA ) {
+			$this->put( substr( $this->get_media_path( $name ), strlen( $this->root ) ), "{$type}\n{$bytes}" );
+		}
+	}
+
+	/**
+	 * Delete the icons and images that are too old.
+	 */
+	public function prune_media(): void {
+		$folder = $this->root . self::MEDIA_FOLDER;
+		foreach ( is_dir( $folder ) ? self::walk( $folder ) : array() as $file ) {
+			if ( $file->isLink() || $file->getMTime() < time() - self::MEDIA_LIFETIME ) {
+				self::delete( $file );
+			}
+		}
+	}
+
+	/**
+	 * Get the path of an icon or an image.
+	 *
+	 * @param string $name Text that identifies it.
+	 * @return string
+	 */
+	private function get_media_path( string $name ): string {
+		return $this->root . self::MEDIA_FOLDER . hash( 'sha256', $name ) . '.media';
+	}
+
+	/**
 	 * Whether a store key can be a file of the folder: JavaScript or JSON, never
 	 * hidden, never a name a web server could run.
 	 *
@@ -280,9 +340,9 @@ HTACCESS;
 	 * List the content of a folder, without following links.
 	 *
 	 * @param string $folder Path.
-	 * @return iterable<\SplFileInfo> Files before the folders that hold them.
+	 * @return \Traversable<mixed, \SplFileInfo> Files before the folders that hold them.
 	 */
-	private static function walk( string $folder ): iterable {
+	private static function walk( string $folder ): \Traversable {
 		return new \RecursiveIteratorIterator(
 			new \RecursiveDirectoryIterator( $folder, \FilesystemIterator::SKIP_DOTS ),
 			\RecursiveIteratorIterator::CHILD_FIRST,

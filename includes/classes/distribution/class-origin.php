@@ -42,6 +42,17 @@ class Origin {
 	);
 
 	/**
+	 * Hosts of the fonts, vendor icons, images and videos, by namespace of the proxy
+	 * URLs. They are the same in every environment, and nothing signs their files.
+	 */
+	const MEDIA = array(
+		'fonts'    => 'https://fonts.axept.io/',
+		'favicons' => 'https://favicons.axept.io/',
+		'images'   => 'https://axeptio.imgix.net/',
+		'videos'   => 'https://axeptio-videos.imgix.net/',
+	);
+
+	/**
 	 * Key of the published test vectors. Anyone can sign with it.
 	 */
 	const TEST_ONLY_KID = 'fnNGCjrn0cHWzTOz9yssKxuSjXdgHQHAH-YP-IL7HQQ';
@@ -214,6 +225,29 @@ class Origin {
 				'redirection'         => 0,
 				'sslverify'           => true,
 				'limit_response_size' => self::MAX_DOCUMENT_BYTES,
+			)
+		);
+	}
+
+	/**
+	 * Read a font, an icon, an image or a video.
+	 *
+	 * @param string                $name      Namespace of the MEDIA constant.
+	 * @param string                $path      Path and query below it.
+	 * @param array<string, string> $headers   Request headers.
+	 * @param int                   $max_bytes Number of bytes to accept.
+	 * @return array<string, mixed>|\WP_Error Response of the WordPress HTTP API.
+	 */
+	public static function read_media( string $name, string $path, array $headers, int $max_bytes ) {
+		return wp_remote_get(
+			self::MEDIA[ $name ] . $path,
+			array(
+				'headers'             => $headers,
+				'timeout'             => self::TIMEOUT,
+				'redirection'         => 0,
+				'sslverify'           => true,
+				// One more byte, to notice a longer body.
+				'limit_response_size' => $max_bytes + 1,
 			)
 		);
 	}

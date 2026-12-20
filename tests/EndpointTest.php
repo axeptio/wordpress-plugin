@@ -25,6 +25,11 @@ it(
 		array( 'POST', 'consent/v2/projects/{c}/consents', array( 'tempId' => 'x' ), array( 'name' => 'consent', 'target' => 'v2/projects/{c}/consents' ) ),
 		array( 'POST', 'consent/v2/projects/{c}/data-subject/a%3Ab/ids', array(), array( 'name' => 'consent', 'target' => 'v2/projects/{c}/data-subject/a%3Ab/ids' ) ),
 		array( 'POST', 'api/v1/analytics/evts', array(), array( 'name' => 'analytics', 'target' => 'v1/analytics/evts' ) ),
+		array( 'GET', 'fonts/fonts.googleapis.com/css', array( 'family' => 'Source Sans 3:regular,500', 'display' => 'swap', 'x' => '1' ), array( 'name' => 'media', 'target' => 'fonts/fonts.googleapis.com/css?display=swap&family=Source%20Sans%203%3Aregular%2C500' ) ),
+		array( 'GET', 'fonts/fonts.gstatic.com/s/sourcesans3/v20/a-B_1.woff2', array( 'x' => '1' ), array( 'name' => 'media', 'target' => 'fonts/fonts.gstatic.com/s/sourcesans3/v20/a-B_1.woff2' ) ),
+		array( 'GET', 'favicons/favicons', array( 'domain' => 'example.com', 'sz' => '64' ), array( 'name' => 'media', 'target' => 'favicons/favicons?domain=example.com&sz=64' ) ),
+		array( 'GET', 'images/2024/01/a%20b.png', array( 'w' => '124', 'txt' => 'x', 'mark-align' => 'x', 'blend64' => 'x', 'auto' => 'format' ), array( 'name' => 'media', 'target' => 'images/2024/01/a%20b.png?auto=format&w=124' ) ),
+		array( 'GET', 'videos/a.mp4', array( 'video-codec' => 'h264' ), array( 'name' => 'media', 'target' => 'videos/a.mp4?video-codec=h264' ) ),
 	)
 );
 
@@ -50,6 +55,15 @@ it(
 		array( 'GET', 'consent/v2/projects/{c}/data-subject/a/ids' ),
 		array( 'GET', 'api/v1/analytics/evts' ),
 		array( 'POST', 'api/v1/other' ),
+		array( 'POST', 'images/a.png' ),
+		array( 'GET', 'images/' ),
+		array( 'GET', 'images/../a.png' ),
+		array( 'GET', 'images/%2e%2e/a.png' ),
+		array( 'GET', 'images/https%3A%2F%2Fexample.com%2Fa.png' ),
+		array( 'GET', 'fonts/example.com/css' ),
+		array( 'GET', 'fonts/fonts.gstatic.com/a.woff2' ),
+		array( 'GET', 'favicons/other' ),
+		array( 'GET', 'static/a.js' ),
 	)
 );
 

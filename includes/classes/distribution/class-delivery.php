@@ -234,12 +234,21 @@ class Delivery extends Module {
 	}
 
 	/**
+	 * Get the folder of the files.
+	 *
+	 * @return File_Cache|null Null when no folder can be written.
+	 */
+	public static function get_files(): ?File_Cache {
+		return File_Cache::open( File_Cache::get_folders( Sdk_Delivery::get_base_path() ) );
+	}
+
+	/**
 	 * Get the mirrored packages.
 	 *
 	 * @return Package_Reader|null Null when no folder can hold them.
 	 */
 	public static function get_packages(): ?Package_Reader {
-		$files = File_Cache::open( File_Cache::get_folders( Sdk_Delivery::get_base_path() ) );
+		$files = self::get_files();
 		return $files ? new Package_Reader( self::get_client_id(), Origin::current(), $files ) : null;
 	}
 
@@ -326,10 +335,12 @@ class Delivery extends Module {
 			throw new Refusal( 'permalinks', 'Pretty permalinks are off.' );
 		}
 
+		$files    = self::get_files();
 		$packages = self::get_packages();
-		if ( ! $packages ) {
+		if ( ! $files || ! $packages ) {
 			throw new Refusal( 'storage', 'No folder can hold the files.' );
 		}
+		$files->prune_media();
 		$packages->refresh();
 
 		$bootstraps = $packages->get_bootstraps();
