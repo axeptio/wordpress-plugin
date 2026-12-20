@@ -129,6 +129,7 @@ function activate() {
  * @return void
  */
 function deactivate() {
+	do_action( 'wpsc_delete_cookie', Third_Party\Wp_Rocket::COOKIE_KEY ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Action of WP Super Cache.
 }
 
 

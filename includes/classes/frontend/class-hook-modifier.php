@@ -15,6 +15,8 @@ use Axeptio\Plugin\Models\Recommended_Plugin_Settings;
 use Axeptio\Plugin\Models\Sdk;
 use Axeptio\Plugin\Models\Settings;
 use Axeptio\Plugin\Module;
+use Axeptio\Plugin\Third_Party\Page_Cache;
+use Axeptio\Plugin\Third_Party\Wp_Rocket;
 use Axeptio\Plugin\Utils\Search_Callback_File_Location;
 use Axeptio\Plugin\Utils\User_Hook_Parser;
 use Closure;
@@ -202,7 +204,7 @@ class Hook_Modifier extends Module {
 
 			// consent has been given for this plugin,
 			// no need to add it to the interception.
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_accepted( $configuration ) ) {
 				continue;
 			}
 
@@ -416,6 +418,25 @@ class Hook_Modifier extends Module {
 	}
 
 	/**
+	 * Check if the visitor accepted a plugin. The page then differs from the one of the
+	 * visitors who did not.
+	 *
+	 * @param array $configuration Plugin configuration array.
+	 * @return bool
+	 */
+	private function is_accepted( array $configuration ) {
+		if ( ! $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			return false;
+		}
+
+		if ( 'none' !== ( $configuration['wp_filter_mode'] ?? 'none' ) || 'none' !== ( $configuration['shortcode_tags_mode'] ?? 'none' ) ) {
+			Page_Cache::keep_private( ! empty( $_COOKIE[ Wp_Rocket::COOKIE_KEY ] ) );
+		}
+
+		return true;
+	}
+
+	/**
 	 * Check if the plugin has been consented or not.
 	 *
 	 * @param string $plugin Name of the plugin.
@@ -507,7 +528,7 @@ class Hook_Modifier extends Module {
 			// consent has been given for this plugin,
 			// no need to add it to the interception.
 
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_accepted( $configuration ) ) {
 				continue;
 			}
 
