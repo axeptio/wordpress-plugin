@@ -67,6 +67,7 @@ Registered modules (in `class-module-initialization.php`):
 - `Hook_Modifier` — consent-based script blocking
 - `Plugins` — REST API for plugin management
 - `Wp_Rocket` — WP Rocket cache compatibility
+- `Page_Cache` — SDK v2: one cached copy per set of choices with WP Super Cache and LiteSpeed; other caches do not store the pages that contain accepted extensions
 - `Settings` — backend settings registration
 - `Sdk_Proxy` — SDK v1 proxy endpoint
 - `Distribution\Delivery` — SDK v2: refresh of the signed packages (WP-Cron), readiness

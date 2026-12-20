@@ -19,6 +19,7 @@ use Axeptio\Plugin\Frontend\Sdk_V2;
 use Axeptio\Plugin\Init\Activate;
 use Axeptio\Plugin\Init\Activation_Hook;
 use Axeptio\Plugin\Models\Models;
+use Axeptio\Plugin\Third_Party\Page_Cache;
 use Axeptio\Plugin\Third_Party\Wp_Rocket;
 use ReflectionClass;
 
@@ -77,6 +78,7 @@ class Module_Initialization {
 			Hook_Modifier::class,
 			Plugins::class,
 			Wp_Rocket::class,
+			Page_Cache::class,
 			Settings::class,
 			Sdk_Proxy::class,
 			Delivery::class,
