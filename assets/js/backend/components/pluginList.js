@@ -234,7 +234,7 @@ const instance = function( args ) {
 			const metas = {
 				...Metas,
 				enabled: ! Boolean( Metas.enabled ) ? 1 : 0,
-				cookie_widget_step: 'wordpress',
+				cookie_widget_step: this.getPurpose( plugin ),
 			};
 
 			this.editedPlugin = plugin;
@@ -243,6 +243,11 @@ const instance = function( args ) {
 					Object.assign( Metas, metas );
 				}
 			} );
+		},
+
+		// Any other value is a step name of SDK v1.
+		getPurpose( { Metas } ) {
+			return String( Metas.cookie_widget_step ).startsWith( 'purpose:' ) ? Metas.cookie_widget_step : 'wordpress';
 		},
 
 		initEditedPlugin() {

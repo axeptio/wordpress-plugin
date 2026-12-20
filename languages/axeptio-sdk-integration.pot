@@ -1032,3 +1032,75 @@ msgstr ""
 #: includes/classes/distribution/class-delivery.php:184
 msgid "SDK v2 is being prepared."
 msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Analytics"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Targeted advertising"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "User experience"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Social networks"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Chat"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Email"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Customer relationship (CRM)"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Monitoring"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Testing"
+msgstr ""
+
+#: includes/classes/models/class-purposes.php
+msgid "Other"
+msgstr ""
+
+#: templates/admin/plugins/fields/edit.php
+msgid "Automatic: WordPress step"
+msgstr ""
+
+#. translators: %s: purpose, for example Analytics.
+#: templates/admin/plugins/fields/edit.php
+#, php-format
+msgid "Automatic: %s"
+msgstr ""
+
+#: templates/admin/plugins/fields/edit.php
+msgid "Purpose"
+msgstr ""
+
+#: templates/admin/plugins/fields/edit.php
+msgid ""
+"The consent banner lists the extension in the step of this purpose. Without "
+"such a step, it goes in the WordPress step."
+msgstr ""
+
+#: templates/admin/plugins/fields/edit.php
+msgid "Start the extension as soon as the visitor accepts it"
+msgstr ""
+
+#: templates/admin/plugins/fields/edit.php
+msgid ""
+"Without this option, the blocked hooks run from the next page. With it, the "
+"code they print at the top and bottom of the page runs right after consent. "
+"The PHP code of these hooks then runs before consent: leave this off if it "
+"sends data or sets cookies by itself."
+msgstr ""

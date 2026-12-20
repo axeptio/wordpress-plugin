@@ -71,7 +71,9 @@ Registered modules (in `class-module-initialization.php`):
 - `Sdk_Proxy` — SDK v1 proxy endpoint
 - `Distribution\Delivery` — SDK v2: refresh of the signed packages (WP-Cron), readiness
 - `Distribution\Endpoint` — SDK v2: answers the requests below the base path (default `/manage-consent`)
-- `Sdk_V2` — SDK v2 script tag and WP Consent API type, in place of v1 when SDK v2 is ready
+- `Sdk_V2` — SDK v2 script tags and WP Consent API type, in place of v1 when SDK v2 is ready
+
+With SDK v2, `assets/js/frontend/axeptio-v2.js` runs before the SDK, adds the vendors of `Models\Vendors` to the banner step of their purpose (`Models\Purposes`), and applies the choices. PHP reads them in the `axeptio_wp_vendors_{blog_id}` cookie, never in v1's `axeptio_cookies`. `Blocked_Output` runs a blocked `wp_head`, `wp_body_open` or `wp_footer` callback before consent and prints its output as JSON, when the extension has that option.
 
 ### Key Directory Layout
 

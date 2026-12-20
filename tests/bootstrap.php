@@ -183,3 +183,42 @@ if ( ! function_exists( 'wp_mkdir_p' ) ) {
 		return is_dir( $target ) || mkdir( $target, 0755, true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir
 	}
 }
+
+/*
+ * The parts of WordPress that Blocked_Output protects from the callbacks it runs.
+ */
+if ( ! class_exists( 'WP_Dependencies' ) ) {
+	/**
+	 * Minimal stand-in for the queue of scripts or styles.
+	 */
+	class WP_Dependencies { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound
+		/**
+		 * Registered dependencies.
+		 *
+		 * @var array
+		 */
+		public $registered = array();
+
+		/**
+		 * Handles to print.
+		 *
+		 * @var array
+		 */
+		public $queue = array();
+	}
+}
+
+if ( ! function_exists( 'remove_filter' ) ) {
+	/**
+	 * Minimal stand-in, for callbacks whose ID is their function name.
+	 *
+	 * @param string $name     Hook.
+	 * @param string $callback Callback.
+	 * @param int    $priority Priority.
+	 * @return true
+	 */
+	function remove_filter( $name, $callback, $priority = 10 ) {
+		unset( $GLOBALS['wp_filter'][ $name ]->callbacks[ $priority ][ $callback ] );
+		return true;
+	}
+}

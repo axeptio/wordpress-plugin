@@ -1242,6 +1242,85 @@ msgstr "Die SDK-Dateien sind unter dem Basispfad Ihrer Website nicht erreichbar.
 msgid "SDK v2 is being prepared."
 msgstr "Das SDK v2 wird vorbereitet."
 
+#: includes/classes/models/class-purposes.php
+msgid "Analytics"
+msgstr "Analyse"
+
+#: includes/classes/models/class-purposes.php
+msgid "Targeted advertising"
+msgstr "Gezielte Werbung"
+
+#: includes/classes/models/class-purposes.php
+msgid "User experience"
+msgstr "Nutzererlebnis"
+
+#: includes/classes/models/class-purposes.php
+msgid "Social networks"
+msgstr "Soziale Netzwerke"
+
+#: includes/classes/models/class-purposes.php
+msgid "Chat"
+msgstr "Chat"
+
+#: includes/classes/models/class-purposes.php
+msgid "Email"
+msgstr "E-Mail"
+
+#: includes/classes/models/class-purposes.php
+msgid "Customer relationship (CRM)"
+msgstr "Kundenbeziehungen (CRM)"
+
+#: includes/classes/models/class-purposes.php
+msgid "Monitoring"
+msgstr "Überwachung"
+
+#: includes/classes/models/class-purposes.php
+msgid "Testing"
+msgstr "Tests"
+
+#: includes/classes/models/class-purposes.php
+msgid "Other"
+msgstr "Sonstiges"
+
+#: templates/admin/plugins/fields/edit.php
+msgid "Automatic: WordPress step"
+msgstr "Automatisch: WordPress-Schritt"
+
+#. translators: %s: purpose, for example Analytics.
+#: templates/admin/plugins/fields/edit.php
+#, php-format
+msgid "Automatic: %s"
+msgstr "Automatisch: %s"
+
+#: templates/admin/plugins/fields/edit.php
+msgid "Purpose"
+msgstr "Zweck"
+
+#: templates/admin/plugins/fields/edit.php
+msgid ""
+"The consent banner lists the extension in the step of this purpose. Without "
+"such a step, it goes in the WordPress step."
+msgstr ""
+"Das Consent-Banner zeigt die Erweiterung im Schritt dieses Zwecks an. Gibt "
+"es diesen Schritt nicht, erscheint sie im WordPress-Schritt."
+
+#: templates/admin/plugins/fields/edit.php
+msgid "Start the extension as soon as the visitor accepts it"
+msgstr "Erweiterung starten, sobald der Besucher zustimmt"
+
+#: templates/admin/plugins/fields/edit.php
+msgid ""
+"Without this option, the blocked hooks run from the next page. With it, the "
+"code they print at the top and bottom of the page runs right after consent. "
+"The PHP code of these hooks then runs before consent: leave this off if it "
+"sends data or sets cookies by itself."
+msgstr ""
+"Ohne diese Option werden die blockierten Hooks ab der nächsten Seite "
+"ausgeführt. Mit ihr wird der Code, den sie oben und unten auf der Seite "
+"ausgeben, direkt nach der Zustimmung ausgeführt. Der PHP-Code dieser Hooks "
+"läuft dann vor der Zustimmung: Lassen Sie die Option deaktiviert, wenn er "
+"selbst Daten sendet oder Cookies setzt."
+
 #~ msgid "True"
 #~ msgstr "Richtig"
 

@@ -97,6 +97,7 @@ class Plugins {
 						'Metas'                      => $plugin_metadatas,
 						'HookModes'                  => Hook_Modes::all( $configuration_id, $plugin_key ),
 						'ShortcodeTagsModes'         => Shortcode_Tags_Modes::all( $configuration_id, $plugin_key ),
+						'AutomaticPurpose'           => Purposes::get_automatic( $plugin_key, $plugin_metadatas ),
 					);
 
 					if ( WP_Consent_API_Settings::is_active() ) {

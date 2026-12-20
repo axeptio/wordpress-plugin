@@ -9,6 +9,7 @@ namespace Axeptio\Plugin\Frontend;
 
 defined( 'ABSPATH' ) || exit;
 
+use Axeptio\Plugin\Distribution\Delivery;
 use Axeptio\Plugin\Models\I18n;
 use Axeptio\Plugin\Models\Plugins;
 use Axeptio\Plugin\Models\Recommended_Plugin_Settings;
@@ -422,6 +423,10 @@ class Hook_Modifier extends Module {
 	 * @return bool
 	 */
 	private function is_cookie_authorized( string $plugin ) {
+		if ( Delivery::is_on_page() ) {
+			return Sdk_V2::is_accepted( "wp_{$plugin}" );
+		}
+
 		/*
 		 * Cookie value is JSON-encoded, so sanitization must happen after decoding.
 		 * wp_unslash() removes magic quotes, then json_decode() parses the JSON.
@@ -516,6 +521,8 @@ class Hook_Modifier extends Module {
 				// and use the plugin name as key. By doing so, we're able to determine
 				// if the plugin should be intercepted AND if there hooks to avoid.
 
+				$is_replayed = 'inherit' === $configuration['wp_filter_mode'] ? $plugin_configuration['Metas']['Parent']['wp_filter_store_output'] ?? 0 : $configuration['wp_filter_store_output'] ?? 0;
+
 				$configuration['wp_filter_list'] = 'inherit' === $configuration['wp_filter_mode'] ? $plugin_configuration['Metas']['Parent']['wp_filter_list'] : $configuration['wp_filter_list'];
 				$configuration['wp_filter_mode'] = 'inherit' === $configuration['wp_filter_mode'] ? $plugin_configuration['Metas']['Parent']['wp_filter_mode'] : $configuration['wp_filter_mode'];
 
@@ -529,8 +536,9 @@ class Hook_Modifier extends Module {
 				}
 
 				$intercepted_plugins[ $configuration['plugin'] ] = array(
-					'mode' => $configuration['wp_filter_mode'],
-					'list' => $hooks,
+					'mode'        => $configuration['wp_filter_mode'],
+					'list'        => $hooks,
+					'is_replayed' => (bool) $is_replayed && Delivery::is_on_page(),
 				);
 			}
 		}
@@ -555,7 +563,7 @@ class Hook_Modifier extends Module {
 				}
 
 				// Otherwise we will wrap and overwrite the filter.
-				$wp_filter[ $filter ]->callbacks[ $priority ][ $name ]['function'] = $this->wrap_filter( $function['function'], $plugin, $filter );
+				$wp_filter[ $filter ]->callbacks[ $priority ][ $name ]['function'] = $this->wrap_filter( $function['function'], $plugin, $filter, $intercepted_plugins[ $plugin ]['is_replayed'] );
 			}
 		}
 
@@ -618,10 +626,17 @@ class Hook_Modifier extends Module {
 	 * @param mixed  $callback_function Callback function to wrap.
 	 * @param string $plugin Plugin name.
 	 * @param string $filter Filter name.
+	 * @param bool   $is_replayed Whether the page adds the output after consent.
 	 *
 	 * @return Closure
 	 */
-	private function wrap_filter( $callback_function, $plugin, $filter ) {
+	private function wrap_filter( $callback_function, $plugin, $filter, $is_replayed ) {
+		if ( $is_replayed && in_array( $filter, Blocked_Output::HOOKS, true ) ) {
+			return function () use ( $callback_function, $plugin ) {
+				Blocked_Output::print_as_text( $callback_function, func_get_args(), $plugin );
+			};
+		}
+
 		return function () use ( $callback_function, $plugin, $filter ) {
 			// noop for the moment. ob_start seems to break :
 			// "Cannot use output buffering in output buffering display handlers".

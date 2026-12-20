@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 use Axeptio\Plugin\Models\I18n;
+use Axeptio\Plugin\Models\Purposes;
+use Axeptio\Plugin\Models\Sdk_Delivery;
 
 $axeptio_is_multilingual = I18n::has_multilangual();
 $axeptio_languages       = array();
@@ -96,6 +98,36 @@ if ( $axeptio_is_multilingual ) {
 						>
 					</div>
 				</div>
+
+				<?php
+				if ( Sdk_Delivery::is_v2_enabled() ) :
+					$axeptio_purposes         = Purposes::all();
+					$axeptio_automatic_labels = array( '' => __( 'Automatic: WordPress step', 'axeptio-sdk-integration' ) );
+					foreach ( $axeptio_purposes as $axeptio_purpose => $axeptio_purpose_label ) {
+						/* translators: %s: purpose, for example Analytics. */
+						$axeptio_automatic_labels[ $axeptio_purpose ] = sprintf( __( 'Automatic: %s', 'axeptio-sdk-integration' ), $axeptio_purpose_label );
+					}
+					?>
+				<div>
+					<label for="vendor-purpose" class="block text-sm font-medium leading-6 text-gray-900">
+						<?php esc_html_e( 'Purpose', 'axeptio-sdk-integration' ); ?>
+					</label>
+					<select
+						id="vendor-purpose"
+						:value="getPurpose( editedPlugin )"
+						@change="editedPlugin.Metas.cookie_widget_step = $event.target.value; setHasChanged()"
+						class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-amber-400 sm:text-sm sm:leading-6"
+					>
+						<option value="wordpress" x-text="(<?php echo esc_attr( wp_json_encode( $axeptio_automatic_labels ) ); ?>)[ editedPlugin.AutomaticPurpose ?? '' ]"></option>
+						<?php foreach ( $axeptio_purposes as $axeptio_purpose => $axeptio_purpose_label ) : ?>
+						<option value="<?php echo esc_attr( Purposes::PREFIX . $axeptio_purpose ); ?>"><?php echo esc_html( $axeptio_purpose_label ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<p class="mt-3 text-xs leading-4 text-gray-600">
+						<?php esc_html_e( 'The consent banner lists the extension in the step of this purpose. Without such a step, it goes in the WordPress step.', 'axeptio-sdk-integration' ); ?>
+					</p>
+				</div>
+				<?php endif; ?>
 
 				<div>
 					<label for="vendor-short-description" class="block text-sm font-medium leading-6 text-gray-900">
@@ -223,6 +255,24 @@ if ( $axeptio_is_multilingual ) {
 							?>
 					</p>
 				</div>
+
+				<?php if ( Sdk_Delivery::is_v2_enabled() ) : ?>
+				<div x-show="editedPlugin.Metas.wp_filter_mode !== 'none' && editedPlugin.Metas.wp_filter_mode !== 'inherit'">
+					<?php
+					\Axeptio\Plugin\get_template_part(
+						'admin/common/fields/toggle',
+						array(
+							'id'           => 'xpwp_wp_filter_store_output',
+							'name'         => 'wp_filter_store_output',
+							'alpine_state' => 'editedPlugin.Metas.wp_filter_store_output',
+							'label'        => __( 'Start the extension as soon as the visitor accepts it', 'axeptio-sdk-integration' ),
+							'description'  => __( 'Without this option, the blocked hooks run from the next page. With it, the code they print at the top and bottom of the page runs right after consent. The PHP code of these hooks then runs before consent: leave this off if it sends data or sets cookies by itself.', 'axeptio-sdk-integration' ),
+							'checked'      => false,
+						)
+					);
+					?>
+				</div>
+				<?php endif; ?>
 
 				<div>
 					<label for="shortcode-tags-mode" class="block text-sm font-medium leading-6 text-gray-900">
