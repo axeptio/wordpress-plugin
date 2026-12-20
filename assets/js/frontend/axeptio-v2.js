@@ -253,7 +253,8 @@
 			copy.nonce = script.nonce;
 			copy.textContent = script.textContent;
 
-			const isWaiting = script.src && ! script.async && ( ! script.type || /javascript|module/.test( script.type ) );
+			// Firefox says that `script.async` is true here, whatever the HTML says.
+			const isWaiting = script.src && ! script.hasAttribute( 'async' ) && ( ! script.type || /javascript|module/.test( script.type ) );
 			if ( isWaiting ) {
 				copy.async = false;
 				copy.onload = resolve;
