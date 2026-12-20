@@ -202,9 +202,7 @@ class Hook_Modifier extends Module {
 
 			$configuration = 'all' === $cookies_version || ! isset( $plugin_configuration['Metas']['Merged'] ) ? $plugin_configuration['Metas'] : $plugin_configuration['Metas']['Merged'];
 
-			// consent has been given for this plugin,
-			// no need to add it to the interception.
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_accepted( $configuration ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] ) {
 				continue;
 			}
 
@@ -214,6 +212,12 @@ class Hook_Modifier extends Module {
 				$configuration['shortcode_tags_mode'] = 'inherit' === $configuration['shortcode_tags_mode'] ? $plugin_configuration['Metas']['Parent']['shortcode_tags_mode'] : $configuration['shortcode_tags_mode'];
 
 				$configuration = $this->maybe_apply_recommended_settings( $configuration, 'shortcode_tags' );
+
+				// consent has been given for this plugin,
+				// no need to add it to the interception.
+				if ( $this->is_accepted( $configuration['plugin'], $configuration['shortcode_tags_mode'] ) ) {
+					continue;
+				}
 
 				// Split shortcodes and their additional attributes
 				$shortcode_tags_data = array_map(
@@ -418,18 +422,19 @@ class Hook_Modifier extends Module {
 	}
 
 	/**
-	 * Check if the visitor accepted a plugin. The page then differs from the one of the
-	 * visitors who did not.
+	 * Check if the visitor accepted a plugin. When it would be blocked otherwise, the
+	 * page differs from the one of the visitors who did not accept it.
 	 *
-	 * @param array $configuration Plugin configuration array.
+	 * @param string $plugin Name of the plugin.
+	 * @param string $mode   Mode in force, once inherited and recommended settings are applied.
 	 * @return bool
 	 */
-	private function is_accepted( array $configuration ) {
-		if ( ! $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+	private function is_accepted( $plugin, $mode ) {
+		if ( ! $this->is_cookie_authorized( $plugin ) ) {
 			return false;
 		}
 
-		if ( Delivery::is_on_page() && ( 'none' !== ( $configuration['wp_filter_mode'] ?? 'none' ) || 'none' !== ( $configuration['shortcode_tags_mode'] ?? 'none' ) ) ) {
+		if ( 'none' !== $mode && Delivery::is_on_page() ) {
 			Page_Cache::keep_private( Sdk_V2::is_identified() );
 		}
 
@@ -529,10 +534,7 @@ class Hook_Modifier extends Module {
 
 			$configuration = 'all' === $cookies_version || ! isset( $plugin_configuration['Metas']['Merged'] ) ? $plugin_configuration['Metas'] : $plugin_configuration['Metas']['Merged'];
 
-			// consent has been given for this plugin,
-			// no need to add it to the interception.
-
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_accepted( $configuration ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] ) {
 				continue;
 			}
 
@@ -552,6 +554,12 @@ class Hook_Modifier extends Module {
 				$hooks  = $parser->get_hooks();
 
 				if ( 0 === count( $hooks ) && ( 'whitelist' === $configuration['wp_filter_mode'] || 'blacklist' === $configuration['wp_filter_mode'] ) ) {
+					continue;
+				}
+
+				// consent has been given for this plugin,
+				// no need to add it to the interception.
+				if ( $this->is_accepted( $configuration['plugin'], $configuration['wp_filter_mode'] ) ) {
 					continue;
 				}
 

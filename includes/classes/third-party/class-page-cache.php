@@ -121,6 +121,6 @@ class Page_Cache extends Module {
 	private static function is_used_by_litespeed(): bool {
 		$cookies = isset( $_SERVER['LSCACHE_VARY_COOKIE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['LSCACHE_VARY_COOKIE'] ) ) : '';
 
-		return in_array( Wp_Rocket::COOKIE_KEY, explode( ',', $cookies ), true );
+		return in_array( Wp_Rocket::COOKIE_KEY, array_map( 'trim', explode( ',', $cookies ) ), true );
 	}
 }
