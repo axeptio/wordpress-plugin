@@ -92,9 +92,8 @@ class Visitor {
 				$headers['X-Viewer-Country'] = $country;
 			}
 		}
-		if ( self::is_public( $address ) ) {
-			$headers['X-Viewer-Ip'] = $address;
-		}
+		// Without this header, Axeptio would locate the server of this website instead.
+		$headers['X-Viewer-Ip'] = self::is_public( $address ) ? $address : 'unknown';
 		return $headers;
 	}
 

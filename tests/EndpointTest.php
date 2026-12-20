@@ -71,9 +71,9 @@ it(
 
 it(
 	'finds the address of the visitor',
-	function ( array $server, ?string $address, ?string $country = null ) {
+	function ( array $server, string $address, ?string $country = null ) {
 		$headers = Visitor::get_headers( $server );
-		expect( $headers['X-Viewer-Ip'] ?? null )->toBe( $address );
+		expect( $headers['X-Viewer-Ip'] )->toBe( $address );
 		expect( $headers['X-Viewer-Country'] ?? null )->toBe( $country );
 	}
 )->with(
@@ -85,7 +85,9 @@ it(
 		'a local proxy, spoofed first hop'       => array( array( 'REMOTE_ADDR' => '10.0.0.3', 'HTTP_X_FORWARDED_FOR' => '8.8.8.8, 81.2.69.142, 10.0.0.9' ), '81.2.69.142' ),
 		'a local proxy behind Cloudflare'        => array( array( 'REMOTE_ADDR' => '127.0.0.1', 'HTTP_X_FORWARDED_FOR' => '8.8.8.8, 172.71.1.2', 'HTTP_CF_CONNECTING_IP' => '81.2.69.142', 'HTTP_CF_IPCOUNTRY' => 'GB' ), '81.2.69.142', 'GB' ),
 		'IPv4 written as IPv6'                   => array( array( 'REMOTE_ADDR' => '::ffff:81.2.69.142' ), '81.2.69.142' ),
-		'not an address'                         => array( array( 'REMOTE_ADDR' => 'unix:' ), null ),
+		'not an address'                         => array( array( 'REMOTE_ADDR' => 'unix:' ), 'unknown' ),
+		'a local proxy that names nobody'        => array( array( 'REMOTE_ADDR' => '10.0.0.3' ), 'unknown' ),
+		'Cloudflare without the visitor'         => array( array( 'REMOTE_ADDR' => '172.71.1.2' ), 'unknown' ),
 	)
 );
 
@@ -100,7 +102,7 @@ it(
 				'CONTENT_TYPE'       => 'text/plain;charset=UTF-8',
 			)
 		);
-		expect( $headers )->toBe( array( 'User-Agent' => '', 'Content-Type' => 'text/plain;charset=UTF-8' ) );
+		expect( $headers )->toBe( array( 'User-Agent' => '', 'Content-Type' => 'text/plain;charset=UTF-8', 'X-Viewer-Ip' => 'unknown' ) );
 	}
 );
 
