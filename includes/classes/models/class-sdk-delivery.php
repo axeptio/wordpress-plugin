@@ -30,6 +30,8 @@ class Sdk_Delivery {
 
 	const MODES = array( self::MODE_CDN, self::MODE_PROXY, self::MODE_AXEPTIO_PROXY );
 
+	const DEFAULT_MODE = self::MODE_CDN;
+
 	const DEFAULT_BASE_PATH = '/manage-consent';
 
 	/**
@@ -47,7 +49,7 @@ class Sdk_Delivery {
 	 * @return string One of the MODE_* constants.
 	 */
 	public static function get_mode(): string {
-		return (string) Settings::get_option( 'sdk_delivery', self::MODE_PROXY );
+		return (string) Settings::get_option( 'sdk_delivery', self::DEFAULT_MODE );
 	}
 
 	/**
