@@ -450,7 +450,7 @@ class Delivery extends Module {
 	 * @return string Empty when they do not serve it from this website.
 	 */
 	private static function get_served_path( $settings ): string {
-		if ( ! is_array( $settings ) || empty( $settings['sdk_v2'] ) || Sdk_Delivery::MODE_PROXY !== ( $settings['sdk_delivery'] ?? Sdk_Delivery::MODE_PROXY ) ) {
+		if ( ! is_array( $settings ) || empty( $settings['sdk_v2'] ) || Sdk_Delivery::MODE_PROXY !== ( $settings['sdk_delivery'] ?? Sdk_Delivery::DEFAULT_MODE ) ) {
 			return '';
 		}
 		return (string) ( $settings['sdk_proxy_path'] ?? Sdk_Delivery::DEFAULT_BASE_PATH );

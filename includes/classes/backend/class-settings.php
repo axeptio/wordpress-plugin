@@ -134,7 +134,7 @@ class Settings extends Module {
 		}
 
 		$old_value = is_array( $old_value ) ? $old_value : array();
-		$mode      = $new_value['sdk_delivery'] ?? Sdk_Delivery::MODE_PROXY;
+		$mode      = $new_value['sdk_delivery'] ?? Sdk_Delivery::DEFAULT_MODE;
 		$errors    = array();
 
 		if ( ! in_array( $mode, Sdk_Delivery::MODES, true ) ) {
