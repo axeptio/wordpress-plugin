@@ -372,6 +372,9 @@ class Admin_Callbacks {
 				'notice' => \Axeptio\Plugin\Distribution\Delivery::get_problem_message(),
 				'mode'   => Sdk_Delivery::get_mode(),
 				'modes'  => array(
+					Sdk_Delivery::MODE_CDN           => array(
+						'label' => __( 'Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)', 'axeptio-sdk-integration' ),
+					),
 					Sdk_Delivery::MODE_PROXY         => array(
 						'label' => __( 'Proxy the SDK from this domain', 'axeptio-sdk-integration' ),
 						'input' => array(
@@ -383,9 +386,6 @@ class Admin_Callbacks {
 							'placeholder' => Sdk_Delivery::DEFAULT_BASE_PATH,
 							'instruction' => __( 'Path of your website that serves the SDK files. No page or post can use it.', 'axeptio-sdk-integration' ),
 						),
-					),
-					Sdk_Delivery::MODE_CDN           => array(
-						'label' => __( 'Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)', 'axeptio-sdk-integration' ),
 					),
 					Sdk_Delivery::MODE_AXEPTIO_PROXY => array(
 						'label' => __( 'Use Axeptio Proxy', 'axeptio-sdk-integration' ),

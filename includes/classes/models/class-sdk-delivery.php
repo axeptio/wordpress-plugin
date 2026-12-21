@@ -28,7 +28,7 @@ class Sdk_Delivery {
 	 */
 	const MODE_AXEPTIO_PROXY = 'axeptio_proxy';
 
-	const MODES = array( self::MODE_PROXY, self::MODE_CDN, self::MODE_AXEPTIO_PROXY );
+	const MODES = array( self::MODE_CDN, self::MODE_PROXY, self::MODE_AXEPTIO_PROXY );
 
 	const DEFAULT_BASE_PATH = '/manage-consent';
 
