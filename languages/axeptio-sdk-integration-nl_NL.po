@@ -1161,15 +1161,6 @@ msgstr ""
 "Voer alleen een domeinnaam in, bijvoorbeeld consent.example.com: geen pad, "
 "poort, gebruikersnaam, IP-adres of localhost."
 
-#: includes/classes/backend/class-settings.php:162
-#, php-format
-msgid ""
-"%s does not serve SDK v2 for this project. Check the domain, or choose "
-"another SDK delivery option."
-msgstr ""
-"%s levert SDK v2 niet voor dit project. Controleer het domein of kies een "
-"andere optie voor SDK-levering."
-
 #: includes/classes/backend/class-settings.php:172
 msgid "Settings saved, except the SDK v2 settings."
 msgstr "Instellingen opgeslagen, behalve die van SDK v2."

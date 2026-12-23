@@ -156,12 +156,8 @@ class Settings extends Module {
 		if ( ! empty( $new_value['sdk_v2'] ) ) {
 			$used_error = $errors['sdk_delivery'] ?? $errors[ self::SDK_V2_MODE_KEYS[ $mode ] ?? '' ] ?? '';
 
-			if ( '' === $used_error && Sdk_Delivery::MODE_AXEPTIO_PROXY === $mode && ! $this->is_serving_sdk_v2( $new_value['sdk_proxy_domain'], (string) ( $new_value['client_id'] ?? '' ) ) ) {
-				$used_error = sprintf(
-					/* translators: %s: domain name. */
-					__( '%s does not serve SDK v2 for this project. Check the domain, or choose another SDK delivery option.', 'axeptio-sdk-integration' ),
-					esc_html( $new_value['sdk_proxy_domain'] )
-				);
+			if ( '' === $used_error && Sdk_Delivery::MODE_AXEPTIO_PROXY === $mode ) {
+				$used_error = __( 'This delivery option does not serve SDK v2 yet.', 'axeptio-sdk-integration' );
 			}
 		}
 
@@ -246,31 +242,6 @@ class Settings extends Module {
 		$host = strtolower( $matches[1] );
 
 		return strlen( $host ) > 253 || '.localhost' === substr( $host, -10 ) ? '' : $host;
-	}
-
-	/**
-	 * Check that a domain publishes the SDK v2 routing of a project.
-	 *
-	 * @param string $domain    Host name.
-	 * @param string $client_id Axeptio project ID.
-	 * @return bool
-	 */
-	private function is_serving_sdk_v2( string $domain, string $client_id ): bool {
-		$response = wp_safe_remote_get(
-			'https://' . $domain . '/sdk/' . rawurlencode( $client_id ) . '/routing.json',
-			array(
-				'timeout'     => 5,
-				'redirection' => 0,
-			)
-		);
-
-		if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
-			return false;
-		}
-
-		$routing = json_decode( wp_remote_retrieve_body( $response ), true );
-
-		return is_array( $routing ) && is_int( $routing['revision'] ?? null );
 	}
 
 	/**

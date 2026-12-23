@@ -1,5 +1,6 @@
 <?php
 
+use Axeptio\Plugin\Distribution\Bootstrap_Composer;
 use Axeptio\Plugin\Distribution\Delivery;
 use Axeptio\Plugin\Distribution\Endpoint;
 use Axeptio\Plugin\Distribution\Visitor;
@@ -28,7 +29,7 @@ it(
 		array( 'GET', 'fonts/fonts.googleapis.com/css', array( 'family' => 'Source Sans 3:regular,500', 'display' => 'swap', 'x' => '1' ), array( 'name' => 'media', 'target' => 'fonts/fonts.googleapis.com/css?display=swap&family=Source%20Sans%203%3Aregular%2C500' ) ),
 		array( 'GET', 'fonts/fonts.gstatic.com/s/sourcesans3/v20/a-B_1.woff2', array( 'x' => '1' ), array( 'name' => 'media', 'target' => 'fonts/fonts.gstatic.com/s/sourcesans3/v20/a-B_1.woff2' ) ),
 		array( 'GET', 'favicons/favicons', array( 'domain' => 'example.com', 'sz' => '64' ), array( 'name' => 'media', 'target' => 'favicons/favicons?domain=example.com&sz=64' ) ),
-		array( 'GET', 'images/2024/01/a%20b.png', array( 'w' => '124', 'txt' => 'x', 'mark-align' => 'x', 'blend64' => 'x', 'auto' => 'format' ), array( 'name' => 'media', 'target' => 'images/2024/01/a%20b.png?auto=format&w=124' ) ),
+		array( 'GET', 'images/2024/01/a%20b.png', array( 'w' => '124', 'h' => '12345', 'txt' => 'x', 'blur' => '1', 'auto' => 'format' ), array( 'name' => 'media', 'target' => 'images/2024/01/a%20b.png?auto=format&w=124' ) ),
 		array( 'GET', 'videos/a.mp4', array( 'video-codec' => 'h264' ), array( 'name' => 'media', 'target' => 'videos/a.mp4?video-codec=h264' ) ),
 	)
 );
@@ -67,6 +68,42 @@ it(
 	)
 );
 
+it(
+	'relays the requests of this website only',
+	function ( array $server, string $method, bool $is_accepted ) {
+		expect( Endpoint::is_same_origin( $server, $method, 'https://Example.com/blog/manage-consent' ) )->toBe( $is_accepted );
+	}
+)->with(
+	array(
+		'its own page'                  => array( array( 'HTTP_ORIGIN' => 'https://example.com' ), 'POST', true ),
+		'its own page, by referrer'     => array( array( 'HTTP_REFERER' => 'https://example.com/a?b' ), 'POST', true ),
+		'a read without a source'       => array( array(), 'GET', true ),
+		'a write without a source'      => array( array(), 'POST', false ),
+		'another website'               => array( array( 'HTTP_ORIGIN' => 'https://evil.test', 'HTTP_REFERER' => 'https://example.com/' ), 'POST', false ),
+		'another website, reading'      => array( array( 'HTTP_ORIGIN' => 'https://evil.test' ), 'GET', false ),
+		'a name that starts like it'    => array( array( 'HTTP_ORIGIN' => 'https://example.com.evil.test' ), 'POST', false ),
+		'another port'                  => array( array( 'HTTP_ORIGIN' => 'https://example.com:8443' ), 'POST', false ),
+		'a sandboxed frame'             => array( array( 'HTTP_ORIGIN' => 'null' ), 'POST', false ),
+	)
+);
+
+it(
+	'recognizes the bootstrap of a project',
+	function ( string $answer, bool $is_bootstrap ) {
+		expect( Bootstrap_Composer::is_bootstrap( $answer, XPWP_CLIENT ) )->toBe( $is_bootstrap );
+	}
+)->with(
+	function () {
+		$answer = 'window.__axeptioDelivery={context:{protocolVersion:1,clientId:"' . XPWP_CLIENT . '",configurationId:"c",artifactVersion:"v1-a",publicationId:"p",language:"fr-FR",jurisdiction:"gdpr",fallback:false,assetBaseUrl:"https://files.example.com/"},sdk:{url:"x"}};' . "\n;(function(){})();";
+		return array(
+			'its own'               => array( $answer, true ),
+			'of another project'    => array( str_replace( XPWP_CLIENT, 'aaaaaaaaaaaaaaaaaaaaaaaa', $answer ), false ),
+			'a page of a firewall'  => array( '<html>Blocked</html>', false ),
+			'nothing'               => array( '', false ),
+		);
+	}
+);
+
 // The visitor's address, from headers anyone can send.
 
 it(
@@ -78,11 +115,13 @@ it(
 	}
 )->with(
 	array(
-		'a direct visitor, headers ignored'      => array( array( 'REMOTE_ADDR' => '81.2.69.142', 'HTTP_X_FORWARDED_FOR' => '8.8.8.8', 'HTTP_CF_CONNECTING_IP' => '9.9.9.9', 'HTTP_CF_IPCOUNTRY' => 'US' ), '81.2.69.142' ),
+		'a direct visitor, Cloudflare ignored'   => array( array( 'REMOTE_ADDR' => '81.2.69.142', 'HTTP_CF_CONNECTING_IP' => '9.9.9.9', 'HTTP_CF_IPCOUNTRY' => 'US' ), '81.2.69.142' ),
+		'another CDN'                            => array( array( 'REMOTE_ADDR' => '130.176.1.2', 'HTTP_X_FORWARDED_FOR' => '81.2.69.142' ), '81.2.69.142' ),
+		'another CDN, then a local proxy'        => array( array( 'REMOTE_ADDR' => '10.0.0.3', 'HTTP_X_FORWARDED_FOR' => '192.168.1.4, 81.2.69.142, 130.176.1.2' ), '81.2.69.142' ),
 		'Cloudflare'                             => array( array( 'REMOTE_ADDR' => '172.71.1.2', 'HTTP_CF_CONNECTING_IP' => '81.2.69.142', 'HTTP_CF_IPCOUNTRY' => 'GB' ), '81.2.69.142', 'GB' ),
 		'Cloudflare over IPv6, unknown country'  => array( array( 'REMOTE_ADDR' => '2a06:98c5::1', 'HTTP_CF_CONNECTING_IP' => '2001:4860::8', 'HTTP_CF_IPCOUNTRY' => 'XX' ), '2001:4860::8' ),
 		'just outside a Cloudflare range'        => array( array( 'REMOTE_ADDR' => '172.72.0.1', 'HTTP_CF_CONNECTING_IP' => '81.2.69.142', 'HTTP_CF_IPCOUNTRY' => 'GB' ), '172.72.0.1' ),
-		'a local proxy, spoofed first hop'       => array( array( 'REMOTE_ADDR' => '10.0.0.3', 'HTTP_X_FORWARDED_FOR' => '8.8.8.8, 81.2.69.142, 10.0.0.9' ), '81.2.69.142' ),
+		'a local proxy'                          => array( array( 'REMOTE_ADDR' => '10.0.0.3', 'HTTP_X_FORWARDED_FOR' => '81.2.69.142, 10.0.0.9' ), '81.2.69.142' ),
 		'a local proxy behind Cloudflare'        => array( array( 'REMOTE_ADDR' => '127.0.0.1', 'HTTP_X_FORWARDED_FOR' => '8.8.8.8, 172.71.1.2', 'HTTP_CF_CONNECTING_IP' => '81.2.69.142', 'HTTP_CF_IPCOUNTRY' => 'GB' ), '81.2.69.142', 'GB' ),
 		'IPv4 written as IPv6'                   => array( array( 'REMOTE_ADDR' => '::ffff:81.2.69.142' ), '81.2.69.142' ),
 		'not an address'                         => array( array( 'REMOTE_ADDR' => 'unix:' ), 'unknown' ),
