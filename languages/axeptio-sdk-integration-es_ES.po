@@ -934,7 +934,7 @@ msgstr "Descripción del marcador de posición de código corto"
 #. translators: %s: Name of the plugin
 #. translators: $s: Name of the plugin
 #: templates/admin/plugins/fields/edit.php:332
-#: templates/frontend/shortcode-placeholder.php:23
+#: templates/frontend/shortcode-placeholder.php:28
 #, php-format
 msgid ""
 "This content is blocked because we take the protection of your data very "
@@ -963,7 +963,7 @@ msgid "Shortcode placeholder button text"
 msgstr "Texto del botón de marcador de posición del código corto"
 
 #: templates/admin/plugins/fields/edit.php:361
-#: templates/frontend/shortcode-placeholder.php:33
+#: templates/frontend/shortcode-placeholder.php:38
 msgid "I accept this service"
 msgstr "Acepto este servicio"
 
@@ -1106,6 +1106,34 @@ msgstr ""
 #: includes/classes/admin/pages/class-admin-callbacks.php:44
 msgid "Your changes have been saved."
 msgstr "Tus cambios se han guardado."
+
+#: includes/classes/admin/pages/class-admin-main.php:317
+msgid "Site editors"
+msgstr "Editores del sitio"
+
+#: templates/admin/main/fields/site-editors.php:11
+msgid "Do not load Axeptio for site editors"
+msgstr "No cargar Axeptio para los editores del sitio"
+
+#: templates/admin/main/fields/site-editors.php:12
+msgid ""
+"Logged-in contributors, authors, editors and administrators. Their consent is "
+"treated as refused."
+msgstr ""
+"Colaboradores, autores, editores y administradores conectados. Su "
+"consentimiento se considera rechazado."
+
+#: templates/admin/main/fields/site-editors.php:19
+msgid ""
+"To stay compliant, make sure no other script tracks these users, for example "
+"one added in your theme or Google Tag Manager."
+msgstr ""
+"Para cumplir la normativa, asegúrate de que ningún otro script rastree a "
+"estos usuarios, por ejemplo uno añadido en tu tema o en Google Tag Manager."
+
+#: templates/frontend/shortcode-placeholder.php:17
+msgid "Hidden content: Axeptio does not load on this page."
+msgstr "Contenido oculto: Axeptio no se carga en esta página."
 
 #~ msgid "True"
 #~ msgstr "Cierto"

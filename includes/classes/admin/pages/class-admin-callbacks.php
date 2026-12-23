@@ -76,6 +76,15 @@ class Admin_Callbacks {
 	}
 
 	/**
+	 * Toggle that keeps the SDK away from site editors.
+	 *
+	 * @return void
+	 */
+	public function exclude_site_editors_set(): void {
+		\Axeptio\Plugin\get_template_part( 'admin/main/fields/site-editors' );
+	}
+
+	/**
 	 * Options page
 	 *
 	 * @return void
