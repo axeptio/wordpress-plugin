@@ -15,6 +15,8 @@ use Axeptio\Plugin\Models\Recommended_Plugin_Settings;
 use Axeptio\Plugin\Models\Sdk;
 use Axeptio\Plugin\Models\Settings;
 use Axeptio\Plugin\Module;
+use Axeptio\Plugin\Third_Party\Page_Cache;
+use Axeptio\Plugin\Third_Party\Wp_Rocket;
 use Axeptio\Plugin\Utils\Search_Callback_File_Location;
 use Axeptio\Plugin\Utils\User_Hook_Parser;
 use Closure;
@@ -200,9 +202,7 @@ class Hook_Modifier extends Module {
 
 			$configuration = 'all' === $cookies_version || ! isset( $plugin_configuration['Metas']['Merged'] ) ? $plugin_configuration['Metas'] : $plugin_configuration['Metas']['Merged'];
 
-			// consent has been given for this plugin,
-			// no need to add it to the interception.
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] ) {
 				continue;
 			}
 
@@ -212,6 +212,12 @@ class Hook_Modifier extends Module {
 				$configuration['shortcode_tags_mode'] = 'inherit' === $configuration['shortcode_tags_mode'] ? $plugin_configuration['Metas']['Parent']['shortcode_tags_mode'] : $configuration['shortcode_tags_mode'];
 
 				$configuration = $this->maybe_apply_recommended_settings( $configuration, 'shortcode_tags' );
+
+				// consent has been given for this plugin,
+				// no need to add it to the interception.
+				if ( $this->is_accepted( $configuration['plugin'], $configuration['shortcode_tags_mode'] ) ) {
+					continue;
+				}
 
 				// Split shortcodes and their additional attributes
 				$shortcode_tags_data = array_map(
@@ -416,6 +422,26 @@ class Hook_Modifier extends Module {
 	}
 
 	/**
+	 * Check if the visitor accepted a plugin. When it would be blocked otherwise, the
+	 * page differs from the one of the visitors who did not accept it.
+	 *
+	 * @param string $plugin Name of the plugin.
+	 * @param string $mode   Mode in force, once inherited and recommended settings are applied.
+	 * @return bool
+	 */
+	private function is_accepted( $plugin, $mode ) {
+		if ( ! $this->is_cookie_authorized( $plugin ) ) {
+			return false;
+		}
+
+		if ( 'none' !== $mode ) {
+			Page_Cache::keep_private( ! empty( $_COOKIE[ Wp_Rocket::COOKIE_KEY ] ) );
+		}
+
+		return true;
+	}
+
+	/**
 	 * Check if the plugin has been consented or not.
 	 *
 	 * @param string $plugin Name of the plugin.
@@ -504,10 +530,7 @@ class Hook_Modifier extends Module {
 
 			$configuration = 'all' === $cookies_version || ! isset( $plugin_configuration['Metas']['Merged'] ) ? $plugin_configuration['Metas'] : $plugin_configuration['Metas']['Merged'];
 
-			// consent has been given for this plugin,
-			// no need to add it to the interception.
-
-			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] || $this->is_cookie_authorized( $configuration['plugin'] ) ) {
+			if ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] ) {
 				continue;
 			}
 
@@ -525,6 +548,12 @@ class Hook_Modifier extends Module {
 				$hooks  = $parser->get_hooks();
 
 				if ( 0 === count( $hooks ) && ( 'whitelist' === $configuration['wp_filter_mode'] || 'blacklist' === $configuration['wp_filter_mode'] ) ) {
+					continue;
+				}
+
+				// consent has been given for this plugin,
+				// no need to add it to the interception.
+				if ( $this->is_accepted( $configuration['plugin'], $configuration['wp_filter_mode'] ) ) {
 					continue;
 				}
 
