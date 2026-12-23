@@ -55,7 +55,7 @@
     "node": "24.21.0"
   },
   "resolutions": {
-    "@typescript-eslint/typescript-estree@npm:6.21.0/minimatch": "^9.0.7",
+    "@typescript-eslint/typescript-estree@npm:6.21.0/minimatch": "^11.0.8",
     "@babel/core": "^7.29.6"
   }
 }
