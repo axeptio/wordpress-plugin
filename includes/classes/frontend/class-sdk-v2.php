@@ -18,6 +18,7 @@ use Axeptio\Plugin\Models\Project_Versions;
 use Axeptio\Plugin\Models\Settings;
 use Axeptio\Plugin\Models\Vendors;
 use Axeptio\Plugin\Module;
+use Axeptio\Plugin\Third_Party\Wp_Rocket;
 use function Axeptio\Plugin\script_url;
 
 class Sdk_V2 extends Module {
@@ -133,10 +134,30 @@ class Sdk_V2 extends Module {
 	 * @return bool
 	 */
 	public static function is_accepted( string $vendor ): bool {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only compared with a known ID.
-		$cookie = wp_unslash( $_COOKIE[ self::get_cookie_name() ] ?? '' );
+		return in_array( $vendor, explode( ',', self::get_cookie( self::get_cookie_name() ) ), true );
+	}
 
-		return is_string( $cookie ) && in_array( $vendor, explode( ',', $cookie ), true );
+	/**
+	 * Whether the cookie that page caches read names the accepted vendors. The
+	 * frontend script writes both.
+	 *
+	 * @return bool
+	 */
+	public static function is_identified(): bool {
+		return hash( 'sha256', self::get_cookie( self::get_cookie_name() ) ) === self::get_cookie( Wp_Rocket::COOKIE_KEY );
+	}
+
+	/**
+	 * Get the value of a cookie.
+	 *
+	 * @param string $name Cookie name.
+	 * @return string Empty when there is none.
+	 */
+	private static function get_cookie( string $name ): string {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only compared with known values.
+		$cookie = wp_unslash( $_COOKIE[ $name ] ?? '' );
+
+		return is_string( $cookie ) ? $cookie : '';
 	}
 
 	/**
