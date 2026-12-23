@@ -144,7 +144,3 @@ The following exist locally (via Taskfile or Docker) but are **not run in GitHub
 | PHPStan | `task php-stan`   | Not included in `deploy.yml`          |
 | Rector  | `composer rector` | Not included in `deploy.yml`          |
 | Docker  | `task build`      | CI installs tools natively, no Docker |
-
-> **Note:** A legacy `.gitlab-ci.yml` file is still present in the repository.
-> It only ran PHPCS and ESLint and was used before the migration to GitHub Actions.
-> It is no longer active and should be removed. See [Improvements #5](improvements.md).

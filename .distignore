@@ -47,7 +47,6 @@ docker-compose.yml
 .dockerignore
 
 # CI/CD
-/.gitlab-ci.yml
 Taskfile.yml
 
 # IDE

@@ -13,7 +13,6 @@ Issues, risks, and proposals identified during the deployment workflow review.
 | #   | Area     | Issue                                                                                 | Recommendation                                                             |
 | :-- | :------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------- |
 | 3   | Workflow | PHP version mismatch: CI uses PHP 7.4 only; `composer.json` supports `^7.4 \|\| ^8.0` | Add a matrix build testing PHP 7.4 and 8.x to match declared support range |
-| 5   | Workflow | `.gitlab-ci.yml` still present after migration to GitHub Actions                      | Remove the file; it is no longer active and misleads contributors          |
 
 ## Medium
 
@@ -58,3 +57,9 @@ Resolved by Olivier (ogorzalka).
 | :-- | :-------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------- |
 | 16  | Packaging | `docs/` directory was not in `exclusions.txt` — internal engineering docs would be shipped in the WordPress.org SVN package and end-user `.zip` via the manual release | Added `docs/` to `exclusions.txt` (PR #45) |
 | 17  | Packaging | `docs/` directory was not in `.distignore` — internal engineering docs would be shipped in the CI-generated SVN package and end-user `.zip`                            | Added `/docs` to `.distignore`             |
+
+## Fixed in PR #86
+
+| #   | Area     | Issue                                                            | Fix              |
+| :-- | :------- | :--------------------------------------------------------------- | :--------------- |
+| 5   | Workflow | `.gitlab-ci.yml` still present after migration to GitHub Actions | Removed the file |
