@@ -38,6 +38,15 @@ class Settings {
 	}
 
 	/**
+	 * Forget the values read so far, after the options changed.
+	 *
+	 * @return void
+	 */
+	public static function reset() {
+		self::$options = array();
+	}
+
+	/**
 	 * Update option from the database.
 	 *
 	 * @param string $slug Option value to retrieve.

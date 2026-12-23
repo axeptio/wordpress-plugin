@@ -13,9 +13,29 @@ defined( 'ABSPATH' ) || exit;
 
 use Axeptio\Plugin\Models\Advanced_Settings;
 use Axeptio\Plugin\Models\Project_Versions;
+use Axeptio\Plugin\Models\Sdk_Delivery;
 use Axeptio\Plugin\Module;
 
 class Settings extends Module {
+
+	/**
+	 * Keys of the SDK v2 settings in the `axeptio_settings` option.
+	 */
+	const SDK_V2_KEYS = array( 'sdk_v2', 'sdk_delivery', 'sdk_proxy_path', 'sdk_proxy_domain' );
+
+	/**
+	 * Setting that each delivery mode needs.
+	 */
+	const SDK_V2_MODE_KEYS = array(
+		Sdk_Delivery::MODE_PROXY         => 'sdk_proxy_path',
+		Sdk_Delivery::MODE_AXEPTIO_PROXY => 'sdk_proxy_domain',
+	);
+
+	/**
+	 * First segments of the WordPress paths that cannot serve the SDK.
+	 */
+	const RESERVED_PATHS = array( 'wp-admin', 'wp-content', 'wp-includes', 'wp-json', 'wp-login' );
+
 	/**
 	 * Module can run within the current context.
 	 *
@@ -35,6 +55,7 @@ class Settings extends Module {
 	public function register() {
 		add_action( 'update_option_axeptio_settings', array( $this, 'historize_version' ), 20, 2 );
 		add_action( 'pre_update_option_axeptio_settings', array( $this, 'sanitize_domain' ), 20, 2 );
+		add_filter( 'pre_update_option_axeptio_settings', array( $this, 'sanitize_sdk_delivery' ), 20, 2 );
 	}
 
 	/**
@@ -93,6 +114,134 @@ class Settings extends Module {
 			),
 			'warning'
 		);
+	}
+
+	/**
+	 * Sanitizes the SDK v2 settings.
+	 *
+	 * A wrong value in a setting the selected delivery mode uses leaves all the
+	 * SDK v2 settings as they were, so the website never switches to a delivery
+	 * the merchant did not choose. In an unused setting, only that setting keeps
+	 * its previous value.
+	 *
+	 * @param mixed $new_value The new settings value being saved.
+	 * @param mixed $old_value The old settings value before update.
+	 * @return mixed The sanitized settings value.
+	 */
+	public function sanitize_sdk_delivery( $new_value, $old_value ) {
+		if ( ! is_array( $new_value ) || ! array_intersect_key( $new_value, array_flip( self::SDK_V2_KEYS ) ) ) {
+			return $new_value;
+		}
+
+		$old_value = is_array( $old_value ) ? $old_value : array();
+		$mode      = $new_value['sdk_delivery'] ?? Sdk_Delivery::DEFAULT_MODE;
+		$errors    = array();
+
+		if ( ! in_array( $mode, Sdk_Delivery::MODES, true ) ) {
+			$mode                   = '';
+			$errors['sdk_delivery'] = __( 'Choose one of the listed SDK delivery options.', 'axeptio-sdk-integration' );
+		}
+
+		$new_value['sdk_proxy_path'] = $this->normalize_path( $new_value['sdk_proxy_path'] ?? Sdk_Delivery::DEFAULT_BASE_PATH );
+		$errors['sdk_proxy_path']    = $this->get_path_error( $new_value['sdk_proxy_path'] );
+
+		$new_value['sdk_proxy_domain'] = $this->normalize_domain( $new_value['sdk_proxy_domain'] ?? '' );
+		$errors['sdk_proxy_domain']    = '' === $new_value['sdk_proxy_domain']
+			? __( 'Enter a domain name only, for example consent.example.com: no path, port, user name, IP address or localhost.', 'axeptio-sdk-integration' )
+			: '';
+
+		$errors     = array_filter( $errors );
+		$used_error = '';
+
+		if ( ! empty( $new_value['sdk_v2'] ) ) {
+			$used_error = $errors['sdk_delivery'] ?? $errors[ self::SDK_V2_MODE_KEYS[ $mode ] ?? '' ] ?? '';
+
+			if ( '' === $used_error && Sdk_Delivery::MODE_AXEPTIO_PROXY === $mode ) {
+				$used_error = __( 'This delivery option does not serve SDK v2 yet.', 'axeptio-sdk-integration' );
+			}
+		}
+
+		if ( '' !== $used_error && $this->is_settings_form_post() ) {
+			add_settings_error(
+				'axeptio_settings',
+				'xpwp_sdk_v2_rejected',
+				__( 'Settings saved, except the SDK v2 settings.', 'axeptio-sdk-integration' ) . ' ' . $used_error
+			);
+		}
+
+		foreach ( '' !== $used_error ? self::SDK_V2_KEYS : array_keys( $errors ) as $key ) {
+			unset( $new_value[ $key ] );
+			if ( isset( $old_value[ $key ] ) ) {
+				$new_value[ $key ] = $old_value[ $key ];
+			}
+		}
+
+		return $new_value;
+	}
+
+	/**
+	 * Normalize a path to one leading slash and no trailing slash.
+	 *
+	 * @param mixed $path Submitted path.
+	 * @return string
+	 */
+	private function normalize_path( $path ): string {
+		return '/' . trim( is_string( $path ) ? $path : '', " \t\r\n/" );
+	}
+
+	/**
+	 * Explain why a path cannot serve the SDK.
+	 *
+	 * @param string $path Normalized path.
+	 * @return string Message for the merchant, empty when the path is valid.
+	 */
+	private function get_path_error( string $path ): string {
+		if ( ! preg_match( '~^(/[A-Za-z0-9_-]+)+$~D', $path ) ) {
+			return __( 'Enter a base path made of letters, digits, hyphens and underscores, for example /manage-consent.', 'axeptio-sdk-integration' );
+		}
+
+		if ( in_array( strtolower( explode( '/', $path )[1] ), self::RESERVED_PATHS, true ) ) {
+			/* translators: %s: URL path. */
+			return sprintf( __( 'WordPress uses the base path %s. Enter another one.', 'axeptio-sdk-integration' ), esc_html( $path ) );
+		}
+
+		$posts = get_posts(
+			array(
+				'name'        => basename( $path ),
+				'post_type'   => array( 'page', 'post' ),
+				'post_status' => 'publish',
+				'numberposts' => -1,
+			)
+		);
+		foreach ( $posts as $post ) {
+			if ( 0 === strcasecmp( untrailingslashit( (string) get_permalink( $post ) ), home_url( $path ) ) ) {
+				/* translators: %s: URL path. */
+				return sprintf( __( 'A published page or post uses the base path %s. Enter another one.', 'axeptio-sdk-integration' ), esc_html( $path ) );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Get the host name out of a domain name or an https URL without a path.
+	 *
+	 * The last label starts with a letter, which leaves IP addresses out.
+	 *
+	 * @param mixed $domain Submitted domain.
+	 * @return string Lowercase host name, empty when the value is something else.
+	 */
+	private function normalize_domain( $domain ): string {
+		$label   = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?';
+		$pattern = "~^(?:https://)?((?:{$label}\\.)+(?=[a-z]){$label})/?$~iD";
+
+		if ( ! is_string( $domain ) || ! preg_match( $pattern, trim( $domain ), $matches ) ) {
+			return '';
+		}
+
+		$host = strtolower( $matches[1] );
+
+		return strlen( $host ) > 253 || '.localhost' === substr( $host, -10 ) ? '' : $host;
 	}
 
 	/**

@@ -68,7 +68,10 @@ Registered modules (in `class-module-initialization.php`):
 - `Plugins` — REST API for plugin management
 - `Wp_Rocket` — WP Rocket cache compatibility
 - `Settings` — backend settings registration
-- `Sdk_Proxy` — SDK proxy endpoint
+- `Sdk_Proxy` — SDK v1 proxy endpoint
+- `Distribution\Delivery` — SDK v2: refresh of the signed packages (WP-Cron), readiness
+- `Distribution\Endpoint` — SDK v2: answers the requests below the base path (default `/manage-consent`)
+- `Sdk_V2` — SDK v2 script tag and WP Consent API type, in place of v1 when SDK v2 is ready
 
 ### Key Directory Layout
 
@@ -82,6 +85,7 @@ includes/
   classes/                     # PSR-4 autoloaded under \Axeptio\Plugin\
     admin/                     # Admin pages, settings UI, REST endpoints
     backend/                   # Backend settings registration
+    distribution/              # SDK v2: verification, mirror, endpoint
     frontend/                  # SDK injection, hook modifier, SDK proxy
     models/                    # Data models (Client ID, Plugins, Settings, SDK, etc.)
     migrations/                # Versioned DB migrations (class-migration-X.Y.Z.php)

@@ -409,6 +409,17 @@ class Admin_Main extends Module {
 				),
 			),
 			array(
+				'id'       => 'xpwp_sdk_v2',
+				'title'    => false,
+				'callback' => array( $this->callbacks, 'sdk_v2' ),
+				'page'     => 'axeptio-wordpress-plugin',
+				'section'  => 'xpwp_admin_advanced_settings',
+				'args'     => array(
+					'label_for' => 'xpwp_sdk_v2',
+					'class'     => 'xpwp-advanced-full-row',
+				),
+			),
+			array(
 				'id'       => 'xpwp_advanced_settings',
 				'title'    => false,
 				'callback' => array( $this->callbacks, 'advanced_settings' ),

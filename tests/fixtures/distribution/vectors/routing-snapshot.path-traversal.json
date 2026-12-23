@@ -1,0 +1,24 @@
+{
+  "payload": {
+    "kind": "routing-snapshot",
+    "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+    "revision": 3,
+    "manifest": {
+      "schema": 3,
+      "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+      "generatedAt": "2026-11-07T00:00:00.000Z",
+      "deploymentId": "deployment-1",
+      "defaultLocale": "fr-FR",
+      "defaultFramework": "gdpr",
+      "entries": {
+        "fr-FR/gdpr": {
+          "live": ".."
+        }
+      },
+      "revision": 3
+    }
+  },
+  "kid": "fnNGCjrn0cHWzTOz9yssKxuSjXdgHQHAH-YP-IL7HQQ",
+  "alg": "ES256",
+  "sig": "WOkGxE9c_uKrngzw-7KsIPzsuaiNtF_WAoLTRTxReLvewKXzupt_uN1XE_4PkWNUAokxGOSX2SdJnij_TF29XA"
+}

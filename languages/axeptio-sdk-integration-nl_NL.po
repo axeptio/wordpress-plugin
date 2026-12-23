@@ -1108,6 +1108,123 @@ msgstr ""
 msgid "Your changes have been saved."
 msgstr "Uw wijzigingen zijn opgeslagen."
 
+#: includes/classes/admin/pages/class-admin-callbacks.php:365
+msgid "Try SDK v2"
+msgstr "SDK v2 proberen"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:366
+msgid "Load the new version of the Axeptio SDK on your website."
+msgstr "Laad de nieuwe versie van de Axeptio SDK op je website."
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:375
+msgid "Proxy the SDK from this domain"
+msgstr "De SDK via dit domein leveren (proxy)"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:377
+msgid "Base path"
+msgstr "Basispad"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:383
+msgid ""
+"Path of your website that serves the SDK files. No page or post can use it."
+msgstr ""
+"Pad van je website dat de SDK-bestanden levert. Geen enkele pagina of "
+"bericht mag het gebruiken."
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:387
+msgid "Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)"
+msgstr ""
+"Axeptio-CDN gebruiken (kan worden geblokkeerd door adblockers en "
+"trackingbescherming)"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:390
+msgid "Use Axeptio Proxy"
+msgstr "Axeptio-proxy gebruiken"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:392
+msgid "Domain or subdomain"
+msgstr "Domein of subdomein"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:398
+msgid "Domain name that Axeptio serves the SDK from for you."
+msgstr "Domeinnaam waarvandaan Axeptio de SDK voor je levert."
+
+#: includes/classes/backend/class-settings.php:142
+msgid "Choose one of the listed SDK delivery options."
+msgstr "Kies een van de vermelde opties voor SDK-levering."
+
+#: includes/classes/backend/class-settings.php:150
+msgid ""
+"Enter a domain name only, for example consent.example.com: no path, port, "
+"user name, IP address or localhost."
+msgstr ""
+"Voer alleen een domeinnaam in, bijvoorbeeld consent.example.com: geen pad, "
+"poort, gebruikersnaam, IP-adres of localhost."
+
+#: includes/classes/backend/class-settings.php:172
+msgid "Settings saved, except the SDK v2 settings."
+msgstr "Instellingen opgeslagen, behalve die van SDK v2."
+
+#: includes/classes/backend/class-settings.php:204
+msgid ""
+"Enter a base path made of letters, digits, hyphens and underscores, for "
+"example /manage-consent."
+msgstr ""
+"Voer een basispad in van letters, cijfers, koppeltekens en underscores, "
+"bijvoorbeeld /manage-consent."
+
+#: includes/classes/backend/class-settings.php:209
+#, php-format
+msgid "WordPress uses the base path %s. Enter another one."
+msgstr "WordPress gebruikt het basispad %s. Voer een ander pad in."
+
+#: includes/classes/backend/class-settings.php:223
+#, php-format
+msgid "A published page or post uses the base path %s. Enter another one."
+msgstr ""
+"Een gepubliceerde pagina of een gepubliceerd bericht gebruikt het basispad "
+"%s. Voer een ander pad in."
+
+#: templates/admin/main/fields/sdk-v2.php:5
+msgid "SDK delivery"
+msgstr "SDK-levering"
+
+#: includes/classes/distribution/class-delivery.php:183
+msgid "Your website still uses the current version of the SDK."
+msgstr "Uw website gebruikt nog steeds de huidige versie van de SDK."
+
+#: includes/classes/distribution/class-delivery.php:175
+msgid "This delivery option does not serve SDK v2 yet."
+msgstr "Deze leveringsoptie biedt SDK v2 nog niet."
+
+#: includes/classes/distribution/class-delivery.php:176
+msgid "The OpenSSL extension of PHP is missing, so the signature of the SDK files cannot be verified."
+msgstr "De OpenSSL-extensie van PHP ontbreekt, waardoor de handtekening van de SDK-bestanden niet kan worden gecontroleerd."
+
+#: includes/classes/distribution/class-delivery.php:177
+msgid "The address of your website does not start with https://."
+msgstr "Het adres van uw website begint niet met https://."
+
+#: includes/classes/distribution/class-delivery.php:178
+msgid "Pretty permalinks are off. Choose any structure other than \"Plain\" in Settings > Permalinks."
+msgstr "Leesbare permalinks staan uit. Kies bij Instellingen > Permalinks een andere structuur dan \"Eenvoudig\"."
+
+#: includes/classes/distribution/class-delivery.php:179
+msgid "WordPress cannot write files in the website folder nor in the uploads folder."
+msgstr "WordPress kan geen bestanden schrijven in de websitemap en ook niet in de uploadmap."
+
+#: includes/classes/distribution/class-delivery.php:180
+msgid "Axeptio has no SDK v2 package for this project, or could not be reached."
+msgstr "Axeptio heeft geen SDK v2-pakket voor dit project of kon niet worden bereikt."
+
+#: includes/classes/distribution/class-delivery.php:181
+msgid "The SDK files cannot be reached at the base path of your website. A security plugin, a password or a server rule may block them."
+msgstr "De SDK-bestanden zijn niet bereikbaar op het basispad van uw website. Mogelijk worden ze geblokkeerd door een beveiligingsplugin, een wachtwoord of een serverregel."
+
+#: includes/classes/distribution/class-delivery.php:184
+msgid "SDK v2 is being prepared."
+msgstr "SDK v2 wordt voorbereid."
+
 #~ msgid "True"
 #~ msgstr "Klopt"
 

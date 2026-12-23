@@ -10,6 +10,7 @@ namespace Axeptio\Plugin\Frontend;
 defined( 'ABSPATH' ) || exit;
 
 use Axeptio\Plugin\Admin;
+use Axeptio\Plugin\Distribution\Delivery;
 use Axeptio\Plugin\Models\Advanced_Settings;
 use Axeptio\Plugin\Models\Axeptio_Steps;
 use Axeptio\Plugin\Models\Plugins;
@@ -62,8 +63,8 @@ class Axeptio_Sdk extends Module {
 	public function register() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 
-		// Negative priority so the Consent Mode default fires before any other wp_head tag.
-		add_action( 'wp_head', array( $this, 'render_google_consent_mode' ), -1 );
+		// Negative priority so the Consent Mode default fires before any other wp_head tag, the SDK v2 included.
+		add_action( 'wp_head', array( $this, 'render_google_consent_mode' ), Delivery::is_on_page() ? PHP_INT_MIN : -1 );
 	}
 
 	/**
@@ -78,11 +79,22 @@ class Axeptio_Sdk extends Module {
 			return;
 		}
 
+		// Only one script may issue the defaults.
+		if ( Delivery::is_on_page() && Delivery::has_google_defaults() ) {
+			return;
+		}
+
+		$defaults = $settings['googleConsentMode']['default'];
+		if ( Delivery::is_on_page() ) {
+			// SDK v2 grants these after a choice only.
+			$defaults = array_merge( $defaults, array_fill_keys( Delivery::GOOGLE_CONSENT_TYPES, 'denied' ) );
+		}
+
 		\Axeptio\Plugin\get_template_part(
 			'frontend/google-consent-mode',
 			array(
 				'active_google_consent_mode' => (bool) $settings['enableGoogleConsentMode'],
-				'google_consent_mode_params' => $settings['googleConsentMode']['default'],
+				'google_consent_mode_params' => $defaults,
 			)
 		);
 	}
@@ -105,6 +117,10 @@ class Axeptio_Sdk extends Module {
 			array(),
 			XPWP_VERSION,
 		);
+
+		if ( Delivery::is_on_page() ) {
+			return;
+		}
 
 		$cookies_version = Settings::get_option( 'version', false );
 		$cookies_version = '' === $cookies_version ? 'all' : $cookies_version;

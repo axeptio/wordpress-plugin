@@ -1,0 +1,235 @@
+{
+  "description": "Package consumer conformance. One reader instance runs the steps in order; before each step the pinned store holds exactly `store` (key → file, relative to this file). The reader selects entry fr-FR/gdpr of client `clientId` from the signed routing snapshot, verifies, and must then serve `serves` (artifact version and SHA-384 of the bootstrap bytes it serves) and report `failure` (reason and key), or none when null.",
+  "clientId": "5f0c1a2b3c4d5e6f7a8b9c0d",
+  "trustAnchor": "../../vectors/test-publisher.trust-anchor.json",
+  "selection": {
+    "locale": "fr-FR",
+    "framework": "gdpr"
+  },
+  "steps": [
+    {
+      "name": "first activation",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-2.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-3f9a0c2e/chunks/view.lazy-0a1b2c3d.js"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": null
+    },
+    {
+      "name": "stale snapshot under a newer pointer",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-3f9a0c2e/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "../../vectors/routing-snapshot.stale.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "stale-revision",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json"
+      }
+    },
+    {
+      "name": "altered snapshot",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-3f9a0c2e/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "../../vectors/routing-snapshot.payload-altered.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "bad-signature",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json"
+      }
+    },
+    {
+      "name": "unsigned snapshot",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-3f9a0c2e/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.unsigned.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "malformed",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json"
+      }
+    },
+    {
+      "name": "new revision, unsigned descriptor set",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-7c1d2e3f/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json": "../../vectors/descriptor-set.unsigned.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap-report.json": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap-report.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "malformed",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json"
+      }
+    },
+    {
+      "name": "new revision, descriptor set re-signed with another key under the same kid",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-7c1d2e3f/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json": "../../vectors/descriptor-set.resigned.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap-report.json": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap-report.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "bad-signature",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json"
+      }
+    },
+    {
+      "name": "new revision, descriptor set signed by an unknown key",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-7c1d2e3f/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json": "../../vectors/descriptor-set.foreign-key.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap-report.json": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap-report.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "unknown-key",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json"
+      }
+    },
+    {
+      "name": "new revision, bootstrap bytes altered",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-7c1d2e3f/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json": "objects/v1-7c1d2e3f-descriptors.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap.altered.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap-report.json": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap-report.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-3f9a0c2e",
+        "bootstrap": "sha384-FS1PIPZzmzy20Fg5f9KTlcZjNBku4yjLRlFcnvdlyS3SRt2MOoy6y9A8ZvH1Ka9M"
+      },
+      "failure": {
+        "reason": "digest-mismatch",
+        "key": "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js"
+      }
+    },
+    {
+      "name": "new revision, complete",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-7c1d2e3f/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json": "objects/v1-7c1d2e3f-descriptors.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap-report.json": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap-report.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-7c1d2e3f",
+        "bootstrap": "sha384-hpqxMCVD5aXHsIpKf2p2U5wq+ClZNrVfpEOgFdzcAHHmU0sWZ3Bkrvgk5Pcje5hR"
+      },
+      "failure": null
+    },
+    {
+      "name": "pointer behind the last good revision (routing cache lag)",
+      "store": {
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing.json": "objects/routing-pointer-2.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/2.json": "../../vectors/routing-snapshot.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-3f9a0c2e/descriptors.json": "../../vectors/descriptor-set.valid.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap.js": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-3f9a0c2e.bootstrap-report.json": "objects/v1-3f9a0c2e/v1-3f9a0c2e.bootstrap-report.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/chunks/view.lazy-0a1b2c3d.js": "objects/v1-7c1d2e3f/chunks/view.lazy-0a1b2c3d.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/routing-snapshots/3.json": "objects/routing-snapshot-3.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/v1-7c1d2e3f/descriptors.json": "objects/v1-7c1d2e3f-descriptors.json",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap.js": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap.js",
+        "5f0c1a2b3c4d5e6f7a8b9c0d/fr-FR/gdpr/v1-7c1d2e3f.bootstrap-report.json": "objects/v1-7c1d2e3f/v1-7c1d2e3f.bootstrap-report.json"
+      },
+      "serves": {
+        "artifactVersion": "v1-7c1d2e3f",
+        "bootstrap": "sha384-hpqxMCVD5aXHsIpKf2p2U5wq+ClZNrVfpEOgFdzcAHHmU0sWZ3Bkrvgk5Pcje5hR"
+      },
+      "failure": null
+    }
+  ]
+}

@@ -1105,6 +1105,123 @@ msgstr ""
 msgid "Your changes have been saved."
 msgstr "Le tue modifiche sono state salvate."
 
+#: includes/classes/admin/pages/class-admin-callbacks.php:365
+msgid "Try SDK v2"
+msgstr "Prova l'SDK v2"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:366
+msgid "Load the new version of the Axeptio SDK on your website."
+msgstr "Carica la nuova versione dell'SDK Axeptio sul tuo sito web."
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:375
+msgid "Proxy the SDK from this domain"
+msgstr "Servi l'SDK da questo dominio (proxy)"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:377
+msgid "Base path"
+msgstr "Percorso di base"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:383
+msgid ""
+"Path of your website that serves the SDK files. No page or post can use it."
+msgstr ""
+"Percorso del tuo sito web che serve i file dell'SDK. Nessuna pagina o "
+"articolo può usarlo."
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:387
+msgid "Use Axeptio CDN (can be blocked by AdBlockers and Tracking protection)"
+msgstr ""
+"Usa la CDN di Axeptio (può essere bloccata dagli ad blocker e dalla "
+"protezione antitracciamento)"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:390
+msgid "Use Axeptio Proxy"
+msgstr "Usa il proxy di Axeptio"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:392
+msgid "Domain or subdomain"
+msgstr "Dominio o sottodominio"
+
+#: includes/classes/admin/pages/class-admin-callbacks.php:398
+msgid "Domain name that Axeptio serves the SDK from for you."
+msgstr "Nome di dominio da cui Axeptio serve l'SDK per te."
+
+#: includes/classes/backend/class-settings.php:142
+msgid "Choose one of the listed SDK delivery options."
+msgstr "Scegli una delle opzioni di distribuzione dell'SDK elencate."
+
+#: includes/classes/backend/class-settings.php:150
+msgid ""
+"Enter a domain name only, for example consent.example.com: no path, port, "
+"user name, IP address or localhost."
+msgstr ""
+"Inserisci solo un nome di dominio, per esempio consent.example.com: senza "
+"percorso, porta, nome utente, indirizzo IP o localhost."
+
+#: includes/classes/backend/class-settings.php:172
+msgid "Settings saved, except the SDK v2 settings."
+msgstr "Impostazioni salvate, tranne quelle dell'SDK v2."
+
+#: includes/classes/backend/class-settings.php:204
+msgid ""
+"Enter a base path made of letters, digits, hyphens and underscores, for "
+"example /manage-consent."
+msgstr ""
+"Inserisci un percorso di base composto da lettere, cifre, trattini e "
+"trattini bassi, per esempio /manage-consent."
+
+#: includes/classes/backend/class-settings.php:209
+#, php-format
+msgid "WordPress uses the base path %s. Enter another one."
+msgstr "WordPress usa il percorso di base %s. Inseriscine un altro."
+
+#: includes/classes/backend/class-settings.php:223
+#, php-format
+msgid "A published page or post uses the base path %s. Enter another one."
+msgstr ""
+"Una pagina o un articolo pubblicato usa il percorso di base %s. Inseriscine "
+"un altro."
+
+#: templates/admin/main/fields/sdk-v2.php:5
+msgid "SDK delivery"
+msgstr "Distribuzione dell'SDK"
+
+#: includes/classes/distribution/class-delivery.php:183
+msgid "Your website still uses the current version of the SDK."
+msgstr "Il tuo sito web usa ancora la versione attuale dell'SDK."
+
+#: includes/classes/distribution/class-delivery.php:175
+msgid "This delivery option does not serve SDK v2 yet."
+msgstr "Questa opzione di distribuzione non fornisce ancora l'SDK v2."
+
+#: includes/classes/distribution/class-delivery.php:176
+msgid "The OpenSSL extension of PHP is missing, so the signature of the SDK files cannot be verified."
+msgstr "Manca l'estensione OpenSSL di PHP, quindi la firma dei file dell'SDK non può essere verificata."
+
+#: includes/classes/distribution/class-delivery.php:177
+msgid "The address of your website does not start with https://."
+msgstr "L'indirizzo del tuo sito web non inizia con https://."
+
+#: includes/classes/distribution/class-delivery.php:178
+msgid "Pretty permalinks are off. Choose any structure other than \"Plain\" in Settings > Permalinks."
+msgstr "I permalink leggibili sono disattivati. Scegli una struttura diversa da \"Semplice\" in Impostazioni > Permalink."
+
+#: includes/classes/distribution/class-delivery.php:179
+msgid "WordPress cannot write files in the website folder nor in the uploads folder."
+msgstr "WordPress non può scrivere file né nella cartella del sito web né nella cartella dei caricamenti."
+
+#: includes/classes/distribution/class-delivery.php:180
+msgid "Axeptio has no SDK v2 package for this project, or could not be reached."
+msgstr "Axeptio non ha un pacchetto SDK v2 per questo progetto, oppure non è stato possibile raggiungerlo."
+
+#: includes/classes/distribution/class-delivery.php:181
+msgid "The SDK files cannot be reached at the base path of your website. A security plugin, a password or a server rule may block them."
+msgstr "I file dell'SDK non sono raggiungibili nel percorso di base del tuo sito web. Potrebbero essere bloccati da un plugin di sicurezza, una password o una regola del server."
+
+#: includes/classes/distribution/class-delivery.php:184
+msgid "SDK v2 is being prepared."
+msgstr "L'SDK v2 è in preparazione."
+
 #~ msgid "True"
 #~ msgstr "Vero"
 
