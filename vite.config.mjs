@@ -19,6 +19,8 @@ export default defineConfig({
 	plugins: [copyStaticAssets],
 	build: {
 		outDir: 'dist',
+		// The frontend script runs in every visitor's browser, old ones included.
+		target: 'es2017',
 		assetsDir: '.',
 		rollupOptions: {
 			input: {
