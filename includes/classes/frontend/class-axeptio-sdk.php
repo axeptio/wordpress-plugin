@@ -13,11 +13,11 @@ use Axeptio\Plugin\Admin;
 use Axeptio\Plugin\Distribution\Delivery;
 use Axeptio\Plugin\Models\Advanced_Settings;
 use Axeptio\Plugin\Models\Axeptio_Steps;
-use Axeptio\Plugin\Models\Plugins;
 use Axeptio\Plugin\Models\Project_Versions;
 use Axeptio\Plugin\Models\Sdk;
 use Axeptio\Plugin\Models\Settings;
 use Axeptio\Plugin\Models\i18n;
+use Axeptio\Plugin\Models\Vendors;
 use Axeptio\Plugin\Models\WP_Consent_API_Settings;
 use Axeptio\Plugin\Module;
 use function Axeptio\Plugin\get_sdk_settings;
@@ -122,38 +122,7 @@ class Axeptio_Sdk extends Module {
 			return;
 		}
 
-		$cookies_version = Settings::get_option( 'version', false );
-		$cookies_version = '' === $cookies_version ? 'all' : $cookies_version;
-
-		$wordpress_vendors = array_values(
-			array_filter(
-				array_map(
-					function ( $plugin_configuration ) use ( $cookies_version ) {
-
-						$configuration = 'all' !== $cookies_version && isset( $plugin_configuration['Metas']['Merged'] ) ? $plugin_configuration['Metas']['Merged'] : $plugin_configuration['Metas'];
-
-						if ( ( ! isset( $configuration['enabled'] ) || ! (bool) $configuration['enabled'] ) || true === $plugin_configuration['WPConsentAPI']['is_compliant'] ) {
-							return false;
-						}
-
-						return array(
-							'name'             => "wp_{$configuration['plugin']}" ?? '',
-							'title'            => isset( $configuration['vendor_title'] ) && '' !== $configuration['vendor_title'] ? $configuration['vendor_title'] : $plugin_configuration['Name'],
-							'shortDescription' => isset( $configuration['vendor_shortDescription'] ) && '' !== $configuration['vendor_shortDescription'] ? wp_strip_all_tags( $configuration['vendor_shortDescription'] ) : $plugin_configuration['Description'],
-							'longDescription'  => wp_strip_all_tags( $configuration['vendor_longDescription'] ?? '' ),
-							'policyUrl'        => isset( $configuration['vendor_policyUrl'] ) && '' !== $configuration['vendor_policyUrl'] ? $configuration['vendor_policyUrl'] : $plugin_configuration['PluginURI'],
-							'domain'           => $configuration['vendor_domain'] ?? '',
-							'image'            => '' === $configuration['vendor_image'] && isset( $configuration['Merged']['vendor_image'] ) ? $configuration['Merged']['vendor_image'] : $configuration['vendor_image'],
-							'type'             => 'wordpress plugin',
-							'step'             => $configuration['cookie_widget_step'] ?? 'wordpress',
-							'WPConsentAPI'     => $plugin_configuration['WPConsentAPI'],
-						);
-					},
-					Plugins::all( $cookies_version )
-				)
-			)
-		);
-
+		$wordpress_vendors   = array_values( Vendors::get_extensions() );
 		$script_dependencies = array();
 
 		if ( WP_Consent_API_Settings::is_active() ) {

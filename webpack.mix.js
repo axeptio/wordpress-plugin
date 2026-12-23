@@ -27,6 +27,7 @@ mix
 	.copy('assets/fonts', 'dist/fonts')
 	.js('assets/js/backend/app.js', 'dist/js/backend/app.js')
 	.js('assets/js/frontend/axeptio.js', 'dist/js/frontend/axeptio.js')
+	.js('assets/js/frontend/axeptio-v2.js', 'dist/js/frontend/axeptio-v2.js')
 	.postCss('assets/css/backend/main.css', 'dist/css/backend/', [
 		require('postcss-nested'),
 		require('autoprefixer'),

@@ -12,9 +12,13 @@ namespace Axeptio\Plugin\Frontend;
 defined( 'ABSPATH' ) || exit;
 
 use Axeptio\Plugin\Distribution\Delivery;
+use Axeptio\Plugin\Models\Axeptio_Steps;
 use Axeptio\Plugin\Models\I18n;
 use Axeptio\Plugin\Models\Project_Versions;
+use Axeptio\Plugin\Models\Settings;
+use Axeptio\Plugin\Models\Vendors;
 use Axeptio\Plugin\Module;
+use function Axeptio\Plugin\script_url;
 
 class Sdk_V2 extends Module {
 
@@ -23,7 +27,6 @@ class Sdk_V2 extends Module {
 	 * or inlining the script.
 	 */
 	const ATTRIBUTES = array(
-		'id'                      => 'axeptio-sdk-v2',
 		'data-cfasync'            => 'false', // Cloudflare Rocket Loader.
 		'data-no-optimize'        => '1',     // LiteSpeed Cache.
 		'data-no-defer'           => '1',     // LiteSpeed Cache.
@@ -32,6 +35,13 @@ class Sdk_V2 extends Module {
 		'data-pagespeed-no-defer' => true,    // PageSpeed module.
 		'nowprocket'              => true,    // WP Rocket.
 	);
+
+	/**
+	 * Start of the name of the cookie that lists the accepted vendors of this
+	 * plugin. The ID of the website follows, as the websites of a network share
+	 * their cookies.
+	 */
+	const COOKIE_PREFIX = 'axeptio_wp_vendors_';
 
 	/**
 	 * Module can run within the current context.
@@ -49,6 +59,7 @@ class Sdk_V2 extends Module {
 	 */
 	public function register() {
 		// Only the Google Consent Mode defaults of this plugin come before, when they are needed.
+		add_action( 'wp_head', array( $this, 'print_vendors_script' ), PHP_INT_MIN + 1 );
 		add_action( 'wp_head', array( $this, 'print_script' ), PHP_INT_MIN + 1 );
 
 		add_filter( 'wp_get_consent_type', array( $this, 'get_consent_type' ) );
@@ -73,7 +84,78 @@ class Sdk_V2 extends Module {
 			$query['axv'] = $version;
 		}
 
-		$attributes = array( 'src' => Delivery::get_bootstrap_url( $query ) ) + self::ATTRIBUTES;
+		$this->print_script_tag(
+			array(
+				'src' => Delivery::get_bootstrap_url( $query ),
+				'id'  => 'axeptio-sdk-v2',
+			)
+		);
+	}
+
+	/**
+	 * Print the script that adds the vendors of this website to the banner and applies
+	 * the choices. It runs before the SDK reads its vendors.
+	 *
+	 * @return void
+	 */
+	public function print_vendors_script() {
+		$vendors = Vendors::get_for_v2();
+		if ( ! $vendors ) {
+			return;
+		}
+
+		$step = Axeptio_Steps::all()[0];
+		$data = array(
+			'cookie'  => self::get_cookie_name(),
+			'vendors' => $vendors,
+			'step'    => array(
+				'title'        => $step['title'],
+				'subtitle'     => $step['subTitle'],
+				'message'      => $step['message'],
+				'image'        => (string) Settings::get_option( 'widget_image', '' ),
+				'disablePaint' => '1' === Settings::get_option( 'widget_disable_paint', '' ),
+			),
+		);
+
+		$this->print_script_tag(
+			array(
+				'src'          => add_query_arg( 'ver', XPWP_VERSION, script_url( 'frontend/axeptio-v2', 'frontend' ) ),
+				// Without &, WordPress does not take a part of a text for an HTML entity.
+				'data-axeptio' => (string) wp_json_encode( $data, JSON_HEX_AMP ),
+			)
+		);
+	}
+
+	/**
+	 * Whether the visitor accepted a vendor of this plugin.
+	 *
+	 * @param string $vendor Vendor ID.
+	 * @return bool
+	 */
+	public static function is_accepted( string $vendor ): bool {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only compared with a known ID.
+		$cookie = wp_unslash( $_COOKIE[ self::get_cookie_name() ] ?? '' );
+
+		return is_string( $cookie ) && in_array( $vendor, explode( ',', $cookie ), true );
+	}
+
+	/**
+	 * Get the name of the cookie that lists the accepted vendors.
+	 *
+	 * @return string
+	 */
+	private static function get_cookie_name(): string {
+		return self::COOKIE_PREFIX . get_current_blog_id();
+	}
+
+	/**
+	 * Print the tag of a script that must run before the next tag of the page.
+	 *
+	 * @param array<string, string|bool> $attributes Attributes.
+	 * @return void
+	 */
+	private function print_script_tag( array $attributes ) {
+		$attributes += self::ATTRIBUTES;
 		if ( function_exists( 'wp_print_script_tag' ) ) {
 			wp_print_script_tag( $attributes );
 			return;
@@ -82,7 +164,7 @@ class Sdk_V2 extends Module {
 		// WordPress 5.6.
 		$html = '';
 		foreach ( $attributes as $name => $value ) {
-			$html .= ' ' . $name . ( true === $value ? '' : '="' . esc_attr( $value ) . '"' );
+			$html .= ' ' . $name . ( true === $value ? '' : '="' . esc_attr( (string) $value ) . '"' );
 		}
 		echo "<script{$html}></script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Escaped above. An enqueued script cannot be the first tag.
 	}
