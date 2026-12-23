@@ -17,6 +17,7 @@ use Axeptio\Plugin\Models\Sdk;
 use Axeptio\Plugin\Models\Settings;
 use Axeptio\Plugin\Module;
 use Axeptio\Plugin\Third_Party\Page_Cache;
+use Axeptio\Plugin\Third_Party\Wp_Rocket;
 use Axeptio\Plugin\Utils\Search_Callback_File_Location;
 use Axeptio\Plugin\Utils\User_Hook_Parser;
 use Closure;
@@ -434,8 +435,8 @@ class Hook_Modifier extends Module {
 			return false;
 		}
 
-		if ( 'none' !== $mode && Delivery::is_on_page() ) {
-			Page_Cache::keep_private( Sdk_V2::is_identified() );
+		if ( 'none' !== $mode ) {
+			Page_Cache::keep_private( Delivery::is_on_page() ? Sdk_V2::is_identified() : ! empty( $_COOKIE[ Wp_Rocket::COOKIE_KEY ] ) );
 		}
 
 		return true;

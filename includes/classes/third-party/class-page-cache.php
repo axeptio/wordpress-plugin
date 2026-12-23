@@ -12,7 +12,6 @@ namespace Axeptio\Plugin\Third_Party;
 
 defined( 'ABSPATH' ) || exit;
 
-use Axeptio\Plugin\Models\Sdk_Delivery;
 use Axeptio\Plugin\Module;
 
 class Page_Cache extends Module {
@@ -32,10 +31,10 @@ class Page_Cache extends Module {
 	/**
 	 * Module can run within the current context.
 	 *
-	 * @return bool
+	 * @return true
 	 */
 	public function can_register() {
-		return Sdk_Delivery::is_v2_enabled();
+		return true;
 	}
 
 	/**
@@ -82,7 +81,7 @@ class Page_Cache extends Module {
 	 * Keep the current page, which contains extensions the visitor accepted, out of
 	 * the copies that other visitors get.
 	 *
-	 * @param bool $is_identified Whether the cookie that names the choices is the right one.
+	 * @param bool $is_identified Whether the request carries the right cookie to name the choices.
 	 * @return void
 	 */
 	public static function keep_private( bool $is_identified ) {
