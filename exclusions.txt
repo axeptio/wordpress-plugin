@@ -15,7 +15,6 @@ docker-compose.yml
 .editorconfig
 exclusions.txt
 .gitignore
-.gitlab-ci.yml
 .nvmrc
 package.json
 phpcs.xml
@@ -27,6 +26,6 @@ README.md
 rector.php
 tailwind.config.js
 Taskfile.yml
-webpack.mix.js
+vite.config.mjs
 yarn.lock
 .env
