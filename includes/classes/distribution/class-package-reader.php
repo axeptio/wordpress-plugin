@@ -121,11 +121,17 @@ class Package_Reader {
 	 * Read the routing again, then mirror the packages it serves.
 	 *
 	 * What fails verification is left out and reported; the last good routing and
-	 * packages stay.
+	 * packages stay. One process at a time: the next one starts from what it stored.
 	 *
 	 * @return array<int, array<string, string>> Failures of this run.
 	 */
 	public function refresh(): array {
+		$lock = $this->files->lock();
+		wp_cache_delete( self::OPTION, 'options' );
+		$this->state    = $this->get_stored_state() ?? $this->state;
+		$this->snapshot = null;
+		$this->sets     = array();
+
 		$this->state['failures']   = array();
 		$this->state['checked_at'] = time();
 
@@ -150,6 +156,9 @@ class Package_Reader {
 		}
 
 		$this->save();
+		if ( $lock ) {
+			fclose( $lock ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Ends the lock.
+		}
 		return $this->state['failures'];
 	}
 

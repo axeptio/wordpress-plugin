@@ -73,18 +73,13 @@ class Visitor {
 			}
 		}
 
-		$address = self::get_address( self::get_text( $server, 'REMOTE_ADDR' ) );
-		if ( '' !== $address && ! self::is_public( $address ) ) {
-			// The website's own proxy: it adds the address it was called from at the end.
-			foreach ( array_reverse( explode( ',', self::get_text( $server, 'HTTP_X_FORWARDED_FOR' ) ) ) as $hop ) {
-				$hop = self::get_address( $hop );
-				if ( '' !== $hop && self::is_public( $hop ) ) {
-					$address = $hop;
-					break;
-				}
-			}
-		}
-		if ( self::is_cloudflare( $address ) ) {
+		// The first address of the list is the visitor, whatever CDN or proxy stands in
+		// front of the website. A visitor can write one, but only misleads the answer
+		// to that same request.
+		$connected = self::get_address( self::get_text( $server, 'REMOTE_ADDR' ) );
+		$hops      = array_filter( array_map( array( self::class, 'get_address' ), explode( ',', self::get_text( $server, 'HTTP_X_FORWARDED_FOR' ) ) ), array( self::class, 'is_public' ) );
+		$address   = $hops ? reset( $hops ) : $connected;
+		if ( self::is_cloudflare( $connected ) || ( $hops && self::is_cloudflare( end( $hops ) ) ) ) {
 			$address = self::get_address( self::get_text( $server, 'HTTP_CF_CONNECTING_IP' ) );
 			$country = self::get_text( $server, 'HTTP_CF_IPCOUNTRY' );
 			// XX means that Cloudflare does not know.

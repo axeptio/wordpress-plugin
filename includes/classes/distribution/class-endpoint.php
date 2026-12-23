@@ -23,39 +23,6 @@ class Endpoint extends Module {
 	const MAX_CONSENT_BYTES   = 16384;
 	const MAX_ANALYTICS_BYTES = 65536;
 
-	/**
-	 * Largest font, icon or image, and largest part of a video in one answer.
-	 */
-	const MAX_MEDIA_BYTES = 4194304;
-	const VIDEO_PART      = 1048576;
-
-	/**
-	 * Both image hosts have videos, and still images of them.
-	 */
-	const IMAGE_OR_VIDEO = '~^(?:image/(?:png|jpeg|gif|webp|avif|svg\+xml)|video/(?:mp4|webm|ogg|quicktime))$~D';
-
-	/**
-	 * Content types accepted from each media host. SVG can hold scripts: the policy
-	 * sent with every file keeps them from running.
-	 */
-	const MEDIA_TYPES  = array(
-		'fonts'    => '~^(?:text/css|font/(?:woff2?|ttf|otf))$~D',
-		'favicons' => '~^image/(?:png|jpeg|gif|webp|avif|svg\+xml|x-icon|vnd\.microsoft\.icon)$~D',
-		'images'   => self::IMAGE_OR_VIDEO,
-		'videos'   => self::IMAGE_OR_VIDEO,
-	);
-	const MEDIA_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
-
-	/**
-	 * Browser caching of each media host. The font stylesheet depends on the browser.
-	 */
-	const MEDIA_CACHE = array(
-		'fonts'    => 'private, max-age=86400',
-		'favicons' => 'public, max-age=604800',
-		'images'   => 'public, max-age=31536000',
-		'videos'   => 'public, max-age=31536000',
-	);
-
 	const VENDOR_LIST_TRANSIENT = 'axeptio_sdk_vendor_list';
 
 	/**
@@ -125,13 +92,17 @@ class Endpoint extends Module {
 				$this->serve_vendor_list();
 				break;
 			case 'media':
-				$this->serve_media( $route['target'] );
+				Media::serve( $route['target'] );
 				break;
 			case 'consent':
-				$this->forward_consent( $method, $route['target'] );
-				break;
 			case 'analytics':
-				$this->forward_analytics( $route['target'] );
+				if ( ! self::is_same_origin( wp_unslash( $_SERVER ), $method, Sdk_Delivery::get_base_url() ) ) {
+					self::respond( 403, self::TEXT, 'Forbidden' );
+				} elseif ( 'analytics' === $route['name'] ) {
+					$this->forward_analytics( $route['target'] );
+				} else {
+					$this->forward_consent( $method, $route['target'] );
+				}
 				break;
 			default:
 				self::respond( 404, self::TEXT, 'Not found' );
@@ -168,7 +139,7 @@ class Endpoint extends Module {
 			if ( 0 === strpos( $path, "sdk/{$client_id}/" ) ) {
 				return self::route( 'file', substr( $path, strlen( 'sdk/' ) ) );
 			}
-			$media = self::match_media( $path, $query );
+			$media = Media::match( $path, $query );
 			if ( '' !== $media ) {
 				return self::route( 'media', $media );
 			}
@@ -196,45 +167,24 @@ class Endpoint extends Module {
 	}
 
 	/**
-	 * Find the font, icon, image or video that a request asks for.
+	 * Whether a request comes from a page of this website, so another one cannot pass
+	 * its own requests through this server.
 	 *
-	 * @param string                $path  Path below the base path.
-	 * @param array<string, string> $query Query parameters.
-	 * @return string Namespace, path and query at the media host. Empty when the request asks for something else.
+	 * @param array<string, mixed> $server   Server variables of the request.
+	 * @param string               $method   HTTP method. Browsers name the page of every POST.
+	 * @param string               $base_url URL of this website.
+	 * @return bool
 	 */
-	private static function match_media( string $path, array $query ): string {
-		// Decoded then encoded again, so the server reads the same segments as this check.
-		$segments = array_map( 'rawurldecode', explode( '/', $path ) );
-		foreach ( $segments as $segment ) {
-			if ( ! self::is_short_text( $segment ) || in_array( $segment, array( '.', '..' ), true ) || preg_match( '#[/\\\\]#', $segment ) ) {
-				return '';
-			}
+	public static function is_same_origin( array $server, string $method, string $base_url ): bool {
+		$page = $server['HTTP_ORIGIN'] ?? $server['HTTP_REFERER'] ?? null;
+		if ( null === $page ) {
+			return 'GET' === $method;
 		}
-
-		$path = implode( '/', $segments );
-		if ( 'fonts/fonts.googleapis.com/css' === $path ) {
-			$names = array( 'family', 'display', 'ax-prefix' );
-		} elseif ( 'fonts/fonts.gstatic.com/l/font' === $path ) {
-			$names = array( 'kit', 'skey', 'v' );
-		} elseif ( preg_match( '#^fonts/fonts\.gstatic\.com/s/[^/]+/[^/]+/[^/]+$#D', $path ) ) {
-			$names = array();
-		} elseif ( 'favicons/favicons' === $path ) {
-			$names = array( 'domain', 'sz' );
-		} elseif ( preg_match( '#^(?:images|videos)/.#', $path ) ) {
-			// Every transformation of the image host, except those that draw a text or another image.
-			$names = preg_grep( '/^(?!txt|mark|blend)[a-z][a-z0-9-]{0,31}$/D', array_map( 'strval', array_keys( $query ) ) );
-		} else {
-			return '';
-		}
-
-		$query = array_filter(
-			array_intersect_key( $query, array_flip( (array) $names ) ),
-			function ( string $value ): bool {
-				return strlen( $value ) <= 2048 && ! preg_match( '/[\x00-\x1f\x7f]/', $value );
-			}
-		);
-		ksort( $query );
-		return implode( '/', array_map( 'rawurlencode', $segments ) ) . ( $query ? '?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) : '' );
+		$pattern = '~^https?://[^/]+~i';
+		return is_string( $page )
+			&& preg_match( $pattern, $page, $source )
+			&& preg_match( $pattern, $base_url, $website )
+			&& strtolower( $source[0] ) === strtolower( $website[0] );
 	}
 
 	/**
@@ -259,7 +209,7 @@ class Endpoint extends Module {
 	 * @param string $value Value.
 	 * @return bool
 	 */
-	private static function is_short_text( string $value ): bool {
+	public static function is_short_text( string $value ): bool {
 		return 1 === preg_match( '/^[^\p{Cc}]{1,200}$/uD', $value );
 	}
 
@@ -330,96 +280,6 @@ class Endpoint extends Module {
 	}
 
 	/**
-	 * Serve a font, an icon, an image or a video. The media hosts learn nothing
-	 * about the visitor but the formats the browser reads.
-	 *
-	 * @param string $target Namespace, path and query.
-	 * @return void
-	 */
-	private function serve_media( string $target ) {
-		list( $name, $path ) = explode( '/', $target, 2 );
-
-		$visitor = wp_unslash( $_SERVER );
-		$accept  = isset( $visitor['HTTP_ACCEPT'] ) && is_string( $visitor['HTTP_ACCEPT'] ) ? $visitor['HTTP_ACCEPT'] : '';
-		$formats = array_filter(
-			array( 'image/avif', 'image/webp' ),
-			function ( string $format ) use ( $accept ): bool {
-				return false !== strpos( $accept, $format );
-			}
-		);
-		$headers = array(
-			'Accept'     => implode( ',', array_merge( $formats, array( '*/*' ) ) ),
-			'User-Agent' => 'fonts' === $name ? self::get_visitor_headers()['User-Agent'] : '',
-		);
-
-		$is_kept = in_array( $name, array( 'favicons', 'images' ), true );
-		$files   = $is_kept ? Delivery::get_files() : null;
-		$id      = $headers['Accept'] . ' ' . $target;
-		$media   = $files ? $files->read_media( $id ) : null;
-		if ( $media ) {
-			self::respond_media( 200, $name, $media[0], $media[1] );
-			return;
-		}
-
-		// In parts, so that PHP never holds a whole video.
-		if ( self::IMAGE_OR_VIDEO === self::MEDIA_TYPES[ $name ] && preg_match( '/^bytes=([0-9]{1,12})-([0-9]{0,12})$/D', $visitor['HTTP_RANGE'] ?? '', $range ) ) {
-			$last             = (int) $range[1] + self::VIDEO_PART - 1;
-			$headers['Range'] = "bytes={$range[1]}-" . ( '' === $range[2] ? $last : min( $last, (int) $range[2] ) );
-		}
-
-		$response = Origin::read_media( $name, $path, $headers, self::MAX_MEDIA_BYTES );
-		$status   = (int) wp_remote_retrieve_response_code( $response );
-		$type     = wp_remote_retrieve_header( $response, 'content-type' );
-		$type     = strtolower( trim( explode( ';', is_string( $type ) ? $type : '' )[0] ) );
-		$bytes    = wp_remote_retrieve_body( $response );
-		if ( ! in_array( $status, array( 200, 206 ), true ) || ! preg_match( self::MEDIA_TYPES[ $name ], $type ) || strlen( $bytes ) > self::MAX_MEDIA_BYTES ) {
-			self::respond( $status >= 400 && $status < 500 ? 404 : 502, self::TEXT, 'Not available' );
-			return;
-		}
-
-		$extra = array();
-		if ( 'text/css' === $type ) {
-			// The stylesheet names its font files at their own host.
-			$bytes = str_replace( Origin::MEDIA['fonts'], Sdk_Delivery::get_base_url() . '/fonts/', $bytes );
-		}
-		if ( 0 === strpos( $type, 'video/' ) ) {
-			$extra['Accept-Ranges'] = 'bytes';
-			$content_range          = wp_remote_retrieve_header( $response, 'content-range' );
-			if ( 206 === $status && is_string( $content_range ) && preg_match( '#^bytes [0-9]+-[0-9]+/[0-9]+$#D', $content_range ) ) {
-				$extra['Content-Range'] = $content_range;
-			}
-		}
-		self::respond_media( $status, $name, $type, $bytes, $extra );
-		if ( $files && 200 === $status && 0 === strpos( $type, 'image/' ) ) {
-			$files->write_media( $id, $type, $bytes );
-		}
-	}
-
-	/**
-	 * Send a font, an icon, an image or a video.
-	 *
-	 * @param int                   $status HTTP status.
-	 * @param string                $name   Namespace.
-	 * @param string                $type   Content type.
-	 * @param string                $bytes  File content.
-	 * @param array<string, string> $extra  Other headers.
-	 * @return void
-	 */
-	private static function respond_media( int $status, string $name, string $type, string $bytes, array $extra = array() ) {
-		self::respond(
-			$status,
-			'text/css' === $type ? 'text/css; charset=utf-8' : $type,
-			$bytes,
-			self::MEDIA_CACHE[ $name ],
-			$extra + array(
-				'Content-Length'          => (string) strlen( $bytes ),
-				'Content-Security-Policy' => self::MEDIA_POLICY,
-				'Vary'                    => 'Accept',
-			)
-		);
-	}
-
-	/**
 	 * Pass a consent request on, and its answer back.
 	 *
 	 * @param string $method HTTP method.
@@ -477,7 +337,7 @@ class Endpoint extends Module {
 	 * @param string[] $names Headers to keep, none for all.
 	 * @return array<string, string>
 	 */
-	private static function get_visitor_headers( array $names = array() ): array {
+	public static function get_visitor_headers( array $names = array() ): array {
 		$headers = Visitor::get_headers( wp_unslash( $_SERVER ) );
 		return $names ? array_intersect_key( $headers, array_flip( $names ) ) : $headers;
 	}
@@ -503,7 +363,7 @@ class Endpoint extends Module {
 	 * @param array<string, string> $headers Other headers.
 	 * @return void
 	 */
-	private static function respond( int $status, string $type, string $body, string $cache = self::NO_CACHE, array $headers = array() ) {
+	public static function respond( int $status, string $type, string $body, string $cache = self::NO_CACHE, array $headers = array() ) {
 		do {
 			$is_cleaned = ob_get_level() > 0 && @ob_end_clean(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A buffer that cannot be removed ends the loop.
 		} while ( $is_cleaned );

@@ -314,8 +314,11 @@ class Delivery extends Module {
 	private static function check( bool &$google_defaults ) {
 		if ( Sdk_Delivery::MODE_CDN === Sdk_Delivery::get_mode() ) {
 			try {
-				Origin::current()->ask_bootstrap( self::get_client_id(), array(), array() );
+				$answer = Origin::current()->ask_bootstrap( self::get_client_id(), array(), array() );
 			} catch ( Refusal $refusal ) {
+				$answer = '';
+			}
+			if ( ! Bootstrap_Composer::is_bootstrap( $answer, self::get_client_id() ) ) {
 				throw new Refusal( 'package', 'The endpoint does not answer with a bootstrap.' );
 			}
 			return;

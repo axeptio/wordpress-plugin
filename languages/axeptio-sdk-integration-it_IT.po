@@ -1158,15 +1158,6 @@ msgstr ""
 "Inserisci solo un nome di dominio, per esempio consent.example.com: senza "
 "percorso, porta, nome utente, indirizzo IP o localhost."
 
-#: includes/classes/backend/class-settings.php:162
-#, php-format
-msgid ""
-"%s does not serve SDK v2 for this project. Check the domain, or choose "
-"another SDK delivery option."
-msgstr ""
-"%s non serve l'SDK v2 per questo progetto. Controlla il dominio o scegli "
-"un'altra opzione di distribuzione dell'SDK."
-
 #: includes/classes/backend/class-settings.php:172
 msgid "Settings saved, except the SDK v2 settings."
 msgstr "Impostazioni salvate, tranne quelle dell'SDK v2."

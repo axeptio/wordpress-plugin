@@ -84,11 +84,17 @@ class Axeptio_Sdk extends Module {
 			return;
 		}
 
+		$defaults = $settings['googleConsentMode']['default'];
+		if ( Delivery::is_on_page() ) {
+			// SDK v2 grants these after a choice only.
+			$defaults = array_merge( $defaults, array_fill_keys( Delivery::GOOGLE_CONSENT_TYPES, 'denied' ) );
+		}
+
 		\Axeptio\Plugin\get_template_part(
 			'frontend/google-consent-mode',
 			array(
 				'active_google_consent_mode' => (bool) $settings['enableGoogleConsentMode'],
-				'google_consent_mode_params' => $settings['googleConsentMode']['default'],
+				'google_consent_mode_params' => $defaults,
 			)
 		);
 	}
