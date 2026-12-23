@@ -225,7 +225,7 @@ class Bootstrap_Composer {
 		}
 		try {
 			$context = self::read_context( $this->origin->ask_bootstrap( $this->client_id, $headers, $query ) );
-			if ( ! $context || ! $this->is_valid_context( $context ) ) {
+			if ( ! $context || ! self::is_valid_context( $context, $this->client_id ) ) {
 				throw new Refusal( 'malformed', 'The answer has no valid delivery context.', '', "{$this->client_id}/bootstrap.js" );
 			}
 		} catch ( Refusal $refusal ) {
@@ -246,6 +246,18 @@ class Bootstrap_Composer {
 			$this->drop( $context, 'bannerAllowed' );
 		}
 		return $context;
+	}
+
+	/**
+	 * Whether an answer of the bootstrap endpoint is a bootstrap of a project.
+	 *
+	 * @param string $answer    Start of the answer.
+	 * @param string $client_id Axeptio project ID.
+	 * @return bool
+	 */
+	public static function is_bootstrap( string $answer, string $client_id ): bool {
+		$context = self::read_context( $answer );
+		return $context && self::is_valid_context( $context, $client_id );
 	}
 
 	/**
@@ -275,12 +287,13 @@ class Bootstrap_Composer {
 	/**
 	 * Whether the required fields of a delivery context are valid, for this client.
 	 *
-	 * @param \stdClass $context Delivery context.
+	 * @param \stdClass $context   Delivery context.
+	 * @param string    $client_id Axeptio project ID.
 	 * @return bool
 	 */
-	private function is_valid_context( \stdClass $context ): bool {
+	private static function is_valid_context( \stdClass $context, string $client_id ): bool {
 		return in_array( $context->protocolVersion ?? null, array( 1, 1.0 ), true )
-			&& ( $context->clientId ?? null ) === $this->client_id
+			&& ( $context->clientId ?? null ) === $client_id
 			&& Verifier::is_path_component( $context->configurationId ?? null )
 			&& Verifier::is_path_component( $context->artifactVersion ?? null )
 			&& Verifier::is_path_component( $context->publicationId ?? null )

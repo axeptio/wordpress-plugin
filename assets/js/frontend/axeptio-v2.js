@@ -158,13 +158,16 @@
 			expires = new Date( proof.validUntil ).toUTCString();
 		}
 
+		const secure = window.location.protocol === 'https:' ? '; secure' : '';
 		const write = ( name, value ) => {
-			document.cookie = `${ name }=${ value }; path=/; secure; samesite=lax${ expires && `; expires=${ expires }` }`;
+			document.cookie = `${ name }=${ value }; path=/; samesite=lax${ secure }${ expires && `; expires=${ expires }` }`;
 		};
 		const list = [ ...accepted ].sort().join( ',' );
 		write( cookie, encodeURIComponent( list ) );
 
-		window.crypto.subtle.digest( 'SHA-256', new window.TextEncoder().encode( list ) ).then( ( hash ) => {
+		// Browsers have no hash on a plain HTTP page. Without this cookie, page caches do
+		// not store the pages of this visitor.
+		window.crypto.subtle?.digest( 'SHA-256', new window.TextEncoder().encode( list ) ).then( ( hash ) => {
 			write( CACHE_COOKIE, Array.from( new Uint8Array( hash ), ( byte ) => byte.toString( 16 ).padStart( 2, '0' ) ).join( '' ) );
 		} );
 	}

@@ -39,10 +39,15 @@ class File_Cache {
 	const MEDIA_FOLDER = '/media/';
 
 	/**
-	 * Number of icons and images to keep, and for how long.
+	 * Icons and images to keep: how many bytes, and for how long.
 	 */
-	const MAX_MEDIA      = 300;
-	const MEDIA_LIFETIME = WEEK_IN_SECONDS;
+	const MAX_MEDIA_BYTES = 33554432;
+	const MEDIA_LIFETIME  = WEEK_IN_SECONDS;
+
+	/**
+	 * File that one process at a time holds.
+	 */
+	const LOCK = '/.lock';
 
 	/**
 	 * Age after which a temporary file was left by an interrupted write.
@@ -208,29 +213,52 @@ HTACCESS;
 	}
 
 	/**
-	 * Keep an icon or an image, unless the folder is full.
+	 * Keep an icon or an image. The oldest ones make room for it.
 	 *
 	 * @param string $name  Text that identifies it.
 	 * @param string $type  Content type.
 	 * @param string $bytes File content.
 	 */
 	public function write_media( string $name, string $type, string $bytes ): void {
-		$folder = $this->root . self::MEDIA_FOLDER;
-		if ( wp_mkdir_p( $folder ) && iterator_count( self::walk( $folder ) ) < self::MAX_MEDIA ) {
+		if ( wp_mkdir_p( $this->root . self::MEDIA_FOLDER ) ) {
+			$this->prune_media( self::MAX_MEDIA_BYTES - strlen( $bytes ) );
 			$this->put( substr( $this->get_media_path( $name ), strlen( $this->root ) ), "{$type}\n{$bytes}" );
 		}
 	}
 
 	/**
-	 * Delete the icons and images that are too old.
+	 * Delete the icons and images that are too old, then the oldest ones above a size.
+	 *
+	 * @param int $max_bytes Size to keep.
 	 */
-	public function prune_media(): void {
+	public function prune_media( int $max_bytes = self::MAX_MEDIA_BYTES ): void {
 		$folder = $this->root . self::MEDIA_FOLDER;
-		foreach ( is_dir( $folder ) ? self::walk( $folder ) : array() as $file ) {
-			if ( $file->isLink() || $file->getMTime() < time() - self::MEDIA_LIFETIME ) {
+		$files  = is_dir( $folder ) ? iterator_to_array( self::walk( $folder ), false ) : array();
+		usort(
+			$files,
+			function ( \SplFileInfo $a, \SplFileInfo $b ): int {
+				return (int) @$b->getMTime() <=> (int) @$a->getMTime();
+			}
+		);
+
+		$size = 0;
+		foreach ( $files as $file ) {
+			$size += (int) @$file->getSize();
+			if ( $file->isLink() || $size > $max_bytes || (int) @$file->getMTime() < time() - self::MEDIA_LIFETIME ) {
 				self::delete( $file );
 			}
 		}
+	}
+
+	/**
+	 * Wait until no other process refreshes the folder. The lock ends with the
+	 * process, or when the returned handle is closed.
+	 *
+	 * @return resource|null Null when the file system has no locks.
+	 */
+	public function lock() {
+		$handle = @fopen( $this->root . self::LOCK, 'c' );
+		return $handle && flock( $handle, LOCK_EX ) ? $handle : null;
 	}
 
 	/**

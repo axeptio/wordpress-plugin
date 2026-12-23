@@ -111,6 +111,21 @@ Axeptio is free to use and always will be up to 200 visitors/month. If your webs
 The idea is to customize the appearance of your widget so that it matches the design of your site perfectly.
 All informations here : [Axeptio customization](https://support.axeptio.eu/en/articles/273978-3-widget-customisation)
 
+== External services ==
+
+This plugin needs the services of Axeptio to show the consent banner and to keep the proof of each choice. It sends nothing before you enter your Axeptio project ID and turn the banner on. [Privacy policy](https://www.axept.io/privacy-policy).
+
+**Current SDK.** The page of the visitor loads the SDK from `static.axept.io`, or your server does when "proxy SDK" is on. The browser then talks to Axeptio directly: it reads your configuration and sends the choices of the visitor, with their IP address and browser.
+
+**SDK v2, off by default ("Try SDK v2").**
+
+* With "Use Axeptio CDN", the browser of the visitor loads the SDK from `sdk.axeptio.tech` and `files.sdk.axeptio.tech`, and sends the choices to `consent.axeptio.tech` and usage statistics of the banner to `api.axept.io`. Before you save, your server asks `sdk.axeptio.tech` whether your project has SDK v2.
+* With "Proxy the SDK from this domain", the browser only talks to your website, and your server talks to Axeptio for it:
+  * Every 15 minutes, it asks `sdk.axeptio.tech` and `files.sdk.axeptio.tech` for new versions of the SDK. It checks their signature, then stores them in a folder named after the base path you choose (`manage-consent` by default) at the root of your website, so that your web server can deliver them. The folder is removed when you turn the option off or deactivate the plugin. If it cannot be written, the files go to the uploads folder.
+  * For each visitor, it sends their IP address, their country when Cloudflare gives it, and their browser language to `sdk.axeptio.tech`, which answers with the configuration that applies to them.
+  * It passes the choices of the visitor on to `consent.axeptio.tech`, and usage statistics of the banner to `api.axept.io`, with their IP address, their browser and the address of the page. WordPress cookies are never sent.
+  * It loads the fonts, icons, images and videos of the banner from `fonts.axept.io`, `favicons.axept.io`, `axeptio.imgix.net` and `axeptio-videos.imgix.net`, without any data about the visitor but the type of browser, for fonts.
+
 == Changelog ==
 
 ### 🛠️ 2.6.5 🛠️ ###
