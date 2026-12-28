@@ -87,12 +87,14 @@ jobs:
           test -z "$report"
 
       - name: Install Composer dependencies (with dev tools)
-        run: composer install --no-interaction --prefer-dist --ignore-platform-req=php
+        run: composer install --no-interaction --prefer-dist
 
       # The lock file targets PHP 7.4. Pest and PHPUnit need a newer major version from PHP 8.4 on.
       - name: Update the test tools for this PHP version
         if: contains(fromJSON('["8.4", "8.5", "8.6"]'), matrix.php)
-        run: composer update pestphp/pest mockery/mockery --with-all-dependencies --no-interaction
+        run: |
+          composer config --unset platform.php
+          composer update pestphp/pest mockery/mockery --with-all-dependencies --no-interaction
 
       - name: Run PHP unit tests
         run: composer test
