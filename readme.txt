@@ -1,8 +1,8 @@
 === Axeptio - Cookie Banner - GDPR Consent & Compliance with a friendly touch ===
 Contributors: Axeptio
 Tags: Axeptio, GDPR, RGPD, Cookies, Consent
-Requires at least: 5.0
-Tested up to: 7.0
+Requires at least: 5.6
+Tested up to: 7.2
 Stable tag: 2.6.5
 Requires PHP: 7.4
 License: GPLv3
