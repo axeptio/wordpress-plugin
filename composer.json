@@ -28,6 +28,10 @@
       "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
       "phpcbf"
     ],
+    "rector": [
+      "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
+      "vendor/bin/rector process --dry-run"
+    ],
     "test": "@php -d auto_prepend_file=tests/constants.php vendor/bin/pest"
   },
   "autoload": {
