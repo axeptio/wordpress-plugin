@@ -19,7 +19,6 @@ parameters:
     - XPWP_URL
     - XPWP_VERSION
   ignoreErrors:
-    - identifier: missingType.iterableValue
     # Template::set_template_data() exposes $data to every template through load_template().
     -
       message: '#^Variable \$data might not be defined\.$#'
