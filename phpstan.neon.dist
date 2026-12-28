@@ -1,10 +1,37 @@
+includes:
+  - phpstan-baseline.neon
 parameters:
-  level: max
+  # Level 10 also reports every implicit mixed: several hundred errors here, mostly from WordPress options.
+  level: 9
   inferPrivatePropertyTypeFromConstructor: true
-  checkMissingIterableValueType: false
   treatPhpDocTypesAsCertain: false
   paths:
-    - /
+    - axeptio-wordpress-plugin.php
+    - includes
+    - templates
+  bootstrapFiles:
+    - tests/phpstan-constants.php
+  dynamicConstantNames:
+    - DB_NAME
+    - XPWP_INC
+    - XPWP_PATH
+    - XPWP_SHOW_ALL_ERRORS
+    - XPWP_URL
+    - XPWP_VERSION
   ignoreErrors:
-    # Uses func_get_args()
-    - '/^Function apply_filters(_ref_array)? invoked with [34567] parameters, 2 required\.$/'
+    # Template::set_template_data() exposes $data to every template through load_template().
+    -
+      message: '#^Variable \$data might not be defined\.$#'
+      path: templates/*
+    # Differences between main and develop. Once both branches match, remove these entries and regenerate the baseline.
+    -
+      message: '#^Cannot access property \$id on WP_Screen\|null\.$#'
+      path: includes/core.php
+      reportUnmatched: false
+    -
+      message: '#^Cannot cast mixed to string\.$#'
+      path: includes/classes/models/class-sdk.php
+      reportUnmatched: false
+    -
+      message: '#^Access to static property \$instance on an unknown class Elementor\\Plugin\.$#'
+      reportUnmatched: false

@@ -7,6 +7,9 @@ releases/
 tmp/
 docs/
 composer.lock
+.distignore
+.gitkeep
+.yarnrc.yml
 .dockerignore
 Dockerfile
 docker-compose.yml
@@ -19,9 +22,13 @@ exclusions.txt
 package.json
 phpcs.xml
 phpstan.neon.dist
+phpstan-baseline.neon
+tests/php-ini/
+tests/phpstan-constants.php
 postcss.config.js
 .prettierrc
 .prettierignore
+.markdownlint.json
 README.md
 rector.php
 tailwind.config.js

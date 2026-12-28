@@ -29,12 +29,16 @@ task composer-install   # Install all deps (incl. dev)
 task composer-build     # Install production deps only (--no-dev --optimize-autoloader)
 task lint-php           # PHPCS (WordPress Coding Standards)
 task fix-php            # Auto-fix PHPCS violations
-task php-stan           # PHPStan static analysis (level max)
+task php-stan           # PHPStan static analysis (level 9)
+
+# Same checks inside DDEV, as run on every pull request (.github/workflows/php-quality.yml)
+ddev exec -d /var/www/html/wp-content/plugins/axeptio-sdk-integration composer phpcs      # or phpcs:fix, run-stan, rector (dry run), test
+# Only to record PHPStan errors that cannot be fixed now
+ddev exec -d /var/www/html/wp-content/plugins/axeptio-sdk-integration composer run-stan -- --generate-baseline phpstan-baseline.neon
 
 # Tests (Pest v1 on PHPUnit, runs inside Docker)
-docker-compose run --rm web composer test        # Run all tests
-docker-compose run --rm web vendor/bin/pest      # Run all tests directly
-docker-compose run --rm web vendor/bin/pest tests/GtmEventsTest.php  # Single test file
+docker-compose run --rm web composer test                              # Run all tests
+docker-compose run --rm web composer test -- tests/GtmEventsTest.php   # Single test file
 
 # JavaScript / CSS (run on host, uses Volta node 24)
 yarn install
@@ -107,6 +111,7 @@ dist/                          # Built assets (generated, not committed)
 
 - **PHP**: WordPress Coding Standards (WPCS) via PHPCS. Short array syntax `[]` enforced. PHP 7.4+ features allowed.
 - **JS**: WordPress ESLint plugin
-- **Static analysis**: PHPStan at max level with WordPress extensions
+- **Static analysis**: PHPStan 2 at level 9 with WordPress extensions. Existing errors are listed in `phpstan-baseline.neon`; fix new ones instead of adding them there.
+- **Always run PHPCS, PHPStan, Rector and Pest through their Composer scripts**: these load `tests/constants.php` before the autoloader (`tests/php-ini/`). Called directly, these binaries hit the `ABSPATH` guard and exit 0 without analysing anything.
 - **Direct-access guard**: every file under `templates/` must start with `defined( 'ABSPATH' ) || exit;` (Plugin Check `missing_direct_file_access_protection`). For HTML-first templates, prepend `<?php defined( 'ABSPATH' ) || exit; ?>`. Class files under `includes/` that only declare a namespaced class are not flagged. `rector.php` and `tests/` are flagged locally but excluded from the dist package via `.distignore`, so leave them alone.
 - **Plugin Check**: `ddev wp plugin check axeptio-sdk-integration` (the WordPress.org review tool). The dist package is produced from `.distignore` (CI/CD deploy); note `exclusions.txt` used by `task release` does NOT currently exclude `tests/`.

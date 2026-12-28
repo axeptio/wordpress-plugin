@@ -121,6 +121,7 @@ class Advanced_Settings {
 
 	/**
 	 * Properties dropped by the last sanitize() run.
+	 *
 	 * @return array<int, string>
 	 */
 	public static function get_rejected(): array {
@@ -189,8 +190,8 @@ class Advanced_Settings {
 	/**
 	 * Resolve the type of a row, trusting the reference over what was submitted.
 	 *
-	 * @param string               $property Property name.
-	 * @param array<string, mixed> $pair     Raw row.
+	 * @param string                $property Property name.
+	 * @param array<string, mixed>  $pair     Raw row.
 	 * @param array<string, string> $type_map Property => type, from the reference.
 	 * @return string
 	 */

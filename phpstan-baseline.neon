@@ -1,0 +1,1489 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:get_field_attributes\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:get_language_from_args\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:render_widget_field\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:widget_description\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:widget_set_options\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:widget_subtitle\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Pages\\Admin_Callbacks\:\:widget_title\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/admin/pages/class-admin-callbacks.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Pages\\Admin_Main\:\:\$pages type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-main.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Pages\\Admin_Main\:\:\$subpages type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/pages/class-admin-main.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Rest\\Plugins\:\:delete_plugin\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Rest\\Plugins\:\:disable_notice\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Rest\\Plugins\:\:get_plugins\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Rest\\Plugins\:\:timeout_notice\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Rest\\Plugins\:\:update_plugin\(\) should return WP_REST_Response but returns int\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Parameter \#1 \$plugin of static method Axeptio\\Plugin\\Models\\Plugins\:\:find\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Parameter \#1 \$str of function urldecode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/classes/admin/rest/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:add_pages\(\) has parameter \$pages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:add_sub_pages\(\) has parameter \$pages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:set_fields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:set_sections\(\) has parameter \$sections with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:set_settings\(\) has parameter \$settings with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:\$admin_pages type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:\$admin_subpages type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:\$fields type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:\$sections type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Admin\\Settings\\Setting_Api\:\:\$settings type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/admin/settings/class-setting-api.php
+
+		-
+			message: '#^Action callback returns array but should not return anything\.$#'
+			identifier: phpstanWP.hookCallback.actionReturnValue
+			count: 1
+			path: includes/classes/backend/class-settings.php
+
+		-
+			message: '#^Cannot access offset ''client_id'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/backend/class-settings.php
+
+		-
+			message: '#^Cannot access offset mixed on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/backend/class-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Backend\\Settings\:\:sanitize_domain\(\) has parameter \$new_value with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/backend/class-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Backend\\Settings\:\:sanitize_domain\(\) has parameter \$old_value with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/backend/class-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Backend\\Settings\:\:sanitize_domain\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/backend/class-settings.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$load_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Call to an undefined method object\:\:can_register\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Call to an undefined method object\:\:register\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Module_Initialization\:\:get_all_classes\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Module_Initialization\:\:get_classes\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Module_Initialization\:\:instance\(\) has invalid return type Axeptio\\Plugin\\ModuleInitialization\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Module_Initialization\:\:instance\(\) should return Axeptio\\Plugin\\ModuleInitialization but returns Axeptio\\Plugin\\Module_Initialization\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^PHPDoc tag @var for property Axeptio\\Plugin\\Module_Initialization\:\:\$instance with type Axeptio\\Plugin\\ModuleInitialization\|null is not subtype of native type Axeptio\\Plugin\\Module_Initialization\|null\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Module_Initialization\:\:\$classes type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Module_Initialization\:\:\$instance has unknown class Axeptio\\Plugin\\ModuleInitialization as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/class-module-initialization.php
+
+		-
+			message: '#^Cannot access offset ''ad_personalization'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Cannot access offset ''ad_storage'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Cannot access offset ''ad_user_data'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Cannot access offset ''analytics_storage'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Cannot access offset ''functionality_storage'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Cannot access offset ''personalization_storage'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Cannot access offset ''security_storage'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Class Axeptio\\Plugin\\Models\\I18n referenced with incorrect case\: Axeptio\\Plugin\\Models\\i18n\.$#'
+			identifier: class.nameCase
+			count: 2
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Axeptio_Sdk\:\:get_sdk_settings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Axeptio_Sdk\:\:get_widget_fields\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Axeptio_Sdk\:\:resolve_sdk_settings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Parameter \#1 \$configuration_id of static method Axeptio\\Plugin\\Models\\Plugins\:\:all\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Parameter \#2 \$src of function wp_enqueue_script expects string, string\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Parameter \#2 \$src of function wp_enqueue_style expects string, string\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Parameter \#2 \$subject of function preg_match expects string, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Frontend\\Axeptio_Sdk\:\:\$sdk_settings type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between '''' and mixed~\(0\|0\.0\|''''\|''0''\|array\{\}\|false\|null\) will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Used function Axeptio\\Plugin\\get_sdk_settings not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/classes/frontend/class-axeptio-sdk.php
+
+		-
+			message: '#^Anonymous function has an unused use \$callback_function\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Anonymous function has an unused use \$filter\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Anonymous function has an unused use \$plugin\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Binary operation "\." between array and ''_list'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 5
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Binary operation "\." between array and ''_mode'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 5
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Cannot access offset ''function'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Cannot access offset mixed on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Cannot access offset non\-falsy\-string on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Invalid array key type array\.$#'
+			identifier: offsetAccess.invalidOffset
+			count: 2
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:maybe_apply_recommended_settings\(\) has parameter \$configuration with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:maybe_apply_recommended_settings\(\) has parameter \$setting with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:maybe_apply_recommended_settings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:parseShortcodeTag\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:process_function\(\) never returns array so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:process_function\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:process_function\(\) should return array\|null but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:process_shortcode_tags\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:process_wp_filter\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:should_load_hook\(\) has parameter \$intercepted_plugin with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:should_load_shortcode\(\) has parameter \$intercepted_plugin with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:wrap_tag\(\) has parameter \$plugin_settings with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#1 \$configuration_id of static method Axeptio\\Plugin\\Models\\Plugins\:\:all\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#1 \$function of function call_user_func_array expects callable\(\)\: mixed, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#1 \$hook of method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:is_whitelisted_hook\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#1 \$json of function json_decode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#1 \$object of function get_class expects object, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#2 \$assoc of function json_decode expects bool\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#2 \$setting of method Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:maybe_apply_recommended_settings\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function preg_replace expects array\<float\|int\|string\>\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:\$plugins_contents type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:\$plugins_errors is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Frontend\\Hook_Modifier\:\:\$plugins_errors type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-hook-modifier.php
+
+		-
+			message: '#^Cannot access offset ''proxy_sdk'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:add_query_vars\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:add_query_vars\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:add_rewrite_rules\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:fetch_sdk_content\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:get_sdk_proxy_key\(\) should return string but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:proxy_cmp_js\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Frontend\\Sdk_Proxy\:\:set_axeptio_settings\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function strpos expects string, array\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Parameter \#1 \$text of function wp_check_invalid_utf8 expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/frontend/class-sdk-proxy.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Migrations\\Migration_1_2_0\:\:get_settings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/migrations/class-migration-1.2.0.php
+
+		-
+			message: '#^Cannot access offset ''property'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/models/class-advanced-settings.php
+
+		-
+			message: '#^Cannot access offset ''value'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/models/class-advanced-settings.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 2
+			path: includes/classes/models/class-advanced-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Advanced_Settings\:\:get_pairs\(\) should return array\<int, array\{property\: string, type\: string, value\: mixed\}\> but returns list\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-advanced-settings.php
+
+		-
+			message: '#^Parameter \#1 \$str of function sanitize_text_field expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 3
+			path: includes/classes/models/class-advanced-settings.php
+
+		-
+			message: '#^Parameter \#2 \$pair of static method Axeptio\\Plugin\\Models\\Advanced_Settings\:\:resolve_type\(\) expects array\<string, mixed\>, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/models/class-advanced-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Axeptio_Steps\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-axeptio-steps.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Axeptio_Steps\:\:get_widget_field\(\) should return string but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-axeptio-steps.php
+
+		-
+			message: '#^Class Axeptio\\Plugin\\Models\\I18n referenced with incorrect case\: Axeptio\\Plugin\\Models\\i18n\.$#'
+			identifier: class.nameCase
+			count: 3
+			path: includes/classes/models/class-client-id.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Client_Id\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-client-id.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Client_Id\:\:all\(\) should return array\<array\> but returns array\<int, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-client-id.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Client_Id\:\:all\(\) should return array\<array\> but returns list\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-client-id.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Hook_Modes\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-hook-modes.php
+
+		-
+			message: '#^Function icl_get_current_language not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Function icl_get_default_language not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Function icl_get_languages not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\I18n\:\:add_option_key_suffix\(\) has parameter \$languages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\I18n\:\:add_option_key_suffix\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\I18n\:\:fetch_languages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\I18n\:\:get_languages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-i18n.php
+
+		-
+			message: '#^Parameter \#2 \$value of function setcookie expects string, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/models/class-notice.php
+
+		-
+			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Cannot access offset ''Merged'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Cannot access offset ''Metas'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Cannot access offset ''enabled'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Cannot access offset ''vendor_image'' on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:all\(\) should return array but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:create\(\) has parameter \$meta_datas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:find_all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:find_all\(\) should return array but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:fix_metadata_format\(\) has parameter \$metas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:fix_metadata_format\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:get_active_plugins\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:get_default_metadatas\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:get_localized_meta\(\) has parameter \$metas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:get_localized_meta\(\) should return string but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:prepare_meta_data\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:remove_empty_string_values\(\) has parameter \$meta_array with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:remove_empty_string_values\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Plugins\:\:update\(\) has parameter \$meta_datas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^PHPDoc tag @return with type int\|false is not subtype of native type bool\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Parameter \#1 \$key of static method Axeptio\\Plugin\\Models\\Plugins\:\:get_plugin_id\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Models\\Plugins\:\:\$all_metas type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: includes/classes/models/class-plugins.php
+
+		-
+			message: '#^Class Axeptio\\Plugin\\Models\\I18n referenced with incorrect case\: Axeptio\\Plugin\\Models\\i18n\.$#'
+			identifier: class.nameCase
+			count: 5
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Project_Versions\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Project_Versions\:\:all\(\) should return array\<array\> but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Project_Versions\:\:get_localized_versions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Project_Versions\:\:selected_versions\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Axeptio\\Plugin\\Models\\Exception is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^Parameter \#1 \$json of function json_decode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/models/class-project-versions.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:fetch_plugin_datas\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:fetch_plugin_datas\(\) should return array but returns mixed\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:find\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:has_hooks\(\) has parameter \$plugin_item with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:process_hook\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:process_hook\(\) has parameter \$hook with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:process_hook\(\) has parameter \$results with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:process_plugin_items\(\) has parameter \$plugin_items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:process_plugin_items\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Parameter \#1 \$plugin_items of static method Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:process_plugin_items\(\) expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:\$results type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Static property Axeptio\\Plugin\\Models\\Recommended_Plugin_Settings\:\:\$results \(array\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: includes/classes/models/class-recommended-plugin-settings.php
+
+		-
+			message: '#^Cannot cast mixed to string\.$#'
+			identifier: cast.string
+			count: 4
+			path: includes/classes/models/class-setting-type.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(mixed\)\: mixed\)\|null, ''trim'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/models/class-setting-type.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:fetch_fallback\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:fetch_remote\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:fetch_settings\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:fetch_settings\(\) should return array\<int, array\> but returns array\<mixed, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:is_selectable\(\) has parameter \$setting with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:localize\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:parse\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Settings_Reference\:\:parse\(\) should return array\<int, array\>\|null but returns array\<mixed, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Models\\Settings_Reference\:\:\$settings type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings-reference.php
+
+		-
+			message: '#^Cannot access offset non\-falsy\-string on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/models/class-settings.php
+
+		-
+			message: '#^Cannot access offset string on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/models/class-settings.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Models\\Settings\:\:\$options type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-settings.php
+
+		-
+			message: '#^Static property Axeptio\\Plugin\\Models\\Settings\:\:\$options \(array\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/models/class-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\Shortcode_Tags_Modes\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-shortcode-tags-modes.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\WP_Consent_API_Settings\:\:find\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-wp-consent-api-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\WP_Consent_API_Settings\:\:get_categories_data\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-wp-consent-api-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\WP_Consent_API_Settings\:\:get_category_vendors\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-wp-consent-api-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Models\\WP_Consent_API_Settings\:\:get_consent_categories\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/models/class-wp-consent-api-settings.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Third_Party\\Wp_Rocket\:\:add_axeptio_to_dynamic_cookies\(\) has parameter \$cookies with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/third-party/class-wp-rocket.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Third_Party\\Wp_Rocket\:\:add_axeptio_to_dynamic_cookies\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/third-party/class-wp-rocket.php
+
+		-
+			message: '#^Binary operation "\." between mixed and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/utils/class-remember.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Remember\:\:clear_cache\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/utils/class-remember.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Remember\:\:generate_cache_key\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-remember.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/utils/class-remember.php
+
+		-
+			message: '#^Parameter \#2 \$parameters of function call_user_func_array expects array\<int, mixed\>, array\<int\<0, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/utils/class-remember.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Utils\\Remember\:\:\$cache type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-remember.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:find_filename\(\) should return string\|null but returns string\|false\.$#'
+			identifier: return.type
+			count: 2
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:get_filename_from_array\(\) has parameter \$callback_function with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:get_filename_from_array\(\) should return string\|null but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:get_filename_from_string\(\) should return string\|null but returns string\|false\.$#'
+			identifier: return.type
+			count: 2
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:\$callback_file_locations type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:\$initial_callback_file_locations type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Static property Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:\$callback_file_locations \(array\|null\) is never assigned array so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Static property Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:\$callback_file_locations is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Static property Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:\$initial_callback_file_locations \(array\|null\) is never assigned array so it can be removed from the property type\.$#'
+			identifier: property.unusedType
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Static property Axeptio\\Plugin\\Utils\\Search_Callback_File_Location\:\:\$initial_callback_file_locations is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/classes/utils/class-search-callback-file-location.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\Template\:\:locate_template\(\) should return string but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/classes/utils/class-template.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\User_Hook_Parser\:\:get_hooks\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-user-hook-parser.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\User_Hook_Parser\:\:parse_instructions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/utils/class-user-hook-parser.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\User_Hook_Parser\:\:parse_line\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-user-hook-parser.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Utils\\User_Hook_Parser\:\:\$hooks type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-user-hook-parser.php
+
+		-
+			message: '#^Argument of an invalid type list\<string\>\|false supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/utils/class-wp-migration-manager.php
+
+		-
+			message: '#^Method Axeptio\\Plugin\\Utils\\WP_Migration_Manager\:\:get_migrations\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/utils/class-wp-migration-manager.php
+
+		-
+			message: '#^Property Axeptio\\Plugin\\Utils\\WP_Migration_Manager\:\:\$current_version \(string\) does not accept mixed\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/utils/class-wp-migration-manager.php
+
+		-
+			message: '#^Call to method init_classes\(\) on an unknown class Axeptio\\Plugin\\ModuleInitialization\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Function Axeptio\\Plugin\\get_enqueue_contexts\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Function Axeptio\\Plugin\\script_loader_tag\(\) should return string but returns string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Function rocket_clean_domain not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Function rocket_generate_config_file not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function add_action expects callable\(\)\: mixed, non\-falsy\-string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: includes/core.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function add_filter expects callable\(\)\: mixed, non\-falsy\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Parameter \#2 \$src of function wp_enqueue_script expects string, string\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Parameter \#2 \$src of function wp_enqueue_style expects string, string\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/core.php
+
+		-
+			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/helpers/helpers.php
+
+		-
+			message: '#^Function Axeptio\\Plugin\\get_main_admin_tabs\(\) should return string but returns string\|false\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/helpers/helpers.php
+
+		-
+			message: '#^Instantiated class Axeptio\\Plugin\\WP_Rewrite not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/helpers/helpers.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/common/fields/select-languages.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: templates/admin/common/fields/text.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: templates/admin/common/fields/textarea.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/main/fields/advanced-settings.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$hidden_value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: templates/admin/main/fields/advanced-value-select.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 2
+			path: templates/admin/main/fields/client-id.php
+
+		-
+			message: '#^Class Axeptio\\Plugin\\Models\\I18n referenced with incorrect case\: Axeptio\\Plugin\\Models\\i18n\.$#'
+			identifier: class.nameCase
+			count: 2
+			path: templates/admin/main/fields/version.php
+
+		-
+			message: '#^Parameter \#1 \$json of function json_decode expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/main/fields/version.php
+
+		-
+			message: '#^Class Axeptio\\Plugin\\Models\\I18n referenced with incorrect case\: Axeptio\\Plugin\\Models\\i18n\.$#'
+			identifier: class.nameCase
+			count: 2
+			path: templates/admin/main/fields/widget-options.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/main/fields/widget-options.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/plugin-manager.php
+
+		-
+			message: '#^Variable \$settings might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: templates/admin/plugin-manager.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/plugins/fields/edit.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/sections/main.php
+
+		-
+			message: '#^Parameter \#1 \$text of function submit_button expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/sections/main.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/admin/sections/notice.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_js expects float\|int\|string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: templates/frontend/sdk.php

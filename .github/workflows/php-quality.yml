@@ -1,0 +1,131 @@
+name: PHP quality
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-quality-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PHP_VERSION: '7.4'
+  PLUGIN_SLUG: axeptio-sdk-integration
+
+jobs:
+  phpcs:
+    name: PHPCS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+
+      - name: Install Composer dependencies (with dev tools)
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run PHPCS
+        run: composer phpcs
+
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+
+      - name: Install Composer dependencies (with dev tools)
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Run PHPStan
+        run: composer run-stan
+
+  # Every PHP version supported by the WordPress releases the plugin is tested with.
+  php-compatibility:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      # "php -l" exits 0 on deprecations, so any output other than its success line is a failure.
+      - name: Look for syntax errors and deprecations
+        run: |
+          report=$(find axeptio-wordpress-plugin.php includes templates -name '*.php' -print0 \
+            | xargs -0 -n1 php -d error_reporting=-1 -d display_errors=stdout -l 2>&1 \
+            | grep -v '^No syntax errors detected' | grep . || true)
+          echo "$report"
+          test -z "$report"
+
+      - name: Install Composer dependencies (with dev tools)
+        run: composer install --no-interaction --prefer-dist
+
+      # The lock file targets PHP 7.4. Pest and PHPUnit need a newer major version from PHP 8.4 on.
+      - name: Update the test tools for this PHP version
+        if: contains(fromJSON('["8.4", "8.5", "8.6"]'), matrix.php)
+        run: |
+          composer config --unset platform.php
+          composer update pestphp/pest mockery/mockery --with-all-dependencies --no-interaction
+
+      - name: Run PHP unit tests
+        run: composer test
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+
+      - name: Install Composer dependencies (production)
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      # dist/ is left out: the assets are not built here.
+      - name: Prepare the package as shipped to WordPress.org
+        run: |
+          mkdir -p "$RUNNER_TEMP/$PLUGIN_SLUG"
+          rsync -a --exclude-from=.distignore ./ "$RUNNER_TEMP/$PLUGIN_SLUG/"
+
+      # Only errors fail the job. The empty token keeps the action from commenting on the PR.
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          build-dir: ${{ runner.temp }}/${{ env.PLUGIN_SLUG }}
+          repo-token: ''

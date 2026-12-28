@@ -1,4 +1,8 @@
-<?php defined( 'ABSPATH' ) || exit; ?>
+<?php
+defined( 'ABSPATH' ) || exit;
+
+$axeptio_first_tab_key = array_key_first( $data->tab_items );
+?>
 <div class="mb-6">
 	<div class="sm:hidden">
 		<label for="tabs" class="sr-only">
@@ -23,7 +27,7 @@
 				:style="'clip-path: ' + clip"
 			></div>
 			<?php foreach ( $data->tab_items as $axeptio_tab_item_key => $axeptio_tab_item ) : ?>
-				<button type="button" data-tab="<?php echo esc_attr( $axeptio_tab_item_key ); ?>" @click="currentTab = '<?php echo esc_attr( $axeptio_tab_item_key ); ?>'" aria-pressed="<?php echo $axeptio_tab_item_key === array_key_first( $data->tab_items ) ? 'true' : 'false'; ?>" :aria-pressed="currentTab === '<?php echo esc_attr( $axeptio_tab_item_key ); ?>'" class="relative z-10 rounded-full px-3.5 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:text-gray-700 <?php echo $axeptio_tab_item_key === array_key_first( $data->tab_items ) ? 'axeptio-tab--initial' : ''; ?>">
+				<button type="button" data-tab="<?php echo esc_attr( $axeptio_tab_item_key ); ?>" @click="currentTab = '<?php echo esc_attr( $axeptio_tab_item_key ); ?>'" aria-pressed="<?php echo $axeptio_first_tab_key === $axeptio_tab_item_key ? 'true' : 'false'; ?>" :aria-pressed="currentTab === '<?php echo esc_attr( $axeptio_tab_item_key ); ?>'" class="relative z-10 rounded-full px-3.5 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:text-gray-700 <?php echo $axeptio_first_tab_key === $axeptio_tab_item_key ? 'axeptio-tab--initial' : ''; ?>">
 					<?php echo esc_html( $axeptio_tab_item ); ?>
 				</button>
 			<?php endforeach; ?>

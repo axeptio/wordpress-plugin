@@ -49,9 +49,10 @@ function get_img( $path ): string {
  *
  * WC_TEMPLATE_DEBUG_MODE will prevent overrides in themes from taking priority.
  *
- * @param mixed       $slug Template slug.
- * @param string      $datas Template datas to pass.
- * @param string|void $display Return or echo the template, default to echo.
+ * @param string               $slug    Template slug.
+ * @param array<string, mixed> $datas   Template datas to pass.
+ * @param bool                 $display Echo the template when true, return it when false.
+ * @return string|false|void
  */
 function get_template_part( $slug, $datas = array(), $display = true ) {
 	// Create a new Template instance and set the template data.
@@ -106,11 +107,11 @@ function get_sdk_url() {
 /**
  * Get the plugin REST API root, site relative, for callers to append a route to.
  *
- * @param string $namespace REST namespace.
+ * @param string $rest_namespace REST namespace.
  * @return string The REST root, with a trailing slash.
  */
-function get_rest_root( string $namespace = 'axeptio/v1' ): string {
-	return esc_url_raw( wp_make_link_relative( trailingslashit( rest_url( $namespace ) ) ) );
+function get_rest_root( string $rest_namespace = 'axeptio/v1' ): string {
+	return esc_url_raw( wp_make_link_relative( trailingslashit( rest_url( $rest_namespace ) ) ) );
 }
 
 /**
