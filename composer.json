@@ -18,12 +18,10 @@
       "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
       "vendor/bin/phpstan analyze --memory-limit=2G --no-progress"
     ],
-    "install-codestandards": "Dealerdirect\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\Plugin::run",
     "phpcs": [
       "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
       "phpcs --basepath=."
     ],
-    "phpcs-changed": "./bin/phpcs-changed.sh",
     "phpcs:fix": [
       "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
       "phpcbf"
