@@ -8,17 +8,27 @@
       "name": "Axeptio"
     }
   ],
-  "minimum-stability": "dev",
+  "minimum-stability": "alpha",
+  "prefer-stable": true,
   "require": {
     "php": "^7.4 || ^8.0"
   },
   "scripts": {
-    "run-stan": "vendor/bin/phpstan analyze --memory-limit=2G --no-progress",
+    "run-stan": [
+      "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
+      "vendor/bin/phpstan analyze --memory-limit=2G --no-progress"
+    ],
     "install-codestandards": "Dealerdirect\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\Plugin::run",
-    "phpcs": "phpcs --basepath=.",
+    "phpcs": [
+      "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
+      "phpcs --basepath=."
+    ],
     "phpcs-changed": "./bin/phpcs-changed.sh",
-    "phpcs:fix": "phpcbf",
-    "test": "php -d auto_prepend_file=tests/constants.php vendor/bin/pest"
+    "phpcs:fix": [
+      "@putenv PHP_INI_SCAN_DIR=:tests/php-ini",
+      "phpcbf"
+    ],
+    "test": "@php -d auto_prepend_file=tests/constants.php vendor/bin/pest"
   },
   "autoload": {
     "psr-4": {
@@ -31,15 +41,15 @@
     ]
   },
   "require-dev": {
-    "wp-coding-standards/wpcs": "dev-develop",
-    "rector/rector": "^0.15.0@dev",
-    "szepeviktor/phpstan-wordpress": "dev-master",
-    "phpstan/extension-installer": "1.2.x-dev",
-    "phpcompatibility/phpcompatibility-wp": "dev-master",
+    "wp-coding-standards/wpcs": "^3.4",
+    "rector/rector": "^2.9",
+    "szepeviktor/phpstan-wordpress": "^2.0",
+    "phpstan/extension-installer": "^1.4",
+    "phpcompatibility/phpcompatibility-wp": "^3.0@alpha",
     "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-    "pestphp/pest": "1.x-dev",
-    "pestphp/pest-plugin-faker": "1.x-dev",
-    "mockery/mockery": "1.7.x-dev"
+    "pestphp/pest": "^1.23 || ^2.36 || ^3.8 || ^4.0 || ^5.0",
+    "fakerphp/faker": "^1.24",
+    "mockery/mockery": "^1.6"
   },
   "config": {
     "allow-plugins": {

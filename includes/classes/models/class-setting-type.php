@@ -50,6 +50,8 @@ class Setting_Type {
 	}
 
 	/**
+	 * Whether the value is one of the literal members of the type.
+	 *
 	 * @param string $type  Declared setting type.
 	 * @param mixed  $value Value to check.
 	 * @return bool
@@ -148,6 +150,8 @@ class Setting_Type {
 	}
 
 	/**
+	 * Separate the primitive of a declared type from its literal members.
+	 *
 	 * @param string $type Declared setting type.
 	 * @return array{primitive:string|null,literals:array<int,string>}
 	 */
@@ -197,7 +201,12 @@ class Setting_Type {
 		}
 	}
 
-	/** Accepts exactly what to_bool() understands. */
+	/**
+	 * Accepts exactly what to_bool() understands.
+	 *
+	 * @param string $value Value to check.
+	 * @return bool
+	 */
 	private static function reads_as_bool( string $value ): bool {
 		return null !== filter_var( $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
 	}
@@ -207,6 +216,8 @@ class Setting_Type {
 	}
 
 	/**
+	 * Read any boolean notation, defaulting to false.
+	 *
 	 * @param mixed $value Value to cast.
 	 * @return bool
 	 */
@@ -215,6 +226,8 @@ class Setting_Type {
 	}
 
 	/**
+	 * Read a number, as an integer whenever no precision is lost.
+	 *
 	 * @param mixed $value Value to cast.
 	 * @return int|float
 	 */
