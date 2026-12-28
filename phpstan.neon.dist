@@ -9,10 +9,6 @@ parameters:
     - axeptio-wordpress-plugin.php
     - includes
     - templates
-  excludePaths:
-    analyse:
-      # Unused builders whose narrowed $cookie property is a fatal error in PHP: PHPStan refuses to baseline it.
-      - includes/classes/cookies/class-*-cookies-builder.php
   bootstrapFiles:
     - tests/phpstan-constants.php
   dynamicConstantNames:
